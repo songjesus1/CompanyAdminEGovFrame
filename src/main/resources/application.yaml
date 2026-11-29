@@ -1,0 +1,67 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: CompanyAdmin
+
+  # 프로젝트 루트의 .env 파일을 자동으로 읽어옴 (파일이 없어도 에러 나지 않도록 optional 설정)
+  config:
+    import: optional:file:.env[.properties]
+
+  # PostgreSQL 데이터소스 설정
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+
+  # JPA (Hibernate) 설정
+  jpa:
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:validate}
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: ${SHOW_SQL:false}
+        default_schema: public
+    open-in-view: false
+
+  # Thymeleaf 설정
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false
+    view-names: thymeleaf/*
+    order: 1
+
+  # JSP 설정
+  mvc:
+    view:
+      prefix: /WEB-INF/jsp/
+      suffix: .jsp
+      order: 2
+
+# jwt 설정
+jwt:
+  secret: ${JWT_SECRET}
+  access-token-validity-in-milliseconds: ${JWT_ACCESS_EXPIRATION:1800000}     # 30분
+  refresh-token-validity-in-milliseconds: ${JWT_REFRESH_EXPIRATION:604800000} # 7일
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql.BasicBinder: trace
