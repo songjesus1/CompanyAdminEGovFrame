@@ -52,7 +52,8 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
 
     // JSP & JSTL (내장 톰캣에서 JSP 컴파일을 위해 필수)
-    implementation 'jakarta.servlet.jsp.jstl:1.2'
+    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:3.0.2'
+    implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl:3.0.1'
     providedRuntime 'org.apache.tomcat.embed:tomcat-embed-jasper'
     providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
 
