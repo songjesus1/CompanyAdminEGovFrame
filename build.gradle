@@ -83,8 +83,7 @@ tasks.named('test') {
 
 configurations.configureEach {
     resolutionStrategy {
-        // 취약한 이행적 종속성 버전을 패치된 최신 버전으로 강제 교체
         force 'commons-beanutils:commons-beanutils:1.11.0'
-        force 'org.apache.commons:commons-configuration2:2.11.0'
+        force 'org.apache.commons:commons-configuration2:2.15.1'
     }
 }
