@@ -1,17 +1,18 @@
 package com.example.companyadmin.domain.system.controller;
 
+import com.example.companyadmin.domain.system.dto.CreateGroupCodeRequestDto;
 import com.example.companyadmin.domain.system.dto.DetailCodeListResponseDto;
 import com.example.companyadmin.domain.system.dto.GroupCodeListResponseDto;
+import com.example.companyadmin.domain.system.entity.CommonGroupCode;
 import com.example.companyadmin.domain.system.service.SystemService;
 import com.example.companyadmin.global.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,6 +22,18 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SystemCommonCodeApiController {
     private final SystemService systemService;
+
+    @Operation(
+            summary = "그룹코드 생성 api",
+            description = "그룹코드 id, 그룹코드명, 설명을 입력하여 그룹코드를 생성합니다."
+    )
+    @PostMapping("/create-group-code")
+    public ResponseEntity<ApiResponse<CommonGroupCode>> createGroupCode(
+            @Valid @RequestBody CreateGroupCodeRequestDto request
+    ){
+        CommonGroupCode commonGroupCode = systemService.createGroupCode(request);
+        return ResponseEntity.ok(ApiResponse.ok(commonGroupCode));
+    }
 
     @Operation(
             summary = "그룹코드 리스트 가져오는 api",

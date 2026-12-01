@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 import static com.example.companyadmin.global.common.Utils.getUseYnResponse;
 
+@Schema(description = "상세코드 리스트 응답 DTO")
 public record DetailCodeListResponseDto(
     @Schema(description = "상세코드 id", example = "1")
     Long id,
