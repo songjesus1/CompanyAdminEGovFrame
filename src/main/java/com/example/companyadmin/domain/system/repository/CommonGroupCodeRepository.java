@@ -13,4 +13,6 @@ public interface CommonGroupCodeRepository extends JpaRepository<CommonGroupCode
             "   OR LOWER(g.groupCodeId) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
             "   OR LOWER(g.groupCodeName) LIKE LOWER(CONCAT('%', :keyword, '%'))) ")
     List<CommonGroupCode> searchGroupCodes(@Param("keyword") String keyword);
+
+    CommonGroupCode findByIdEquals(Long id);
 }

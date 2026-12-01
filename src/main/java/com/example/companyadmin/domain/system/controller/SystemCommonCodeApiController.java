@@ -1,8 +1,10 @@
 package com.example.companyadmin.domain.system.controller;
 
+import com.example.companyadmin.domain.system.dto.CreateDetailCodeRequestDto;
 import com.example.companyadmin.domain.system.dto.CreateGroupCodeRequestDto;
 import com.example.companyadmin.domain.system.dto.DetailCodeListResponseDto;
 import com.example.companyadmin.domain.system.dto.GroupCodeListResponseDto;
+import com.example.companyadmin.domain.system.entity.CommonDetailCode;
 import com.example.companyadmin.domain.system.entity.CommonGroupCode;
 import com.example.companyadmin.domain.system.service.SystemService;
 import com.example.companyadmin.global.common.ApiResponse;
@@ -46,6 +48,18 @@ public class SystemCommonCodeApiController {
     ){
         List<GroupCodeListResponseDto> groupCodeList = systemService.getGroupCodeList(keyword);
         return ResponseEntity.ok(ApiResponse.ok(groupCodeList));
+    }
+
+    @Operation(
+            summary = "상세코드 생성 api",
+            description = "특정 그룹코드 하위에 새로운 상세코드를 등록합니다."
+    )
+    @PostMapping("/create-detail-code")
+    public ResponseEntity<ApiResponse<CommonDetailCode>> createDetailCode(
+            @Valid @RequestBody CreateDetailCodeRequestDto request
+    ){
+        CommonDetailCode commonDetailCode = systemService.createDetailCode(request);
+        return ResponseEntity.ok(ApiResponse.ok(commonDetailCode));
     }
 
     @Operation(
