@@ -6,9 +6,12 @@ import com.example.companyadmin.domain.system.entity.CommonGroupCode;
 import com.example.companyadmin.domain.system.service.SystemService;
 import com.example.companyadmin.global.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -69,6 +72,21 @@ public class SystemCommonCodeApiController {
     ){
         CommonDetailCode commonDetailCode = systemService.updateDetailCode(request);
         return ResponseEntity.ok(ApiResponse.ok(commonDetailCode));
+    }
+
+    @Operation(
+            summary = "상세코드 삭제 api",
+            description = "입력한 id에 맞는 상세코드를 삭제합니다."
+    )
+    @DeleteMapping("/delete-detail-code/{id}")
+    public ResponseEntity<ApiResponse<Void>> deleteDetailCode(
+            @PathVariable("id")
+            @Parameter(description = "상세코드 id", example = "1")
+            @Min(value = 1, message = "상세코드 id는 1 이상이어야 합니다.")
+            Long id
+    ){
+        systemService.deleteDetailCode(id);
+        return ResponseEntity.ok(ApiResponse.ok());
     }
 
     @Operation(

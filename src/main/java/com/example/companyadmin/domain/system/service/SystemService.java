@@ -16,4 +16,6 @@ public interface SystemService {
     CommonDetailCode createDetailCode(CreateDetailCodeRequestDto request);
 
     CommonDetailCode updateDetailCode(UpdateDetailCodeRequestDto request);
+
+    void deleteDetailCode(Long id);
 }

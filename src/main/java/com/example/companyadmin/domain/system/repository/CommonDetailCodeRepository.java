@@ -42,6 +42,16 @@ public interface CommonDetailCodeRepository extends JpaRepository<CommonDetailCo
                      @Param("oldSort") Long oldSort,
                      @Param("newSort") Long newSort);
 
+    // 상세코드 삭제 시 사용할 쿼리
+    // 삭제된 sort보다 큰(뒤에 있는) 동일 그룹 내 상세코드들의 sort를 1씩 앞으로 당기기
+    @Modifying(clearAutomatically = true)
+    @Query("UPDATE CommonDetailCode c " +
+            "SET c.sort = c.sort - 1 " +
+            "WHERE c.commonGroupCodeId = :groupCodeId " +
+            "  AND c.sort > :deletedSort")
+    void decrementSortAfter(@Param("groupCodeId") Long groupCodeId,
+                            @Param("deletedSort") Long deletedSort);
+
     /** find */
     CommonDetailCode findByIdEquals(Long id);
 

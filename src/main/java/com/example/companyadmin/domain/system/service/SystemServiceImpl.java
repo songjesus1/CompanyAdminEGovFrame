@@ -112,4 +112,24 @@ public class SystemServiceImpl extends EgovAbstractServiceImpl implements System
 
         return detailCode;
     }
+
+    @Override
+    public void deleteDetailCode(Long id) {
+        // 삭제할 상세코드 존재 여부 확인
+        CommonDetailCode detailCode = commonDetailCodeRepository.findByIdEquals(id);
+        if(detailCode == null){
+            throw new CustomException(ErrorCode.NO_GROUP_CODE_SEARCHED);
+        }
+
+        Long groupCodeId = detailCode.getCommonGroupCodeId();
+        Long deletedSort = detailCode.getSort();
+
+        // 상세코드 삭제
+        commonDetailCodeRepository.delete(detailCode);
+
+        // 삭제된 순번보다 뒤에 있던 항목들을 앞으로 한 칸씩(-1) 당기기
+        if (deletedSort != null) {
+            commonDetailCodeRepository.decrementSortAfter(groupCodeId, deletedSort);
+        }
+    }
 }
