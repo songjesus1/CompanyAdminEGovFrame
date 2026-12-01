@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.system.entity;
 
+import com.example.companyadmin.domain.system.dto.UpdateDetailCodeRequestDto;
 import com.example.companyadmin.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -47,6 +48,13 @@ public class CommonDetailCode extends BaseEntity {
         this.detailCodeId = detailCodeId;
         this.detailCodeName = detailCodeName;
         this.commonGroupCodeId = commonGroupCodeId;
+        this.sort = sort;
+        this.useYn = useYn;
+        this.comment = comment;
+    }
+
+    public void update(String detailCodeName, Long sort, String useYn, String comment){
+        this.detailCodeName = detailCodeName;
         this.sort = sort;
         this.useYn = useYn;
         this.comment = comment;

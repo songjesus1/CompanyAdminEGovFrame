@@ -1,9 +1,6 @@
 package com.example.companyadmin.domain.system.controller;
 
-import com.example.companyadmin.domain.system.dto.CreateDetailCodeRequestDto;
-import com.example.companyadmin.domain.system.dto.CreateGroupCodeRequestDto;
-import com.example.companyadmin.domain.system.dto.DetailCodeListResponseDto;
-import com.example.companyadmin.domain.system.dto.GroupCodeListResponseDto;
+import com.example.companyadmin.domain.system.dto.*;
 import com.example.companyadmin.domain.system.entity.CommonDetailCode;
 import com.example.companyadmin.domain.system.entity.CommonGroupCode;
 import com.example.companyadmin.domain.system.service.SystemService;
@@ -59,6 +56,18 @@ public class SystemCommonCodeApiController {
             @Valid @RequestBody CreateDetailCodeRequestDto request
     ){
         CommonDetailCode commonDetailCode = systemService.createDetailCode(request);
+        return ResponseEntity.ok(ApiResponse.ok(commonDetailCode));
+    }
+
+    @Operation(
+            summary = "상세코드 수정 api",
+            description = "입력한 id에 맞는 상세코드를 수정합니다."
+    )
+    @PatchMapping("/update-detail-code")
+    public ResponseEntity<ApiResponse<CommonDetailCode>> updateDetailCode(
+            @Valid @RequestBody UpdateDetailCodeRequestDto request
+    ){
+        CommonDetailCode commonDetailCode = systemService.updateDetailCode(request);
         return ResponseEntity.ok(ApiResponse.ok(commonDetailCode));
     }
 

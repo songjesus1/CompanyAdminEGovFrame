@@ -1,9 +1,6 @@
 package com.example.companyadmin.domain.system.service;
 
-import com.example.companyadmin.domain.system.dto.CreateDetailCodeRequestDto;
-import com.example.companyadmin.domain.system.dto.CreateGroupCodeRequestDto;
-import com.example.companyadmin.domain.system.dto.DetailCodeListResponseDto;
-import com.example.companyadmin.domain.system.dto.GroupCodeListResponseDto;
+import com.example.companyadmin.domain.system.dto.*;
 import com.example.companyadmin.domain.system.entity.CommonDetailCode;
 import com.example.companyadmin.domain.system.entity.CommonGroupCode;
 import com.example.companyadmin.domain.system.repository.CommonDetailCodeRepository;
@@ -74,5 +71,45 @@ public class SystemServiceImpl extends EgovAbstractServiceImpl implements System
         );
 
         return commonDetailCodeRepository.save(commonDetailCode);
+    }
+
+    @Override
+    public CommonDetailCode updateDetailCode(UpdateDetailCodeRequestDto request) {
+        // 수정할 상세코드 존재 여부 확인
+        CommonDetailCode detailCode = commonDetailCodeRepository.findByIdEquals(request.id());
+        if(detailCode == null){
+            throw new CustomException(ErrorCode.NO_GROUP_CODE_SEARCHED);
+        }
+
+        Long groupCodeId = detailCode.getCommonGroupCodeId();
+        Long oldSort = detailCode.getSort();
+        Long newSort = request.sort();
+
+        // 정렬 순서가 변경된 경우에만 다른 항목들의 순서 재정렬
+        if (newSort != null && !newSort.equals(oldSort)) {
+            if (newSort < oldSort) {
+                // 예: 4번 -> 2번으로 이동 (기존 2, 3번을 3, 4번으로 밀기)
+                commonDetailCodeRepository.shiftSortDown(groupCodeId, request.id(), newSort, oldSort);
+            } else {
+                // 예: 2번 -> 4번으로 이동 (기존 3, 4번을 2, 3번으로 당기기)
+                commonDetailCodeRepository.shiftSortUp(groupCodeId, request.id(), oldSort, newSort);
+            }
+
+            // clearAutomatically = true로 인해 영속성 컨텍스트가 비워졌으므로 엔티티 재조회
+            detailCode = commonDetailCodeRepository.findByIdEquals(request.id());
+            if(detailCode == null){
+                throw new CustomException(ErrorCode.NO_GROUP_CODE_SEARCHED);
+            }
+        }
+
+        // 엔티티 필드 업데이트 (트랜잭션 종료 시 Dirty Checking으로 자동 UPDATE)
+        detailCode.update(
+                request.detailCodeName(),
+                newSort,
+                request.useYn(),
+                request.comment()
+        );
+
+        return detailCode;
     }
 }
