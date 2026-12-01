@@ -19,7 +19,7 @@ public class SystemServiceImpl extends EgovAbstractServiceImpl implements System
     public List<GroupCodeListResponseDto> getGroupCodeList(String keyword) {
         return commonGroupCodeRepository.searchGroupCodes(keyword)
                 .stream()
-                .map(GroupCodeListResponseDto::from) // 엔티티 리스트를 DTO 리스트로 변환
+                .map(GroupCodeListResponseDto::from)
                 .toList();
     }
 }

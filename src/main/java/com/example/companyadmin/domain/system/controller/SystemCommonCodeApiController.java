@@ -17,6 +17,8 @@ import java.util.List;
 public class SystemCommonCodeApiController {
     private final SystemService systemService;
 
+    //그룹코드 리스트 가져오는 api
+    //키워드 입력 시 그룹코드 또는 그룹코드명 기준으로 like 조건으로 가져옵니다.
     @GetMapping("/group-code-list")
     public ResponseEntity<ApiResponse<List<GroupCodeListResponseDto>>> getGroupCodeList(String keyword){
         List<GroupCodeListResponseDto> groupCodeList = systemService.getGroupCodeList(keyword);
