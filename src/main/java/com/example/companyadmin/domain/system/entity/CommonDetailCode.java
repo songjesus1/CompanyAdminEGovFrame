@@ -15,6 +15,7 @@ import lombok.NoArgsConstructor;
     },
     indexes = {
         @Index(name = "idx_common_group_code_id", columnList = "common_group_code_id"),
+        @Index(name = "idx_sort", columnList = "sort"),
     }
 )
 @Getter

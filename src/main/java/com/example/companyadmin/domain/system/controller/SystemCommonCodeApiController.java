@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.system.controller;
 
+import com.example.companyadmin.domain.system.dto.DetailCodeListResponseDto;
 import com.example.companyadmin.domain.system.dto.GroupCodeListResponseDto;
 import com.example.companyadmin.domain.system.service.SystemService;
 import com.example.companyadmin.global.common.ApiResponse;
@@ -32,5 +33,18 @@ public class SystemCommonCodeApiController {
     ){
         List<GroupCodeListResponseDto> groupCodeList = systemService.getGroupCodeList(keyword);
         return ResponseEntity.ok(ApiResponse.ok(groupCodeList));
+    }
+
+    @Operation(
+            summary = "그룹코드별 상세코드 리스트 가져오는 api",
+            description = "그룹코드별 상세코드 리스트를 가져옵니다."
+    )
+    @GetMapping("/detail-code-list")
+    public ResponseEntity<ApiResponse<List<DetailCodeListResponseDto>>> getDetailCodeList(
+            @Schema(description = "그룹코드 id", example = "1")
+            Long commonGroupCodeId
+    ){
+        List<DetailCodeListResponseDto> detailCodeList = systemService.getDetailCodeList(commonGroupCodeId);
+        return ResponseEntity.ok(ApiResponse.ok(detailCodeList));
     }
 }
