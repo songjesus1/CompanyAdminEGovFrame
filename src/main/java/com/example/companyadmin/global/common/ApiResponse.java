@@ -1,18 +1,24 @@
 package com.example.companyadmin.global.common;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+@Schema(description = "공통 api 응답")
 @Getter
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class ApiResponse<T> {
 
+    @Schema(description = "성공 여부", example = "true")
     private final boolean success;
+    @Schema(description = "성공 또는 에러코드", example = "SUCCESS")
     private final String code;
+    @Schema(description = "성공 또는 오류 시의 메시지", example = "요청이 정상적으로 처리되었습니다.")
     private final String message;
 
+    @Schema(description = "api 응답 데이터")
     @JsonInclude(JsonInclude.Include.NON_NULL) // data가 null이면 JSON 응답에서 제외
     private final T data;
 
