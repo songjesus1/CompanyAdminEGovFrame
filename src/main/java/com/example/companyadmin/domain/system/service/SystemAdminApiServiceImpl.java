@@ -1,8 +1,6 @@
 package com.example.companyadmin.domain.system.service;
 
-import com.example.companyadmin.domain.system.dto.admin.AdminUserDetailResponseDto;
-import com.example.companyadmin.domain.system.dto.admin.CreateAdminUserRequestDto;
-import com.example.companyadmin.domain.system.dto.admin.UpdateAdminUserRequestDto;
+import com.example.companyadmin.domain.system.dto.admin.*;
 import com.example.companyadmin.domain.system.entity.AdminUser;
 import com.example.companyadmin.domain.system.entity.AdminUserAuth;
 import com.example.companyadmin.domain.system.entity.CommonDetailCode;
@@ -12,11 +10,13 @@ import com.example.companyadmin.domain.system.repository.AdminUserRepository;
 import com.example.companyadmin.domain.system.repository.CommonDetailCodeRepository;
 import com.example.companyadmin.domain.system.repository.CommonGroupCodeRepository;
 import com.example.companyadmin.global.common.CommonCodeUtils;
-import com.example.companyadmin.domain.system.dto.admin.AdminValidationCodeDto;
+import com.example.companyadmin.global.common.PageResponse;
 import com.example.companyadmin.global.error.CustomException;
 import com.example.companyadmin.global.error.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -215,5 +215,10 @@ public class SystemAdminApiServiceImpl extends EgovAbstractServiceImpl implement
 
         List<Long> detailAuthCodeIds = adminUserAuthRepository.findAuthCodeIdsByAdminUserId(id);
         return AdminUserDetailResponseDto.from(adminUser, detailAuthCodeIds);
+    }
+
+    @Override
+    public PageResponse<AdminUserListResponseDto> getAdminUserList(String keyword, Pageable pageable) {
+        return PageResponse.of(adminUserRepository.searchAdminUserList(keyword, pageable));
     }
 }

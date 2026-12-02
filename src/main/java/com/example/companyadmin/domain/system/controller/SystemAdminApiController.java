@@ -1,17 +1,24 @@
 package com.example.companyadmin.domain.system.controller;
 
 import com.example.companyadmin.domain.system.dto.admin.AdminUserDetailResponseDto;
+import com.example.companyadmin.domain.system.dto.admin.AdminUserListResponseDto;
 import com.example.companyadmin.domain.system.dto.admin.CreateAdminUserRequestDto;
 import com.example.companyadmin.domain.system.dto.admin.UpdateAdminUserRequestDto;
 import com.example.companyadmin.domain.system.entity.AdminUser;
 import com.example.companyadmin.domain.system.entity.CommonDetailCode;
 import com.example.companyadmin.domain.system.service.SystemAdminApiService;
 import com.example.companyadmin.global.common.ApiResponse;
+import com.example.companyadmin.global.common.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,6 +39,22 @@ public class SystemAdminApiController {
             Long id
     ){
         AdminUserDetailResponseDto response = systemAdminApiService.getAdminUserDetail(id);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "사원 리스트 조회 api",
+            description = "사원 목록을 조회합니다."
+    )
+    @GetMapping("/get-admin-list")
+    public ResponseEntity<ApiResponse<PageResponse<AdminUserListResponseDto>>> getAdminUserList(
+            @Parameter(description = "검색어 (사번 또는 이름)", example = "홍길동")
+            @RequestParam(required = false) String keyword,
+
+            @ParameterObject // Swagger UI에서 page, size, sort 입력창을 깔끔하게 분리해서 보여줌
+            @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
+    ){
+        PageResponse<AdminUserListResponseDto> response = systemAdminApiService.getAdminUserList(keyword, pageable);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 

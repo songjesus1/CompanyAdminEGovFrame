@@ -55,6 +55,13 @@ spring:
       suffix: .jsp
       order: 2
 
+  data:
+    web:
+      pageable:
+        one-indexed-parameters: true # 요청 파라미터의 page=1을 내부적으로 0번 페이지(1페이지)로 자동 변환
+        default-page-size: 10
+        max-page-size: 100
+
 # jwt 설정
 jwt:
   secret: ${JWT_SECRET}
