@@ -1,8 +1,11 @@
 package com.example.companyadmin.global.config.security;
 
+import com.example.companyadmin.domain.system.entity.AdminUser;
+import com.example.companyadmin.domain.system.repository.AdminUserRepository;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,6 +22,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
 import java.util.stream.Collectors;
+
+import static com.example.companyadmin.global.config.security.AuthUtils.resolveToken;
 
 @Slf4j
 @Component
@@ -89,6 +94,13 @@ public class JwtTokenProvider {
     // 토큰에서 사용자 ID(Subject) 추출
     public String getSubject(String token) {
         return parseClaims(token).getSubject();
+    }
+
+    public AdminUser getAdminUserFromAccessToken(HttpServletRequest request, AdminUserRepository adminUserRepository){
+        String token = resolveToken(request);
+        String userNumber = getSubject(token);
+
+        return adminUserRepository.findByUserNumberEqualsAndUseYnEquals(userNumber, "Y");
     }
 
     // 토큰 유효성 검증

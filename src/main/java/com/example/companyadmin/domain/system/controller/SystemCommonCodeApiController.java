@@ -103,20 +103,6 @@ public class SystemCommonCodeApiController {
     }
 
     @Operation(
-            summary = "사용중인 그룹코드별 상세코드 리스트 가져오는 api",
-            description = "그룹코드별 상세코드 리스트 중 사용중인 상세코드들만 가져옵니다. 여러 그룹코드별 상세코드를 한번에 가져올 수 있습니다."
-    )
-    @GetMapping("/using-detail-code-list")
-    public ResponseEntity<ApiResponse<Map<String,List<DetailCodeListResponseDto>>>> getUsingDetailCodeList(
-            @Schema(description = "문자열로 된 그룹코드 id들을 콤마로 구분해서 가져옵니다.", example = "AUTH_GRP,DEPT_CD")
-            @RequestParam
-            List<String> groupCodeIds
-    ){
-        Map<String,List<DetailCodeListResponseDto>> response = systemCommonCodeApiService.getUsingDetailCodeList(groupCodeIds);
-        return ResponseEntity.ok(ApiResponse.ok(response));
-    }
-
-    @Operation(
             summary = "그룹코드별 상세코드 리스트 가져오는 api",
             description = "그룹코드별 상세코드 리스트를 가져옵니다."
     )

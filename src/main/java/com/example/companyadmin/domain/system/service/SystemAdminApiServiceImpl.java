@@ -15,7 +15,6 @@ import com.example.companyadmin.global.error.CustomException;
 import com.example.companyadmin.global.error.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

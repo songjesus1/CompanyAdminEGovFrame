@@ -10,8 +10,6 @@ import java.util.Map;
 public interface SystemCommonCodeApiService {
     List<GroupCodeListResponseDto> getGroupCodeList(String keyword);
 
-    Map<String,List<DetailCodeListResponseDto>> getUsingDetailCodeList(List<String> groupCodeIds);
-
     List<DetailCodeListResponseDto> getDetailCodeList(Long commonGroupCodeId);
 
     DetailCodeInfoResponseDto getDetailCodeInfo(Long id);

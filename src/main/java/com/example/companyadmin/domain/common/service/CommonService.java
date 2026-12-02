@@ -1,0 +1,13 @@
+package com.example.companyadmin.domain.common.service;
+
+import com.example.companyadmin.domain.system.dto.commoncode.DetailCodeListResponseDto;
+import jakarta.servlet.http.HttpServletRequest;
+
+import java.util.List;
+import java.util.Map;
+
+public interface CommonService {
+    Map<String, List<DetailCodeListResponseDto>> getUsingDetailCodeList(List<String> groupCodeIds);
+
+    List<String> findAdminMenuList(HttpServletRequest request);
+}
