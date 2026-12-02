@@ -6,6 +6,7 @@ import com.example.companyadmin.global.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,6 +35,18 @@ public class CommonApiController {
             List<String> groupCodeIds
     ){
         Map<String,List<DetailCodeListResponseDto>> response = commonService.getUsingDetailCodeList(groupCodeIds);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "사원 보유 메뉴 목록 api",
+            description = "사원이 보유한 권한에 따라 사이드바의 메뉴 리스트를 가져옵니다."
+    )
+    @GetMapping("/menu-list")
+    public ResponseEntity<ApiResponse<List<String>>> getAdminMenuList(
+            HttpServletRequest request
+    ){
+        List<String> response = commonService.findAdminMenuList(request);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }
