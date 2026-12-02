@@ -11,6 +11,8 @@ public interface CommonGroupCodeRepository extends JpaRepository<CommonGroupCode
     /** find */
     CommonGroupCode findByIdEquals(Long id);
 
+    CommonGroupCode findByGroupCodeIdEquals(String groupCodeId);
+
     /** list */
     List<CommonGroupCode> findByGroupCodeIdIn(List<String> groupCodeIds);
 

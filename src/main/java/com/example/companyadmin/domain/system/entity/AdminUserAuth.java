@@ -34,4 +34,9 @@ public class AdminUserAuth {
 
     @Column(name = "admin_auth_code_id", comment="관리자 권한 상세코드 id")
     private Long adminAuthCodeId;
+
+    public AdminUserAuth(Long adminUserId, Long adminAuthCodeId) {
+        this.adminUserId = adminUserId;
+        this.adminAuthCodeId = adminAuthCodeId;
+    }
 }

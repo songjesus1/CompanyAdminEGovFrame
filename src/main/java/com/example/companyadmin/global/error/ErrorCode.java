@@ -17,7 +17,9 @@ public enum ErrorCode {
 
     NO_DEPARTMENT_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_ADMIN_001", "해당 id의 부서코드를 찾을 수 없습니다."),
     NO_JOB_GRADE_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_ADMIN_002", "해당 id의 직급코드를 찾을 수 없습니다."),
-    NO_AUTH_GROUP_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_ADMIN_003", "해당 id의 권한 그룹 코드를 찾을 수 없습니다.")
+    NO_AUTH_GROUP_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_ADMIN_003", "해당 id의 권한 그룹 코드를 찾을 수 없습니다."),
+    NO_DETAIL_AUTH_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_ADMIN_004", "해당 id의 세부 권한 코드를 찾을 수 없습니다."),
+    NO_ADMIN_FOUND(HttpStatus.NOT_FOUND, "SYSTEM_ADMIN_005", "해당 id의 사원을 찾을 수 없습니다."),
     ;
 
     private final HttpStatus status;

@@ -55,4 +55,11 @@ public class AdminUser extends BaseEntity {
         this.jobGradeCodeId = jobGradeCodeId;
         this.authGroupCodeId = authGroupCodeId;
     }
+
+    public void update(String useYn, Long departmentCodeId, Long jobGradeCodeId, Long authGroupCodeId){
+        this.useYn = useYn;
+        this.departmentCodeId = departmentCodeId;
+        this.jobGradeCodeId = jobGradeCodeId;
+        this.authGroupCodeId = authGroupCodeId;
+    }
 }
