@@ -18,6 +18,11 @@ public interface AdminUserAuthRepository extends JpaRepository<AdminUserAuth, Lo
     /** list */
     List<AdminUserAuth> findByAdminUserId(Long adminUserId);
 
+    @Query("SELECT a.adminAuthCodeId " +
+            "FROM AdminUserAuth a " +
+            "WHERE a.adminUserId = :adminUserId")
+    List<Long> findAuthCodeIdsByAdminUserId(@Param("adminUserId") Long adminUserId);
+
     @Query("SELECT c.detailCodeId " +
             "FROM AdminUserAuth a " +
             "JOIN CommonDetailCode c ON a.adminAuthCodeId = c.id " +

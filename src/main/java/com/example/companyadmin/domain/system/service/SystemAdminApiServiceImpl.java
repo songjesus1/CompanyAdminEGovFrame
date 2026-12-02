@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.system.service;
 
+import com.example.companyadmin.domain.system.dto.admin.AdminUserDetailResponseDto;
 import com.example.companyadmin.domain.system.dto.admin.CreateAdminUserRequestDto;
 import com.example.companyadmin.domain.system.dto.admin.UpdateAdminUserRequestDto;
 import com.example.companyadmin.domain.system.entity.AdminUser;
@@ -203,5 +204,16 @@ public class SystemAdminApiServiceImpl extends EgovAbstractServiceImpl implement
                 authGroupCodeId
         );
         return adminUser;
+    }
+
+    @Override
+    public AdminUserDetailResponseDto getAdminUserDetail(Long id) {
+        AdminUser adminUser = adminUserRepository.findByIdEquals(id);
+        if(adminUser == null){
+            throw new CustomException(ErrorCode.NO_ADMIN_FOUND);
+        }
+
+        List<Long> detailAuthCodeIds = adminUserAuthRepository.findAuthCodeIdsByAdminUserId(id);
+        return AdminUserDetailResponseDto.from(adminUser, detailAuthCodeIds);
     }
 }

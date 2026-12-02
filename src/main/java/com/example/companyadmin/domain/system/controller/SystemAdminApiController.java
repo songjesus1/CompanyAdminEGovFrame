@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.system.controller;
 
+import com.example.companyadmin.domain.system.dto.admin.AdminUserDetailResponseDto;
 import com.example.companyadmin.domain.system.dto.admin.CreateAdminUserRequestDto;
 import com.example.companyadmin.domain.system.dto.admin.UpdateAdminUserRequestDto;
 import com.example.companyadmin.domain.system.entity.AdminUser;
@@ -7,6 +8,7 @@ import com.example.companyadmin.domain.system.entity.CommonDetailCode;
 import com.example.companyadmin.domain.system.service.SystemAdminApiService;
 import com.example.companyadmin.global.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +21,19 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class SystemAdminApiController {
     private final SystemAdminApiService systemAdminApiService;
+
+    @Operation(
+            summary = "사원 상세정보 api",
+            description = "사원의 상세정보를 조회합니다."
+    )
+    @GetMapping("/get-admin-detail")
+    public ResponseEntity<ApiResponse<AdminUserDetailResponseDto>> getAdminUserDetail(
+            @Schema(description = "사원 id", example = "1")
+            Long id
+    ){
+        AdminUserDetailResponseDto response = systemAdminApiService.getAdminUserDetail(id);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
 
     @Operation(
             summary = "사원 생성 api",
