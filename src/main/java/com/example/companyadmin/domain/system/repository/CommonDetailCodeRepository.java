@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Collection;
 import java.util.List;
 
 public interface CommonDetailCodeRepository extends JpaRepository<CommonDetailCode, Long> {
@@ -60,4 +61,6 @@ public interface CommonDetailCodeRepository extends JpaRepository<CommonDetailCo
 
     /** list */
     List<CommonDetailCode> findByCommonGroupCodeIdEqualsOrderBySort(Long commonGroupCodeId);
+
+    List<CommonDetailCode> findByCommonGroupCodeIdInAndUseYnOrderBySortAsc(Collection<Long> commonGroupCodeIds, String useYn);
 }
