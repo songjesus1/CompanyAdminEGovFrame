@@ -90,6 +90,19 @@ public class SystemCommonCodeApiController {
     }
 
     @Operation(
+            summary = "상세코드 상세정보 api",
+            description = "입력한 id에 맞는 상세코드의 상세정보를 가져옵니다."
+    )
+    @GetMapping("/detail-code-info")
+    public ResponseEntity<ApiResponse<DetailCodeInfoResponseDto>> getDetailCodeInfo(
+            @Schema(description = "상세코드 id", example = "1")
+            Long id
+    ){
+        DetailCodeInfoResponseDto response = systemCommonCodeApiService.getDetailCodeInfo(id);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
             summary = "사용중인 그룹코드별 상세코드 리스트 가져오는 api",
             description = "그룹코드별 상세코드 리스트 중 사용중인 상세코드들만 가져옵니다. 여러 그룹코드별 상세코드를 한번에 가져올 수 있습니다."
     )

@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.system.repository;
 
+import com.example.companyadmin.domain.system.dto.commoncode.DetailCodeInfoResponseDto;
 import com.example.companyadmin.domain.system.entity.CommonDetailCode;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -55,6 +56,19 @@ public interface CommonDetailCodeRepository extends JpaRepository<CommonDetailCo
 
     /** find */
     CommonDetailCode findByIdEquals(Long id);
+
+    @Query("SELECT new com.example.companyadmin.domain.system.dto.commoncode.DetailCodeInfoResponseDto(" +
+            "   cg.groupCodeId, " +
+            "   cg.groupCodeName, " +
+            "   cd.detailCodeName, " +
+            "   cd.sort, " +
+            "   cd.useYn, " +
+            "   cd.comment" +
+            ")" +
+            "FROM CommonDetailCode cd " +
+            "JOIN CommonGroupCode cg ON cg.id = cd.commonGroupCodeId " +
+            "WHERE cd.id = :id")
+    DetailCodeInfoResponseDto searchDetailCodeInfo(@Param("id") Long id);
 
     //해당 그룹코드 내에 동일한 sort 번호가 이미 있는지 확인
     boolean existsByCommonGroupCodeIdAndSort(Long commonGroupCodeId, Long sort);

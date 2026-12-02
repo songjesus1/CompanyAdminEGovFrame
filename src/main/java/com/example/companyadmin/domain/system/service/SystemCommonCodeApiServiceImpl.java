@@ -74,6 +74,11 @@ public class SystemCommonCodeApiServiceImpl extends EgovAbstractServiceImpl impl
     }
 
     @Override
+    public DetailCodeInfoResponseDto getDetailCodeInfo(Long id) {
+        return commonDetailCodeRepository.searchDetailCodeInfo(id);
+    }
+
+    @Override
     public CommonGroupCode createGroupCode(CreateGroupCodeRequestDto request) {
         CommonGroupCode commonGroupCode = new CommonGroupCode(
                 request.groupCodeId(),

@@ -14,6 +14,8 @@ public interface SystemCommonCodeApiService {
 
     List<DetailCodeListResponseDto> getDetailCodeList(Long commonGroupCodeId);
 
+    DetailCodeInfoResponseDto getDetailCodeInfo(Long id);
+
     CommonGroupCode createGroupCode(CreateGroupCodeRequestDto request);
 
     CommonDetailCode createDetailCode(CreateDetailCodeRequestDto request);

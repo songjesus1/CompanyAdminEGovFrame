@@ -58,7 +58,7 @@ public class JwtTokenProvider {
                 .compact();
     }
 
-    // 2. Refresh Token 생성
+    // Refresh Token 생성
     public String createRefreshToken(Authentication authentication) {
         long now = (new Date()).getTime();
         Date validity = new Date(now + this.refreshTokenValidityInMilliseconds);
