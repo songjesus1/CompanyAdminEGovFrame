@@ -1,6 +1,5 @@
 package com.example.companyadmin.domain.system.entity;
 
-import com.example.companyadmin.domain.system.dto.UpdateDetailCodeRequestDto;
 import com.example.companyadmin.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;

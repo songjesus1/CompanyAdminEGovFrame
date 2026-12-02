@@ -1,0 +1,28 @@
+package com.example.companyadmin.global.common;
+
+import com.example.companyadmin.domain.system.entity.CommonDetailCode;
+import com.example.companyadmin.domain.system.entity.CommonGroupCode;
+import com.example.companyadmin.global.error.CustomException;
+import com.example.companyadmin.global.error.ErrorCode;
+
+import java.util.List;
+
+public class CommonCodeUtils {
+    public static final String DEPARTMENT_GROUP_CODE = "DEPT_CD";//부서코드
+    public static final String JOB_GRADE_GROUP_CODE = "POS_CD";//직급코드
+    public static final String AUTH_GROUP_GROUP_CODE = "AUTH_GRP";//권한 그룹 코드
+
+    public static List<String> adminUserGroupCodes = List.of(
+            DEPARTMENT_GROUP_CODE,
+            JOB_GRADE_GROUP_CODE,
+            AUTH_GROUP_GROUP_CODE
+    );
+
+    //상세코드가 그룹코드에 소속되어 있는지 검증 함수
+    public static CommonDetailCode validateCode(CommonDetailCode detailCode, CommonGroupCode groupCode, ErrorCode errorCode) {
+        if (detailCode == null || groupCode == null || !detailCode.getCommonGroupCodeId().equals(groupCode.getId())) {
+            throw new CustomException(errorCode);
+        }
+        return detailCode;
+    }
+}

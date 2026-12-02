@@ -1,6 +1,6 @@
 package com.example.companyadmin.domain.system.controller;
 
-import com.example.companyadmin.domain.system.service.SystemService;
+import com.example.companyadmin.domain.system.service.SystemCommonCodeApiService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -9,5 +9,5 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/system")
 @RequiredArgsConstructor
 public class SystemViewController {
-    private final SystemService systemService;
+    private final SystemCommonCodeApiService systemCommonCodeApiService;
 }

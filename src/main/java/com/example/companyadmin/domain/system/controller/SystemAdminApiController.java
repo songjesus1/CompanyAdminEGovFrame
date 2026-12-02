@@ -1,0 +1,36 @@
+package com.example.companyadmin.domain.system.controller;
+
+import com.example.companyadmin.domain.system.dto.admin.CreateAdminUserRequestDto;
+import com.example.companyadmin.domain.system.entity.AdminUser;
+import com.example.companyadmin.domain.system.entity.CommonDetailCode;
+import com.example.companyadmin.domain.system.service.SystemAdminApiService;
+import com.example.companyadmin.global.common.ApiResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@Tag(name = "시스템/사원 및 권한 관리 (system/users)", description = "사원 정보 및 권한 관리")
+@RestController
+@RequestMapping("/api/system/users")
+@RequiredArgsConstructor
+public class SystemAdminApiController {
+    private final SystemAdminApiService systemAdminApiService;
+
+    @Operation(
+            summary = "사원 생성 api",
+            description = "새로운 사원을 생성합니다."
+    )
+    @PostMapping("/create-admin-user")
+    public ResponseEntity<ApiResponse<AdminUser>> createAdminUser(
+            @Valid @RequestBody CreateAdminUserRequestDto request
+    ){
+        AdminUser adminUser = systemAdminApiService.createAdminUser(request);
+        return ResponseEntity.ok(ApiResponse.ok(adminUser));
+    }
+}

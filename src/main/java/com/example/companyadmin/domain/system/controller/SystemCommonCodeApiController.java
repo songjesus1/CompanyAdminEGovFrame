@@ -1,9 +1,9 @@
 package com.example.companyadmin.domain.system.controller;
 
-import com.example.companyadmin.domain.system.dto.*;
+import com.example.companyadmin.domain.system.dto.commoncode.*;
 import com.example.companyadmin.domain.system.entity.CommonDetailCode;
 import com.example.companyadmin.domain.system.entity.CommonGroupCode;
-import com.example.companyadmin.domain.system.service.SystemService;
+import com.example.companyadmin.domain.system.service.SystemCommonCodeApiService;
 import com.example.companyadmin.global.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -11,7 +11,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +22,7 @@ import java.util.List;
 @RequestMapping("/api/system/codes")
 @RequiredArgsConstructor
 public class SystemCommonCodeApiController {
-    private final SystemService systemService;
+    private final SystemCommonCodeApiService systemCommonCodeApiService;
 
     @Operation(
             summary = "그룹코드 생성 api",
@@ -33,7 +32,7 @@ public class SystemCommonCodeApiController {
     public ResponseEntity<ApiResponse<CommonGroupCode>> createGroupCode(
             @Valid @RequestBody CreateGroupCodeRequestDto request
     ){
-        CommonGroupCode commonGroupCode = systemService.createGroupCode(request);
+        CommonGroupCode commonGroupCode = systemCommonCodeApiService.createGroupCode(request);
         return ResponseEntity.ok(ApiResponse.ok(commonGroupCode));
     }
 
@@ -46,7 +45,7 @@ public class SystemCommonCodeApiController {
             @Schema(description = "검색 키워드", example = "검색어")
             String keyword
     ){
-        List<GroupCodeListResponseDto> groupCodeList = systemService.getGroupCodeList(keyword);
+        List<GroupCodeListResponseDto> groupCodeList = systemCommonCodeApiService.getGroupCodeList(keyword);
         return ResponseEntity.ok(ApiResponse.ok(groupCodeList));
     }
 
@@ -58,7 +57,7 @@ public class SystemCommonCodeApiController {
     public ResponseEntity<ApiResponse<CommonDetailCode>> createDetailCode(
             @Valid @RequestBody CreateDetailCodeRequestDto request
     ){
-        CommonDetailCode commonDetailCode = systemService.createDetailCode(request);
+        CommonDetailCode commonDetailCode = systemCommonCodeApiService.createDetailCode(request);
         return ResponseEntity.ok(ApiResponse.ok(commonDetailCode));
     }
 
@@ -70,7 +69,7 @@ public class SystemCommonCodeApiController {
     public ResponseEntity<ApiResponse<CommonDetailCode>> updateDetailCode(
             @Valid @RequestBody UpdateDetailCodeRequestDto request
     ){
-        CommonDetailCode commonDetailCode = systemService.updateDetailCode(request);
+        CommonDetailCode commonDetailCode = systemCommonCodeApiService.updateDetailCode(request);
         return ResponseEntity.ok(ApiResponse.ok(commonDetailCode));
     }
 
@@ -85,7 +84,7 @@ public class SystemCommonCodeApiController {
             @Min(value = 1, message = "상세코드 id는 1 이상이어야 합니다.")
             Long id
     ){
-        systemService.deleteDetailCode(id);
+        systemCommonCodeApiService.deleteDetailCode(id);
         return ResponseEntity.ok(ApiResponse.ok());
     }
 
@@ -98,7 +97,7 @@ public class SystemCommonCodeApiController {
             @Schema(description = "그룹코드 id", example = "1")
             Long commonGroupCodeId
     ){
-        List<DetailCodeListResponseDto> detailCodeList = systemService.getDetailCodeList(commonGroupCodeId);
+        List<DetailCodeListResponseDto> detailCodeList = systemCommonCodeApiService.getDetailCodeList(commonGroupCodeId);
         return ResponseEntity.ok(ApiResponse.ok(detailCodeList));
     }
 }

@@ -8,11 +8,17 @@ import org.springframework.http.HttpStatus;
 @RequiredArgsConstructor
 public enum ErrorCode {
     INVALID_INPUT_VALUE(HttpStatus.BAD_REQUEST, "COMMON_001", "입력값을 올바른 조건으로 입력해주세요."),
+
     INVALID_LOGIN_CREDENTIALS(HttpStatus.UNAUTHORIZED, "AUTH_001", "아이디 또는 비밀번호가 틀렸습니다."),
     INVALID_TOKEN(HttpStatus.UNAUTHORIZED, "AUTH_002", "유효하지 않거나 만료된 토큰입니다."),
 
     NO_GROUP_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_CODE_001", "해당 id의 그룹코드를 찾을 수 없습니다."),
-    NO_DETAIL_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_CODE_002", "해당 id의 상세코드를 찾을 수 없습니다.");
+    NO_DETAIL_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_CODE_002", "해당 id의 상세코드를 찾을 수 없습니다."),
+
+    NO_DEPARTMENT_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_ADMIN_001", "해당 id의 부서코드를 찾을 수 없습니다."),
+    NO_JOB_GRADE_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_ADMIN_002", "해당 id의 직급코드를 찾을 수 없습니다."),
+    NO_AUTH_GROUP_CODE_SEARCHED(HttpStatus.NOT_FOUND, "SYSTEM_ADMIN_003", "해당 id의 권한 그룹 코드를 찾을 수 없습니다.")
+    ;
 
     private final HttpStatus status;
     private final String code;

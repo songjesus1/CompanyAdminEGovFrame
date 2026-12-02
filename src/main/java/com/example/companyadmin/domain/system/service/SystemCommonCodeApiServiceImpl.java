@@ -1,6 +1,6 @@
 package com.example.companyadmin.domain.system.service;
 
-import com.example.companyadmin.domain.system.dto.*;
+import com.example.companyadmin.domain.system.dto.commoncode.*;
 import com.example.companyadmin.domain.system.entity.CommonDetailCode;
 import com.example.companyadmin.domain.system.entity.CommonGroupCode;
 import com.example.companyadmin.domain.system.repository.CommonDetailCodeRepository;
@@ -17,7 +17,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @Transactional
-public class SystemServiceImpl extends EgovAbstractServiceImpl implements SystemService {
+public class SystemCommonCodeApiServiceImpl extends EgovAbstractServiceImpl implements SystemCommonCodeApiService {
     private final CommonGroupCodeRepository commonGroupCodeRepository;
     private final CommonDetailCodeRepository commonDetailCodeRepository;
 

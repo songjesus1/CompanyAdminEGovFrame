@@ -1,19 +1,14 @@
-package com.example.companyadmin.domain.system.dto;
+package com.example.companyadmin.domain.system.dto.commoncode;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 
-@Schema(description = "상세코드 추가 요청 DTO")
-public record CreateDetailCodeRequestDto(
-        @Schema(description = "그룹코드 id", example = "1")
-        @NotNull(message = "그룹코드 id는 필수입니다.")
-        @Min(value = 1, message = "그룹코드 id는 1 이상이어야 합니다.")
-        Long commonGroupCodeId,
-
-        @Schema(description = "상세코드 코드번호", example = "GEN_USR")
-        @NotBlank(message = "코드번호는 필수입니다.")
-        @Size(max = 30, message = "코드번호는 30자 이내로 입력해주세요.")
-        String detailCodeId,
+@Schema(description = "상세코드 수정 요청 DTO")
+public record UpdateDetailCodeRequestDto(
+        @Schema(description = "상세코드 id", example = "1")
+        @NotNull(message = "상세코드 id는 필수입니다.")
+        @Min(value = 1, message = "상세코드 id는 1 이상이어야 합니다.")
+        Long id,
 
         @Schema(description = "코드명", example = "일반사용자")
         @NotBlank(message = "코드명은 필수입니다.")

@@ -1,4 +1,4 @@
-package com.example.companyadmin.domain.system.dto;
+package com.example.companyadmin.domain.system.dto.commoncode;
 
 import com.example.companyadmin.domain.system.entity.CommonGroupCode;
 import io.swagger.v3.oas.annotations.media.Schema;
