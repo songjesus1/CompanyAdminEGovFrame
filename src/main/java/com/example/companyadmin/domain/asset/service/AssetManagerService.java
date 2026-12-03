@@ -5,4 +5,6 @@ import com.example.companyadmin.domain.asset.entity.Asset;
 
 public interface AssetManagerService {
     Asset createAsset(CreateAssetRequestDto request);
+
+    void deleteAsset(Long id);
 }

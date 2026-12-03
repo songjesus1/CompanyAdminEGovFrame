@@ -5,8 +5,10 @@ import com.example.companyadmin.domain.asset.entity.Asset;
 import com.example.companyadmin.domain.asset.service.AssetManagerService;
 import com.example.companyadmin.global.common.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,5 +30,20 @@ public class AssetManagerApiController {
     ){
         Asset asset = assetManagerService.createAsset(request);
         return ResponseEntity.ok(ApiResponse.ok(asset));
+    }
+
+    @Operation(
+            summary = "자산 삭제 api",
+            description = "입력한 id의 자산을 삭제합니다."
+    )
+    @DeleteMapping("/delete-asset/{id}")
+    public ResponseEntity<ApiResponse<Void>> deleteAsset(
+            @PathVariable("id")
+            @Parameter(description = "자산 id", example = "1")
+            @Min(value = 1, message = "자산 id는 1 이상이어야 합니다.")
+            Long id
+    ){
+        assetManagerService.deleteAsset(id);
+        return ResponseEntity.ok(ApiResponse.ok());
     }
 }

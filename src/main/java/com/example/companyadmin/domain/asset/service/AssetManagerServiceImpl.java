@@ -139,4 +139,13 @@ public class AssetManagerServiceImpl extends EgovAbstractServiceImpl implements 
         );
         return assetRepository.save(asset);
     }
+
+    @Override
+    public void deleteAsset(Long id) {
+        Asset asset = assetRepository.findByIdEquals(id);
+        if(asset == null){
+            throw new CustomException(ErrorCode.NO_ASSET_FOUND);
+        }
+        assetRepository.delete(asset);
+    }
 }

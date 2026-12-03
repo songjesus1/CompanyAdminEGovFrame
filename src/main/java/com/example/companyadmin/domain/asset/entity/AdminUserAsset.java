@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
         name = "admin_user_asset",
         comment = "사원별 보유 자산",
         indexes = {
-                @Index(name = "idx_admin_user_id", columnList = "admin_user_id"),
+                @Index(name = "idx_admin_user_asset_admin_user_id", columnList = "admin_user_id"),
                 @Index(name = "idx_proposal_approval_id", columnList = "proposal_approval_id"),
                 @Index(name = "idx_admin_user_asset_asset_id", columnList = "asset_id"),
         }
