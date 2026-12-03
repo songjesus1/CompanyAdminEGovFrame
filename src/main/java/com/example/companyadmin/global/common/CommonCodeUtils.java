@@ -13,6 +13,10 @@ public class CommonCodeUtils {
     public static final String AUTH_GROUP_GROUP_CODE = "AUTH_GRP";//권한 그룹 코드
     public static final String DETAIL_AUTH_GROUP_CODE = "DTL_AUTH_CD";//세부 권한 코드
 
+    public static final String ASSET_TYPE_GROUP_CODE = "AST_TYPE";//자산 분류 코드
+    public static final String ASSET_STATUS_GROUP_CODE = "AST_STATUS";//자산 상태 코드
+    public static final String WARRANTY_PERIOD_GROUP_CODE = "WRNT_PRD";//보증 기간 코드
+
     public static List<String> adminUserGroupCodes = List.of(
             DEPARTMENT_GROUP_CODE,
             JOB_GRADE_GROUP_CODE,

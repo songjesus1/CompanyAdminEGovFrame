@@ -43,6 +43,7 @@ public class SecurityConfig {
                         // 세부 권한 코드(detail_code_id) 기반 경로 접근 제어
                         .requestMatchers("/api/system/users/**").hasAuthority("USER_ROLE_MANAGE")
                         .requestMatchers("/api/system/codes/**").hasAuthority("COMMON_CODE_MANAGE")
+                        .requestMatchers("/api/asset/manager/**").hasAuthority("ASSET_ALL_READ")
 
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll()

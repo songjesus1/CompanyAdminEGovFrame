@@ -18,7 +18,7 @@ import java.time.LocalDate;
         indexes = {
                 @Index(name = "idx_doc_type_code_id", columnList = "doc_type_code_id"),
                 @Index(name = "idx_proposal_admin_user_id", columnList = "proposal_admin_user_id"),
-                @Index(name = "idx_asset_id", columnList = "asset_id"),
+                @Index(name = "idx_proposal_asset_id", columnList = "asset_id"),
         }
 )
 @Getter
