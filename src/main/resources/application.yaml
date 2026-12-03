@@ -62,11 +62,19 @@ spring:
         default-page-size: 10
         max-page-size: 100
 
+  servlet:
+    multipart:
+      max-file-size: 10MB      # 개별 파일 최대 용량
+      max-request-size: 50MB   # 한 번의 요청 전체 최대 용량
+
 # jwt 설정
 jwt:
   secret: ${JWT_SECRET}
   access-token-validity-in-milliseconds: ${JWT_ACCESS_EXPIRATION:1800000}     # 30분
   refresh-token-validity-in-milliseconds: ${JWT_REFRESH_EXPIRATION:604800000} # 7일
+
+file:
+  upload-dir: ${FILE_UPLOAD_PATH}
 
 logging:
   level:
