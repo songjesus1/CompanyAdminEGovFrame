@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.asset.entity;
 
+import com.example.companyadmin.domain.asset.dto.UpdateAssetRequestDto;
 import com.example.companyadmin.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -78,5 +79,14 @@ public class Asset extends BaseEntity {
         this.warrantyPeriodCodeId = warrantyPeriodCodeId;
         this.managerId = managerId;
         this.comment = comment;
+    }
+
+    public void update(UpdateAssetRequestDto request){
+        this.modelName = request.modelName();
+        this.manufacturer = request.manufacturer();
+        this.price = request.price();
+        this.storeName = request.storeName();
+        this.warrantyPeriodCodeId = request.warrantyPeriodCodeId();
+        this.comment = request.comment();
     }
 }

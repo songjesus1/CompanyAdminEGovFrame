@@ -1,6 +1,7 @@
 package com.example.companyadmin.domain.asset.controller;
 
 import com.example.companyadmin.domain.asset.dto.CreateAssetRequestDto;
+import com.example.companyadmin.domain.asset.dto.UpdateAssetRequestDto;
 import com.example.companyadmin.domain.asset.entity.Asset;
 import com.example.companyadmin.domain.asset.service.AssetManagerService;
 import com.example.companyadmin.global.common.ApiResponse;
@@ -29,6 +30,18 @@ public class AssetManagerApiController {
             @Valid @RequestBody CreateAssetRequestDto request
     ){
         Asset asset = assetManagerService.createAsset(request);
+        return ResponseEntity.ok(ApiResponse.ok(asset));
+    }
+
+    @Operation(
+            summary = "자산 정보 수정 api",
+            description = "자산 정보를 수정합니다."
+    )
+    @PatchMapping("/update-asset")
+    public ResponseEntity<ApiResponse<Asset>> updateAsset(
+            @Valid @RequestBody UpdateAssetRequestDto request
+    ){
+        Asset asset = assetManagerService.updateAsset(request);
         return ResponseEntity.ok(ApiResponse.ok(asset));
     }
 

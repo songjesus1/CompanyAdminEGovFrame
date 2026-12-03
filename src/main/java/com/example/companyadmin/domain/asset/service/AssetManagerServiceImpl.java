@@ -2,6 +2,7 @@ package com.example.companyadmin.domain.asset.service;
 
 import com.example.companyadmin.domain.asset.dto.AssetCreateValidationCodeDto;
 import com.example.companyadmin.domain.asset.dto.CreateAssetRequestDto;
+import com.example.companyadmin.domain.asset.dto.UpdateAssetRequestDto;
 import com.example.companyadmin.domain.asset.entity.Asset;
 import com.example.companyadmin.domain.asset.repository.AssetRepository;
 import com.example.companyadmin.domain.system.entity.AdminUser;
@@ -138,6 +139,28 @@ public class AssetManagerServiceImpl extends EgovAbstractServiceImpl implements 
                 request.comment()
         );
         return assetRepository.save(asset);
+    }
+
+    @Override
+    public Asset updateAsset(UpdateAssetRequestDto request) {
+        Asset asset = assetRepository.findByIdEquals(request.id());
+        if(asset == null){
+            throw new CustomException(ErrorCode.NO_ASSET_FOUND);
+        }
+
+        if(!request.warrantyPeriodCodeId().equals(asset.getWarrantyPeriodCodeId())){
+            CommonDetailCode warrantyPeriodCode = commonDetailCodeRepository.validateGroupCode(
+                    request.warrantyPeriodCodeId(),
+                    CommonCodeUtils.WARRANTY_PERIOD_GROUP_CODE
+            );
+            if(warrantyPeriodCode == null){
+                throw new CustomException(ErrorCode.NO_ASSET_WARRANTY_PERIOD_CODE_SEARCHED);
+            }
+        }
+
+        asset.update(request);
+
+        return asset;
     }
 
     @Override

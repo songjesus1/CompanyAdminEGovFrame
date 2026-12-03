@@ -57,6 +57,13 @@ public interface CommonDetailCodeRepository extends JpaRepository<CommonDetailCo
     /** find */
     CommonDetailCode findByIdEquals(Long id);
 
+    @Query("SELECT cd " +
+            "FROM CommonDetailCode cd " +
+            "JOIN CommonGroupCode cg ON cg.id = cd.commonGroupCodeId " +
+            "WHERE cd.id = :id " +
+            "   AND cg.groupCodeId = :groupCodeId")
+    CommonDetailCode validateGroupCode(@Param("id")Long id, @Param("groupCodeId")String groupCodeId);
+
     @Query("SELECT new com.example.companyadmin.domain.system.dto.commoncode.DetailCodeInfoResponseDto(" +
             "   cg.groupCodeId, " +
             "   cg.groupCodeName, " +
