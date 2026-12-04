@@ -1,6 +1,8 @@
 package com.example.companyadmin.domain.approval.service;
 
 import com.example.companyadmin.domain.approval.dto.CreateAssetProposalRequestDto;
+import com.example.companyadmin.domain.approval.dto.ProposalWriteAssetRequestDto;
+import com.example.companyadmin.domain.approval.dto.ProposalWriteAssetResponseDto;
 import com.example.companyadmin.domain.approval.entity.Proposal;
 import com.example.companyadmin.domain.approval.repository.ProposalRepository;
 import com.example.companyadmin.domain.asset.entity.Asset;
@@ -11,6 +13,7 @@ import com.example.companyadmin.domain.system.repository.AdminUserRepository;
 import com.example.companyadmin.domain.system.repository.CommonDetailCodeRepository;
 import com.example.companyadmin.global.common.CommonCodeUtils;
 import com.example.companyadmin.global.common.FileStorageService;
+import com.example.companyadmin.global.common.PageResponse;
 import com.example.companyadmin.global.common.ProposalDocNumberGenerator;
 import com.example.companyadmin.global.config.security.JwtTokenProvider;
 import com.example.companyadmin.global.entity.AttachFile;
@@ -21,6 +24,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -102,5 +106,27 @@ public class AssetProposalWriteServiceImpl extends EgovAbstractServiceImpl imple
         }
 
         return proposal;
+    }
+
+    @Override
+    public PageResponse<ProposalWriteAssetResponseDto> searchAssetByProposalWrite(
+            ProposalWriteAssetRequestDto request,
+            Pageable pageable
+    ) {
+        //문서 종류 코드 검증
+        CommonDetailCode docTypeCode = commonDetailCodeRepository.validateGroupCode(
+                request.docTypeCodeId(),
+                CommonCodeUtils.PROPOSAL_DOCUMENT_TYPE
+        );
+        if(docTypeCode == null){
+            throw new CustomException(ErrorCode.NO_PROPOSAL_DOC_TYPE_CODE_SEARCHED);
+        }
+
+        return PageResponse.of(assetRepository.searchProposalWriteAsset(
+                docTypeCode.getDetailCodeId(),
+                request.typeCodeId(),
+                request.keyword(),
+                pageable
+        ));
     }
 }

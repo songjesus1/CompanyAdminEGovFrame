@@ -1,9 +1,12 @@
 package com.example.companyadmin.domain.approval.controller;
 
 import com.example.companyadmin.domain.approval.dto.CreateAssetProposalRequestDto;
+import com.example.companyadmin.domain.approval.dto.ProposalWriteAssetRequestDto;
+import com.example.companyadmin.domain.approval.dto.ProposalWriteAssetResponseDto;
 import com.example.companyadmin.domain.approval.entity.Proposal;
 import com.example.companyadmin.domain.approval.service.AssetProposalWriteService;
 import com.example.companyadmin.global.common.ApiResponse;
+import com.example.companyadmin.global.common.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Encoding;
@@ -11,6 +14,10 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -55,6 +62,20 @@ public class AssetProposalWriteApiController {
             @RequestPart(value = "files", required = false) List<MultipartFile> files
     ) {
         Proposal response = assetProposalWriteService.createAssetProposal(servletRequest, request, files);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "기안문 대상 자산 검색 API",
+            description = "자산 분류(`typeCodeId`)와 검색어(`keyword`)로 기안 대상 자산 목록을 페이징 조회합니다."
+    )
+    @GetMapping("/search-assets")
+    public ResponseEntity<ApiResponse<PageResponse<ProposalWriteAssetResponseDto>>> searchAssetsForProposal(
+            @ParameterObject ProposalWriteAssetRequestDto request,
+            @ParameterObject @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
+    ) {
+        PageResponse<ProposalWriteAssetResponseDto> response =
+                assetProposalWriteService.searchAssetByProposalWrite(request, pageable);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }
