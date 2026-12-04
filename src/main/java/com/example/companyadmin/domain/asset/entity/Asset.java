@@ -6,13 +6,14 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Comment;
 
 import java.time.LocalDate;
 
 @Entity
+@Comment("자산")
 @Table(
         name = "asset",
-        comment = "자산",
         uniqueConstraints = {
                 @UniqueConstraint(name = "uk_asset_asset_number", columnNames = "asset_number")
         },
@@ -30,40 +31,52 @@ public class Asset extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "asset_number", comment="자산번호('AST-{연도}-{일련번호 5자리}'로 자동 채번)", nullable = false, length = 20)
+    @Comment("자산번호('AST-{연도}-{일련번호 5자리}'로 자동 채번)")
+    @Column(name = "asset_number", nullable = false, length = 20)
     private String assetNumber;
 
-    @Column(name = "type_code_id", comment="자산 분류 상세코드 id")
+    @Comment("자산 분류 상세코드 id")
+    @Column(name = "type_code_id")
     private Long typeCodeId;
 
-    @Column(name = "model_name", comment="모델명", nullable = false, length = 50)
+    @Comment("모델명")
+    @Column(name = "model_name", nullable = false, length = 50)
     private String modelName;
 
-    @Column(name = "manufacturer", comment="제조사", nullable = false, length = 50)
+    @Comment("제조사")
+    @Column(name = "manufacturer", nullable = false, length = 50)
     private String manufacturer;
 
-    @Column(name = "serial_number", comment="시리얼 번호", nullable = false, length = 50)
+    @Comment("시리얼 번호")
+    @Column(name = "serial_number", nullable = false, length = 50)
     private String serialNumber;
 
-    @Column(name = "introduction_dt", comment = "도입일", nullable = false)
+    @Comment("도입일")
+    @Column(name = "introduction_dt", nullable = false)
     private LocalDate introductionDt;
 
-    @Column(name = "price", comment="구매 가격")
+    @Comment("구매 가격")
+    @Column(name = "price")
     private Long price;
 
-    @Column(name = "status_code_id", comment="상태 상세코드 id")
+    @Comment("상태 상세코드 id")
+    @Column(name = "status_code_id")
     private Long statusCodeId;
 
-    @Column(name = "store_name", comment="구매처", nullable = false, length = 50)
+    @Comment("구매처")
+    @Column(name = "store_name", nullable = false, length = 50)
     private String storeName;
 
-    @Column(name = "warranty_period_code_id", comment="보증기간 상세코드 id")
+    @Comment("보증기간 상세코드 id")
+    @Column(name = "warranty_period_code_id")
     private Long warrantyPeriodCodeId;
 
-    @Column(name = "manager_id", comment="담당자 admin id")
+    @Comment("담당자 admin id")
+    @Column(name = "manager_id")
     private Long managerId;
 
-    @Column(name = "comment", comment="비고", columnDefinition = "TEXT", nullable = false)
+    @Comment("비고")
+    @Column(name = "comment", columnDefinition = "TEXT", nullable = false)
     private String comment;
 
     public Asset(String assetNumber, Long typeCodeId, String modelName, String manufacturer, String serialNumber, LocalDate introductionDt, Long price, Long statusCodeId, String storeName, Long warrantyPeriodCodeId, Long managerId, String comment) {

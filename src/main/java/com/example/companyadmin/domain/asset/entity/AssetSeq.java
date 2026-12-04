@@ -4,13 +4,14 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Comment;
 
 import java.time.LocalDateTime;
 
 @Entity
+@Comment("자산번호 관리 테이블")
 @Table(
-        name = "asset_seq",
-        comment = "자산번호 관리 테이블"
+        name = "asset_seq"
 )
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)

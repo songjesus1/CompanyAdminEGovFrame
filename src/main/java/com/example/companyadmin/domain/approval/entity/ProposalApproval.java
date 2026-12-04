@@ -5,13 +5,14 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Comment;
 
 import java.time.LocalDate;
 
 @Entity
+@Comment("기안문 승인여부")
 @Table(
         name = "proposal_approval",
-        comment = "기안문 승인여부",
         indexes = {
                 @Index(name = "idx_proposal_id", columnList = "proposal_id"),
                 @Index(name = "idx_approval_status_code_id", columnList = "approval_status_code_id"),
@@ -24,10 +25,12 @@ public class ProposalApproval extends BaseEntity{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "proposal_id", comment="기안 id")
+    @Comment("기안 id")
+    @Column(name = "proposal_id")
     private Long proposalId;
 
-    @Column(name = "approval_status_code_id", comment="승인 상태 상세코드 id")
+    @Comment("승인 상태 상세코드 id")
+    @Column(name = "approval_status_code_id")
     private Long approvalStatusCodeId;
 
     public ProposalApproval(Long proposalId, Long approvalStatusCodeId) {

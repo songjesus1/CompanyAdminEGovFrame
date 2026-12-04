@@ -5,11 +5,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Comment;
 
 @Entity
+@Comment("공통그룹코드")
 @Table(
     name = "common_group_code",
-    comment = "공통그룹코드",
     uniqueConstraints = {
         @UniqueConstraint(name = "uk_common_group_code_group_code_id", columnNames = "group_code_id")
     }
@@ -21,13 +22,16 @@ public class CommonGroupCode extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "group_code_id", comment="그룹코드 id", nullable = false, length = 30)
+    @Comment("그룹코드 id")
+    @Column(name = "group_code_id", nullable = false, length = 30)
     private String groupCodeId;
 
-    @Column(name = "group_code_name", comment="그룹코드 이름", nullable = false, length = 30)
+    @Comment("그룹코드 이름")
+    @Column(name = "group_code_name", nullable = false, length = 30)
     private String groupCodeName;
 
-    @Column(name = "comment", comment="그룹코드 설명", columnDefinition = "TEXT", nullable = false)
+    @Comment("그룹코드 설명")
+    @Column(name = "comment", columnDefinition = "TEXT", nullable = false)
     private String comment;
 
     public CommonGroupCode(String groupCodeId, String groupCodeName, String comment) {

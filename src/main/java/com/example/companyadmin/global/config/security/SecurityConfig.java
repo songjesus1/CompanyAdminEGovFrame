@@ -41,9 +41,10 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
 
                         // 세부 권한 코드(detail_code_id) 기반 경로 접근 제어
+                        .requestMatchers("/api/approval/proposal-write/**").hasAuthority("APPROVAL_WRITE")
+                        .requestMatchers("/api/asset/manager/**").hasAuthority("ASSET_ALL_READ")
                         .requestMatchers("/api/system/users/**").hasAuthority("USER_ROLE_MANAGE")
                         .requestMatchers("/api/system/codes/**").hasAuthority("COMMON_CODE_MANAGE")
-                        .requestMatchers("/api/asset/manager/**").hasAuthority("ASSET_ALL_READ")
 
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll()

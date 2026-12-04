@@ -5,11 +5,12 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Comment;
 
 @Entity
+@Comment("공통상세코드")
 @Table(
     name = "common_detail_code",
-    comment = "공통상세코드",
     uniqueConstraints = {
         @UniqueConstraint(name = "uk_common_detail_code_detail_code_id", columnNames = "detail_code_id")
     },
@@ -25,22 +26,28 @@ public class CommonDetailCode extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "detail_code_id", comment="상세코드 id", nullable = false, length = 30)
+    @Comment("상세코드 id")
+    @Column(name = "detail_code_id", nullable = false, length = 30)
     private String detailCodeId;
 
-    @Column(name = "detail_code_name", comment="상세코드 이름", nullable = false, length = 30)
+    @Comment("상세코드 이름")
+    @Column(name = "detail_code_name", nullable = false, length = 30)
     private String detailCodeName;
 
-    @Column(name = "common_group_code_id", comment="그룹코드 id")
+    @Comment("그룹코드 id")
+    @Column(name = "common_group_code_id")
     private Long commonGroupCodeId;
 
-    @Column(name = "sort", comment="상세코드 정렬")
+    @Comment("상세코드 정렬")
+    @Column(name = "sort")
     private Long sort;
 
-    @Column(name = "use_yn", comment="사용여부", nullable = false, length = 2)
+    @Comment("사용여부")
+    @Column(name = "use_yn", nullable = false, length = 2)
     private String useYn;
 
-    @Column(name = "comment", comment="상세코드 설명", columnDefinition = "TEXT", nullable = false)
+    @Comment("상세코드 설명")
+    @Column(name = "comment", columnDefinition = "TEXT", nullable = false)
     private String comment;
 
     public CommonDetailCode(String detailCodeId, String detailCodeName, Long commonGroupCodeId, Long sort, String useYn, String comment) {

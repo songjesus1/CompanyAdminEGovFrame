@@ -24,7 +24,10 @@ public enum ErrorCode {
     NO_ASSET_TYPE_CODE_SEARCHED(HttpStatus.NOT_FOUND, "ASSET_MANAGER_001", "해당 id의 자산 분류 코드를 찾을 수 없습니다."),
     NO_ASSET_STATUS_CODE_SEARCHED(HttpStatus.NOT_FOUND, "ASSET_MANAGER_002", "해당 id의 자산 상태 코드를 찾을 수 없습니다."),
     NO_ASSET_WARRANTY_PERIOD_CODE_SEARCHED(HttpStatus.NOT_FOUND, "ASSET_MANAGER_003", "해당 id의 보증 기간 코드를 찾을 수 없습니다."),
-    NO_ASSET_FOUND(HttpStatus.NOT_FOUND, "ASSET_MANAGER_003", "해당 id의 자산을 찾을 수 없습니다.")
+    NO_ASSET_FOUND(HttpStatus.NOT_FOUND, "ASSET_MANAGER_004", "해당 id의 자산을 찾을 수 없습니다."),
+
+    NO_PROPOSAL_DOC_TYPE_CODE_SEARCHED(HttpStatus.NOT_FOUND, "PROPOSAL_WRITE_001", "해당 id의 기안문 문서 종류를 찾을 수 없습니다."),
+    ASSET_STATUS_TYPE_NOT_MATCH(HttpStatus.BAD_REQUEST, "PROPOSAL_WRITE_002", "신청하려는 문서 종류와 자산 상태가 맞지 않습니다."),
     ;
 
     private final HttpStatus status;

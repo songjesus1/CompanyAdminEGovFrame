@@ -38,3 +38,9 @@ out/
 
 ### 환경변수 파일 ###
 .env
+
+### docker 관련 파일 ###
+.dockerignore
+dockerfile
+docker_start.sh
+company-admin-app.tar

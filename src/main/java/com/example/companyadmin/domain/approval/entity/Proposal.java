@@ -5,13 +5,14 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.Comment;
 
 import java.time.LocalDate;
 
 @Entity
+@Comment("기안")
 @Table(
         name = "proposal",
-        comment = "기안",
         uniqueConstraints = {
                 @UniqueConstraint(name = "uk_proposal_doc_number", columnNames = "doc_number")
         },
@@ -28,28 +29,36 @@ public class Proposal extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "doc_number", comment="문서번호('AST-{연도}-{일련번호 5자리}'로 자동 채번)", nullable = false, length = 20)
+    @Comment("문서번호('AST-{연도}-{일련번호 5자리}'로 자동 채번)")
+    @Column(name = "doc_number", nullable = false, length = 20)
     private String docNumber;
 
-    @Column(name = "doc_type_code_id", comment="문서 종류 상세코드 id")
+    @Comment("문서 종류 상세코드 id")
+    @Column(name = "doc_type_code_id")
     private Long docTypeCodeId;
 
-    @Column(name = "proposal_admin_user_id", comment="기안자 id")
+    @Comment("기안자 id")
+    @Column(name = "proposal_admin_user_id")
     private Long proposalAdminUserId;
 
-    @Column(name = "title", comment="제목", nullable = false, length = 100)
+    @Comment("제목")
+    @Column(name = "title", nullable = false, length = 100)
     private String title;
 
-    @Column(name = "asset_id", comment="자산 id")
+    @Comment("자산 id")
+    @Column(name = "asset_id")
     private Long assetId;
 
-    @Column(name = "target_completion_dt", comment = "희망 처리일", nullable = false)
+    @Comment("희망 처리일")
+    @Column(name = "target_completion_dt", nullable = false)
     private LocalDate targetCompletionDt;
 
-    @Column(name = "reason", comment="상세 사유", columnDefinition = "TEXT", nullable = false)
+    @Comment("상세 사유")
+    @Column(name = "reason", columnDefinition = "TEXT", nullable = false)
     private String reason;
 
-    @Column(name = "comment", comment="비고", columnDefinition = "TEXT", nullable = false)
+    @Comment("비고")
+    @Column(name = "comment", columnDefinition = "TEXT", nullable = false)
     private String comment;
 
     public Proposal(String docNumber, Long docTypeCodeId, Long proposalAdminUserId, String title, Long assetId, LocalDate targetCompletionDt, String reason, String comment) {

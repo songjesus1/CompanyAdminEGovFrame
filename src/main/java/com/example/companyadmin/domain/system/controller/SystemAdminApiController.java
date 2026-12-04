@@ -51,7 +51,7 @@ public class SystemAdminApiController {
             @Parameter(description = "검색어 (사번 또는 이름)", example = "홍길동")
             @RequestParam(required = false) String keyword,
 
-            @ParameterObject // Swagger UI에서 page, size, sort 입력창을 깔끔하게 분리해서 보여줌
+            @ParameterObject
             @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
     ){
         PageResponse<AdminUserListResponseDto> response = systemAdminApiService.getAdminUserList(keyword, pageable);

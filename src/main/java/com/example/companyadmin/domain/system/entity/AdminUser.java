@@ -3,11 +3,12 @@ package com.example.companyadmin.domain.system.entity;
 import com.example.companyadmin.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Comment;
 
 @Entity
+@Comment("관리자 유저")
 @Table(
     name = "admin_user",
-    comment = "관리자 유저",
     uniqueConstraints = {
             @UniqueConstraint(name = "uk_admin_user_user_number", columnNames = "user_number")
     },
@@ -25,25 +26,32 @@ public class AdminUser extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "user_number", comment="사번", nullable = false, length = 30)
+    @Comment("사번")
+    @Column(name = "user_number", nullable = false, length = 30)
     private String userNumber;
 
-    @Column(name = "name", comment="이름", nullable = false, length = 30)
+    @Comment("이름")
+    @Column(name = "name", nullable = false, length = 30)
     private String name;
 
-    @Column(name = "password", comment="비밀번호", nullable = false, length = 256)
+    @Comment("비밀번호")
+    @Column(name = "password", nullable = false, length = 256)
     private String password;
 
-    @Column(name = "use_yn", comment="사용여부", nullable = false, length = 2)
+    @Comment("사용여부")
+    @Column(name = "use_yn", nullable = false, length = 2)
     private String useYn;
 
-    @Column(name = "department_code_id", comment="부서 상세코드 id")
+    @Comment("부서 상세코드 id")
+    @Column(name = "department_code_id")
     private Long departmentCodeId;
 
-    @Column(name = "job_grade_code_id", comment="직급 상세코드 id")
+    @Comment("직급 상세코드 id")
+    @Column(name = "job_grade_code_id")
     private Long jobGradeCodeId;
 
-    @Column(name = "auth_group_code_id", comment="권한 그룹 상세코드 id")
+    @Comment("권한 그룹 상세코드 id")
+    @Column(name = "auth_group_code_id")
     private Long authGroupCodeId;
 
     public AdminUser(String userNumber, String name, String password, String useYn, Long departmentCodeId, Long jobGradeCodeId, Long authGroupCodeId) {

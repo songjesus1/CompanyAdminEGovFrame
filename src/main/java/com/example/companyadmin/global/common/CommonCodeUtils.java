@@ -17,6 +17,12 @@ public class CommonCodeUtils {
     public static final String ASSET_STATUS_GROUP_CODE = "AST_STATUS";//자산 상태 코드
     public static final String WARRANTY_PERIOD_GROUP_CODE = "WRNT_PRD";//보증 기간 코드
 
+    public static final String PROPOSAL_DOCUMENT_TYPE = "DOC_TYPE";//기안문 문서 종류 코드
+
+    public static final String ASSET_ACQUISITION_REQUEST_DETAIL_TYPE = "ACQ"; //기안문 문서-자산 취득 신청
+    public static final String ASSET_STATUS_REMAIN = "REMAIN";
+    public static final String ASSET_STATUS_USING = "USING";
+
     public static List<String> adminUserGroupCodes = List.of(
             DEPARTMENT_GROUP_CODE,
             JOB_GRADE_GROUP_CODE,

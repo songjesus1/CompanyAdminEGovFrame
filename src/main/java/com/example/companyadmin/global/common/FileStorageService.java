@@ -22,7 +22,6 @@ import java.util.UUID;
 @Slf4j
 @Component
 public class FileStorageService {
-
     private final String baseUploadDir;
 
     private static final Set<String> ALLOWED_EXTENSIONS = Set.of(
