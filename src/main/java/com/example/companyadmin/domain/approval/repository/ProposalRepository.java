@@ -61,7 +61,11 @@ public interface ProposalRepository extends JpaRepository<Proposal, Long> {
             "FROM Proposal p " +
             "LEFT JOIN AdminUser au ON au.id = p.proposalAdminUserId " +
             "LEFT JOIN Asset a ON a.id = p.assetId " +
-            "LEFT JOIN ProposalApproval pa ON p.id = pa.proposalId " +
+            "LEFT JOIN ProposalApproval pa ON pa.id = (" +
+                    "    SELECT MAX(paSub.id) " +
+                    "    FROM ProposalApproval paSub " +
+                    "    WHERE paSub.proposalId = p.id" +
+                    ")" +
             "LEFT JOIN CommonDetailCode aud ON aud.id = au.departmentCodeId " +
             "WHERE a.managerId = :requestUserId AND " +
                     "pa.id IS NULL AND " +

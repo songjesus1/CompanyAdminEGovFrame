@@ -7,6 +7,8 @@ import com.example.companyadmin.global.common.PageResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
+
 public interface PendingApprovalService {
     PageResponse<PendingApprovalListResponseDto> getPendingApprovalList(
             HttpServletRequest servletRequest,
@@ -15,4 +17,6 @@ public interface PendingApprovalService {
     );
 
     PendingApprovalDetailResponseDto getPendingApprovalDetail(Long id);
+
+    void approvalProposal(HttpServletRequest servletRequest, List<Long> proposalIds);
 }

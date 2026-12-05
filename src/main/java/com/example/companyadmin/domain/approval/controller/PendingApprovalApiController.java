@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.approval.controller;
 
+import com.example.companyadmin.domain.approval.dto.pendingapproval.ApprovalRequestDto;
 import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalDetailResponseDto;
 import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListRequestDto;
 import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListResponseDto;
@@ -10,15 +11,16 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Tag(name = "결재 대기함 (approval/pending)", description = "결재 대기함 페이지 관련 api")
 @RestController
@@ -53,5 +55,18 @@ public class PendingApprovalApiController {
     ){
         PendingApprovalDetailResponseDto response = pendingApprovalService.getPendingApprovalDetail(id);
         return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "결재 승인 api",
+            description = "선택한 id에 해당하는 모든 결재들을 승인합니다."
+    )
+    @PostMapping("/approval")
+    public ResponseEntity<ApiResponse<Void>> approvalPending(
+            HttpServletRequest servletRequest,
+            @Valid @RequestBody ApprovalRequestDto request
+    ){
+        pendingApprovalService.approvalProposal(servletRequest, request.proposalIds());
+        return ResponseEntity.ok(ApiResponse.ok());
     }
 }

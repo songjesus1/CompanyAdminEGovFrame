@@ -20,8 +20,11 @@ public class CommonCodeUtils {
     public static final String PROPOSAL_DOCUMENT_TYPE = "DOC_TYPE";//기안문 문서 종류 코드
 
     public static final String ASSET_ACQUISITION_REQUEST_DETAIL_TYPE = "ACQ"; //기안문 문서-자산 취득 신청
-    public static final String ASSET_STATUS_REMAIN = "REMAIN";
-    public static final String ASSET_STATUS_USING = "USING";
+    public static final String ASSET_STATUS_REMAIN = "REMAIN"; //자산-재고
+    public static final String ASSET_STATUS_USING = "USING"; //자산-사용중
+
+    public static final String APPROVAL_STATUS = "APPROVAL_STATUS";//기안문 승인 상태
+    public static final String APPROVAL_COMPLETE = "APPROVAL_COMPLETE";//승인 완료
 
     public static List<String> adminUserGroupCodes = List.of(
             DEPARTMENT_GROUP_CODE,
