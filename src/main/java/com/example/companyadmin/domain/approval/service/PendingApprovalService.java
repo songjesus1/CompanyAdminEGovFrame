@@ -19,4 +19,6 @@ public interface PendingApprovalService {
     PendingApprovalDetailResponseDto getPendingApprovalDetail(Long id);
 
     void approvalProposal(HttpServletRequest servletRequest, List<Long> proposalIds);
+
+    void rejectProposal(HttpServletRequest servletRequest, List<Long> proposalIds);
 }

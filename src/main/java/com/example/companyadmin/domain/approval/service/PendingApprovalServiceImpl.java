@@ -45,6 +45,22 @@ public class PendingApprovalServiceImpl extends EgovAbstractServiceImpl implemen
     private final ProposalRepository proposalRepository;
     private final ProposalApprovalRepository proposalApprovalRepository;
 
+    private static @NonNull List<ProposalApproval> createProposalApprovalList(List<Proposal> proposalList, AdminUser adminUser, CommonDetailCode approvalCode) {
+        List<ProposalApproval> proposalApprovalList = new ArrayList<>();
+        for(Proposal p: proposalList){
+            if(!p.getProposalAdminUserId().equals(adminUser.getId())){
+                throw new CustomException(ErrorCode.PROPOSAL_MANAGER_ADMIN_NOT_MATCH);
+            }
+
+            //Long proposalId, Long approvalStatusCodeId
+            ProposalApproval proposalApproval = new ProposalApproval(
+                    p.getId(), approvalCode.getId()
+            );
+            proposalApprovalList.add(proposalApproval);
+        }
+        return proposalApprovalList;
+    }
+
     @Override
     public PageResponse<PendingApprovalListResponseDto> getPendingApprovalList(
             HttpServletRequest servletRequest,
@@ -85,19 +101,15 @@ public class PendingApprovalServiceImpl extends EgovAbstractServiceImpl implemen
         proposalApprovalRepository.saveAll(proposalApprovalList);
     }
 
-    private static @NonNull List<ProposalApproval> createProposalApprovalList(List<Proposal> proposalList, AdminUser adminUser, CommonDetailCode approvalCode) {
-        List<ProposalApproval> proposalApprovalList = new ArrayList<>();
-        for(Proposal p: proposalList){
-            if(!p.getProposalAdminUserId().equals(adminUser.getId())){
-                throw new CustomException(ErrorCode.PROPOSAL_MANAGER_ADMIN_NOT_MATCH);
-            }
+    @Override
+    public void rejectProposal(HttpServletRequest servletRequest, List<Long> proposalIds) {
+        AdminUser adminUser = jwtTokenProvider.getAdminUserFromAccessToken(servletRequest, adminUserRepository);
 
-            //Long proposalId, Long approvalStatusCodeId
-            ProposalApproval proposalApproval = new ProposalApproval(
-                    p.getId(), approvalCode.getId()
-            );
-            proposalApprovalList.add(proposalApproval);
-        }
-        return proposalApprovalList;
+        CommonDetailCode approvalCode = commonDetailCodeRepository.findDetailCodeByDetailCodeId(
+                CommonCodeUtils.APPROVAL_REJECT, CommonCodeUtils.APPROVAL_STATUS
+        );
+        List<Proposal> proposalList = proposalRepository.findAllById(proposalIds);
+        List<ProposalApproval> proposalApprovalList = createProposalApprovalList(proposalList, adminUser, approvalCode);
+        proposalApprovalRepository.saveAll(proposalApprovalList);
     }
 }

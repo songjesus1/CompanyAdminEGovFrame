@@ -25,6 +25,7 @@ public class CommonCodeUtils {
 
     public static final String APPROVAL_STATUS = "APPROVAL_STATUS";//기안문 승인 상태
     public static final String APPROVAL_COMPLETE = "APPROVAL_COMPLETE";//승인 완료
+    public static final String APPROVAL_REJECT = "REJECT";
 
     public static List<String> adminUserGroupCodes = List.of(
             DEPARTMENT_GROUP_CODE,

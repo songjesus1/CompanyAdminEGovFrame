@@ -69,4 +69,17 @@ public class PendingApprovalApiController {
         pendingApprovalService.approvalProposal(servletRequest, request.proposalIds());
         return ResponseEntity.ok(ApiResponse.ok());
     }
+
+    @Operation(
+            summary = "결재 반려 api",
+            description = "선택한 id에 해당하는 모든 결재들을 반려합니다."
+    )
+    @PostMapping("/reject")
+    public ResponseEntity<ApiResponse<Void>> rejectPending(
+            HttpServletRequest servletRequest,
+            @Valid @RequestBody ApprovalRequestDto request
+    ){
+        pendingApprovalService.rejectProposal(servletRequest, request.proposalIds());
+        return ResponseEntity.ok(ApiResponse.ok());
+    }
 }
