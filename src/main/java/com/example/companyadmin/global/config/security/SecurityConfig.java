@@ -44,6 +44,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/approval/proposal-write/**").hasAuthority("APPROVAL_WRITE")
                         .requestMatchers("/api/approval/pending/**").hasAuthority("APPROVAL_PENDING_READ")
                         .requestMatchers("/api/asset/manager/**").hasAuthority("ASSET_ALL_READ")
+                        .requestMatchers("/api/asset/retention/**").hasAuthority("ASSET_MY_READ")
                         .requestMatchers("/api/system/users/**").hasAuthority("USER_ROLE_MANAGE")
                         .requestMatchers("/api/system/codes/**").hasAuthority("COMMON_CODE_MANAGE")
 
