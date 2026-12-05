@@ -1,7 +1,44 @@
 package com.example.companyadmin.domain.approval.repository;
 
+import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListResponseDto;
 import com.example.companyadmin.domain.approval.entity.Proposal;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public interface ProposalRepository extends JpaRepository<Proposal, Long> {
+    @Query(
+            "SELECT new com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListResponseDto( " +
+                    "p.id, " +
+                    "p.docNumber, " +
+                    "p.title, " +
+                    "au.name, " +
+                    "aud.detailCodeName, " +
+                    "CAST(p.createdAt AS LocalDate) " +
+                    ") " +
+            "FROM Proposal p " +
+            "LEFT JOIN AdminUser au ON au.id = p.proposalAdminUserId " +
+            "LEFT JOIN Asset a ON a.id = p.assetId " +
+            "LEFT JOIN ProposalApproval pa ON p.id = pa.proposalId " +
+            "LEFT JOIN CommonDetailCode aud ON aud.id = au.departmentCodeId " +
+            "WHERE a.managerId = :requestUserId AND " +
+                    "pa.id IS NULL AND " +
+                    "(:docTypeCodeId = 0L OR p.docTypeCodeId = :docTypeCodeId) AND " +
+                    "(:createdStartAt <= p.createdAt AND p.createdAt <= :createdEndAt) AND " +
+                    "(:keyword IS NULL OR :keyword = '' " +
+                    "       OR LOWER(au.name) LIKE LOWER(CONCAT('%', :keyword, '%')))"
+    )
+    Page<PendingApprovalListResponseDto> getPendingApprovalList(
+            @Param("requestUserId")Long requestUserId,
+            @Param("docTypeCodeId")Long docTypeCodeId,
+            @Param("createdStartAt") LocalDateTime createdStartAt,
+            @Param("createdEndAt")LocalDateTime createdEndAt,
+            @Param("keyword")String keyword,
+            Pageable pageable
+    );
 }

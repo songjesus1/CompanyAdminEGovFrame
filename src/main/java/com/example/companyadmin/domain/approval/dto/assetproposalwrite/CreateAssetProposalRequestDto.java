@@ -1,4 +1,4 @@
-package com.example.companyadmin.domain.approval.dto;
+package com.example.companyadmin.domain.approval.dto.assetproposalwrite;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.v3.oas.annotations.media.Schema;

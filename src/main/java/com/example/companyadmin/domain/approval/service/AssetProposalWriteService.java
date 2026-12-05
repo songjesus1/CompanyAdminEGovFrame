@@ -1,8 +1,8 @@
 package com.example.companyadmin.domain.approval.service;
 
-import com.example.companyadmin.domain.approval.dto.CreateAssetProposalRequestDto;
-import com.example.companyadmin.domain.approval.dto.ProposalWriteAssetRequestDto;
-import com.example.companyadmin.domain.approval.dto.ProposalWriteAssetResponseDto;
+import com.example.companyadmin.domain.approval.dto.assetproposalwrite.CreateAssetProposalRequestDto;
+import com.example.companyadmin.domain.approval.dto.assetproposalwrite.ProposalWriteAssetRequestDto;
+import com.example.companyadmin.domain.approval.dto.assetproposalwrite.ProposalWriteAssetResponseDto;
 import com.example.companyadmin.domain.approval.entity.Proposal;
 import com.example.companyadmin.global.common.PageResponse;
 import jakarta.servlet.http.HttpServletRequest;

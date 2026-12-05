@@ -1,6 +1,6 @@
 package com.example.companyadmin.domain.asset.repository;
 
-import com.example.companyadmin.domain.approval.dto.ProposalWriteAssetResponseDto;
+import com.example.companyadmin.domain.approval.dto.assetproposalwrite.ProposalWriteAssetResponseDto;
 import com.example.companyadmin.domain.asset.entity.Asset;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -14,7 +14,7 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
 
     /** list */
     @Query(
-            "SELECT new com.example.companyadmin.domain.approval.dto.ProposalWriteAssetResponseDto(" +
+            "SELECT new com.example.companyadmin.domain.approval.dto.assetproposalwrite.ProposalWriteAssetResponseDto(" +
                     "a.id, " +
                     "a.assetNumber, " +
                     "tc.detailCodeName, " +

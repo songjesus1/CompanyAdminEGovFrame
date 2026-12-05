@@ -1,4 +1,4 @@
-package com.example.companyadmin.domain.approval.dto;
+package com.example.companyadmin.domain.approval.dto.assetproposalwrite;
 
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
