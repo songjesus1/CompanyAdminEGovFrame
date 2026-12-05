@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.approval.repository;
 
+import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalDetailResponseDto;
 import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListResponseDto;
 import com.example.companyadmin.domain.approval.entity.Proposal;
 import org.springframework.data.domain.Page;
@@ -12,6 +13,42 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public interface ProposalRepository extends JpaRepository<Proposal, Long> {
+    /** find */
+    @Query(
+            "SELECT new com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalDetailResponseDto(" +
+                    "p.id, " +
+                    "p.docNumber, " +
+                    "CAST(p.createdAt AS LocalDate), " +
+                    "au.name, " +
+                    "aud.detailCodeName, " +
+                    "auj.detailCodeName, " +
+                    "p.title, " +
+                    "p.reason, " +
+                    "p.targetCompletionDt, " +
+                    "p.comment, " +
+                    "at.detailCodeName, " +
+                    "a.modelName, " +
+                    "a.serialNumber, " +
+                    "a.assetNumber, " +
+                    "f.originalFileName, " +
+                    "f.fileSize, " +
+                    "CONCAT(:fileServerUrl, '/', f.filePath, '/', f.storedFileName) " +
+                    ")" +
+            "FROM Proposal p " +
+            "LEFT JOIN AdminUser au ON au.id = p.proposalAdminUserId " +
+            "LEFT JOIN CommonDetailCode aud ON aud.id = au.departmentCodeId " +
+            "LEFT JOIN CommonDetailCode auj ON auj.id = au.jobGradeCodeId " +
+            "LEFT JOIN Asset a ON a.id = p.assetId " +
+            "LEFT JOIN CommonDetailCode at ON at.id = a.typeCodeId " +
+            "LEFT JOIN AttachFile f ON f.refId = p.id AND f.refType = 'APPROVAL' " +
+            "WHERE p.id = :id"
+    )
+    PendingApprovalDetailResponseDto getPendingApprovalDetail(
+            @Param("id")Long id,
+            @Param("fileServerUrl") String fileServerUrl
+    );
+
+    /** list */
     @Query(
             "SELECT new com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListResponseDto( " +
                     "p.id, " +

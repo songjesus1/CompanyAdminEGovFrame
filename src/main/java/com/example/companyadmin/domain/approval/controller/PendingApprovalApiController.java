@@ -1,11 +1,13 @@
 package com.example.companyadmin.domain.approval.controller;
 
+import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalDetailResponseDto;
 import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListRequestDto;
 import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListResponseDto;
 import com.example.companyadmin.domain.approval.service.PendingApprovalService;
 import com.example.companyadmin.global.common.ApiResponse;
 import com.example.companyadmin.global.common.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -37,6 +39,19 @@ public class PendingApprovalApiController {
     ) {
         PageResponse<PendingApprovalListResponseDto> response =
                 pendingApprovalService.getPendingApprovalList(servletRequest, request, pageable);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "결재 대기 문서 상세 API",
+            description = "결재 대기 문서 상세정보를 조회합니다."
+    )
+    @GetMapping("/get-pending-detail")
+    public ResponseEntity<ApiResponse<PendingApprovalDetailResponseDto>> getPendingDetail(
+            @Schema(description = "문서 id", example = "1")
+            Long id
+    ){
+        PendingApprovalDetailResponseDto response = pendingApprovalService.getPendingApprovalDetail(id);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }

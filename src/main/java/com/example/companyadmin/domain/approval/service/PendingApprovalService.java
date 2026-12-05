@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.approval.service;
 
+import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalDetailResponseDto;
 import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListRequestDto;
 import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListResponseDto;
 import com.example.companyadmin.global.common.PageResponse;
@@ -12,4 +13,6 @@ public interface PendingApprovalService {
             PendingApprovalListRequestDto request,
             Pageable pageable
     );
+
+    PendingApprovalDetailResponseDto getPendingApprovalDetail(Long id);
 }

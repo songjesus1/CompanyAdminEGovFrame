@@ -76,6 +76,7 @@ jwt:
 file:
   upload-dir: ${FILE_UPLOAD_PATH}
   sub-folder-base: ${FILE_SUB_FOLDER_BASE}
+  file-server-url: ${FILE_SERVER_URL}
 
 logging:
   level:
