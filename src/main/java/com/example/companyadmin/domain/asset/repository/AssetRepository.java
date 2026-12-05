@@ -5,10 +5,36 @@ import com.example.companyadmin.domain.asset.entity.Asset;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface AssetRepository extends JpaRepository<Asset, Long> {
+    /** update */
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("""
+        UPDATE Asset a
+        SET a.statusCodeId = (
+            SELECT target.id
+            FROM CommonDetailCode target
+            WHERE target.detailCodeId = (
+                CASE (SELECT doc.detailCodeId FROM CommonDetailCode doc WHERE doc.id = :docTypeCodeId)
+                    WHEN 'ACQ' THEN 'USING'
+                    WHEN 'RET' THEN 'DISCARD'
+                    WHEN 'REP' THEN 'REPAIR'
+                    ELSE NULL
+                END
+            )
+        )
+        WHERE a.id = :id
+          AND EXISTS (
+              SELECT 1 FROM CommonDetailCode doc
+              WHERE doc.id = :docTypeCodeId
+                AND doc.detailCodeId IN ('ACQ', 'RET', 'REP')
+          )
+    """)
+    void updateAssetStaus(@Param("id")Long id, @Param("docTypeCodeId")Long docTypeCodeId);
+
     /** find */
     Asset findByIdEquals(Long id);
 

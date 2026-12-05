@@ -7,6 +7,9 @@ import com.example.companyadmin.domain.approval.entity.Proposal;
 import com.example.companyadmin.domain.approval.entity.ProposalApproval;
 import com.example.companyadmin.domain.approval.repository.ProposalApprovalRepository;
 import com.example.companyadmin.domain.approval.repository.ProposalRepository;
+import com.example.companyadmin.domain.asset.entity.AdminUserAsset;
+import com.example.companyadmin.domain.asset.repository.AdminUserAssetRepository;
+import com.example.companyadmin.domain.asset.repository.AssetRepository;
 import com.example.companyadmin.domain.system.entity.AdminUser;
 import com.example.companyadmin.domain.system.entity.CommonDetailCode;
 import com.example.companyadmin.domain.system.repository.AdminUserRepository;
@@ -41,12 +44,14 @@ public class PendingApprovalServiceImpl extends EgovAbstractServiceImpl implemen
     private final JwtTokenProvider jwtTokenProvider;
 
     private final CommonDetailCodeRepository commonDetailCodeRepository;
+    private final AssetRepository assetRepository;
     private final AdminUserRepository adminUserRepository;
+    private final AdminUserAssetRepository adminUserAssetRepository;
     private final ProposalRepository proposalRepository;
     private final ProposalApprovalRepository proposalApprovalRepository;
 
-    private static @NonNull List<ProposalApproval> createProposalApprovalList(List<Proposal> proposalList, AdminUser adminUser, CommonDetailCode approvalCode) {
-        List<ProposalApproval> proposalApprovalList = new ArrayList<>();
+    private void createProposalApprovalList(List<Proposal> proposalList, AdminUser adminUser, CommonDetailCode approvalCode, CommonDetailCode acqCode, boolean isApproval) {
+        List<AdminUserAsset> adminUserAssetList = new ArrayList<>();
         for(Proposal p: proposalList){
             if(!p.getProposalAdminUserId().equals(adminUser.getId())){
                 throw new CustomException(ErrorCode.PROPOSAL_MANAGER_ADMIN_NOT_MATCH);
@@ -56,9 +61,32 @@ public class PendingApprovalServiceImpl extends EgovAbstractServiceImpl implemen
             ProposalApproval proposalApproval = new ProposalApproval(
                     p.getId(), approvalCode.getId()
             );
-            proposalApprovalList.add(proposalApproval);
+            proposalApproval = proposalApprovalRepository.save(proposalApproval);
+
+            //승인일 경우
+            if(isApproval){
+                //자산 취득 신청일 경우 해당 유저에게 자산을 추가
+                if(p.getDocTypeCodeId().equals(acqCode.getId())){
+                    AdminUserAsset alreadyAsset = adminUserAssetRepository.findByAdminUserIdEqualsAndAssetIdEquals(
+                            p.getProposalAdminUserId(),
+                            p.getAssetId()
+                    );
+                    if(alreadyAsset == null){
+                        //Long adminUserId, Long proposalApprovalId, Long assetId
+                        AdminUserAsset adminUserAsset = new AdminUserAsset(
+                                p.getProposalAdminUserId(),
+                                proposalApproval.getId(),
+                                p.getAssetId()
+                        );
+                        adminUserAssetList.add(adminUserAsset);
+                    }
+                }
+
+                //자산 상태 변경
+                assetRepository.updateAssetStaus(p.getAssetId(), p.getDocTypeCodeId());
+            }
         }
-        return proposalApprovalList;
+        adminUserAssetRepository.saveAll(adminUserAssetList);
     }
 
     @Override
@@ -96,9 +124,11 @@ public class PendingApprovalServiceImpl extends EgovAbstractServiceImpl implemen
         CommonDetailCode approvalCode = commonDetailCodeRepository.findDetailCodeByDetailCodeId(
                 CommonCodeUtils.APPROVAL_COMPLETE, CommonCodeUtils.APPROVAL_STATUS
         );
+        CommonDetailCode acqCode = commonDetailCodeRepository.findDetailCodeByDetailCodeId(
+                CommonCodeUtils.ASSET_ACQUISITION_REQUEST_DETAIL_TYPE, CommonCodeUtils.PROPOSAL_DOCUMENT_TYPE
+        );
         List<Proposal> proposalList = proposalRepository.findAllById(proposalIds);
-        List<ProposalApproval> proposalApprovalList = createProposalApprovalList(proposalList, adminUser, approvalCode);
-        proposalApprovalRepository.saveAll(proposalApprovalList);
+        createProposalApprovalList(proposalList, adminUser, approvalCode, acqCode, true);
     }
 
     @Override
@@ -109,7 +139,6 @@ public class PendingApprovalServiceImpl extends EgovAbstractServiceImpl implemen
                 CommonCodeUtils.APPROVAL_REJECT, CommonCodeUtils.APPROVAL_STATUS
         );
         List<Proposal> proposalList = proposalRepository.findAllById(proposalIds);
-        List<ProposalApproval> proposalApprovalList = createProposalApprovalList(proposalList, adminUser, approvalCode);
-        proposalApprovalRepository.saveAll(proposalApprovalList);
+        createProposalApprovalList(proposalList, adminUser, approvalCode, null, false);
     }
 }
