@@ -30,6 +30,9 @@ public enum ErrorCode {
     ASSET_STATUS_TYPE_NOT_MATCH(HttpStatus.BAD_REQUEST, "PROPOSAL_WRITE_002", "신청하려는 문서 종류와 자산 상태가 맞지 않습니다."),
 
     PROPOSAL_MANAGER_ADMIN_NOT_MATCH(HttpStatus.FORBIDDEN, "PROPOSAL_PENDING_001", "자산 담당자가 일치하지 않습니다."),
+
+    NO_DRAFT_APPROVAL_TYPE_CODE_SEARCHED(HttpStatus.NOT_FOUND, "APPROVAL_HISTORY_001", "해당 id의 내 기안 / 결재 구분 을 찾을 수 없습니다."),
+    NO_APPROVAL_STATUS_TYPE_CODE_SEARCHED(HttpStatus.NOT_FOUND, "APPROVAL_HISTORY_002", "해당 id의 문서 상태를 찾을 수 없습니다."),
     ;
 
     private final HttpStatus status;

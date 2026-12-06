@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.approval.repository;
 
+import com.example.companyadmin.domain.approval.dto.approvalhistory.ApprovalHistoryResponseDto;
 import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalDetailResponseDto;
 import com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalListResponseDto;
 import com.example.companyadmin.domain.approval.entity.Proposal;
@@ -80,6 +81,54 @@ public interface ProposalRepository extends JpaRepository<Proposal, Long> {
             @Param("createdStartAt") LocalDateTime createdStartAt,
             @Param("createdEndAt")LocalDateTime createdEndAt,
             @Param("keyword")String keyword,
+            Pageable pageable
+    );
+
+    @Query(
+            "SELECT new com.example.companyadmin.domain.approval.dto.approvalhistory.ApprovalHistoryResponseDto(" +
+                    "p.docNumber, " +
+                    "CASE WHEN p.proposalAdminUserId = :requestUserId THEN '기안' ELSE '결재' END, " +
+                    "p.title, " +
+                    "au.name, " +
+                    "CAST(p.createdAt AS LocalDate), " +
+                    "CAST(pa.createdAt AS LocalDate), " +
+                    "COALESCE(pas.detailCodeName, '진행중') " +
+                    ") " +
+            "FROM Proposal p " +
+            "LEFT JOIN AdminUser au ON au.id = p.proposalAdminUserId " +
+            "LEFT JOIN Asset a ON a.id = p.assetId " +
+            "LEFT JOIN ProposalApproval pa ON pa.id = (" +
+            "    SELECT MAX(paSub.id) " +
+            "    FROM ProposalApproval paSub " +
+            "    WHERE paSub.proposalId = p.id" +
+            ") " +
+            "LEFT JOIN CommonDetailCode pas ON pas.id = pa.approvalStatusCodeId " +
+            "WHERE (" +
+            "(:approvalTypeCodeId IS NULL AND " +
+            "    (p.proposalAdminUserId = :requestUserId OR a.managerId = :requestUserId)) " +
+            "OR (:approvalTypeCodeId = 'PROPOSAL' AND " +
+            "    p.proposalAdminUserId = :requestUserId) " +
+            "OR (:approvalTypeCodeId IS NOT NULL AND " +
+            "    :approvalTypeCodeId <> 'PROPOSAL' AND " +
+            "    a.managerId = :requestUserId)" +
+            ") AND " +
+            "(:proposalCreatedStartAt <= p.createdAt AND " +
+            " p.createdAt <= :proposalCreatedEndAt) AND " +
+            "(:approvalStatusCodeId IS NULL " +
+            " OR (:approvalStatusCodeId = 'APPROVAL_PROGRESSING' AND pa.id IS NULL) " +
+            " OR (:approvalStatusCodeId <> 'APPROVAL_PROGRESSING' AND " +
+            "     pas.detailCodeId = :approvalStatusCodeId)) AND " +
+            "(:keyword IS NULL OR :keyword = '' " +
+            " OR LOWER(p.title) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
+            " OR LOWER(p.docNumber) LIKE LOWER(CONCAT('%', :keyword, '%')))"
+    )
+    Page<ApprovalHistoryResponseDto> getApprovalHistoryList(
+            @Param("requestUserId") Long requestUserId,
+            @Param("approvalTypeCodeId") String approvalTypeCodeId,
+            @Param("proposalCreatedStartAt") LocalDateTime proposalCreatedStartAt,
+            @Param("proposalCreatedEndAt") LocalDateTime proposalCreatedEndAt,
+            @Param("approvalStatusCodeId") String approvalStatusCodeId,
+            @Param("keyword") String keyword,
             Pageable pageable
     );
 }
