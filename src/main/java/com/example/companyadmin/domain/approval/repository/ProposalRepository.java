@@ -14,6 +14,46 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public interface ProposalRepository extends JpaRepository<Proposal, Long> {
+    /** stat */
+    @Query(
+            "SELECT COUNT(p.id) " +
+            "FROM Proposal p " +
+            "LEFT JOIN ProposalApproval pa ON pa.id = (" +
+            "    SELECT MAX(paSub.id) " +
+            "    FROM ProposalApproval paSub " +
+            "    WHERE paSub.proposalId = p.id" +
+            ")" +
+            "WHERE pa.id IS NULL "
+    )
+    Long getPendingProposalCount();
+
+    @Query(
+            "SELECT COUNT(p.id) " +
+            "FROM Proposal p " +
+            "LEFT JOIN ProposalApproval pa ON pa.id = (" +
+            "    SELECT MAX(paSub.id) " +
+            "    FROM ProposalApproval paSub " +
+            "    WHERE paSub.proposalId = p.id" +
+            ")" +
+            "WHERE pa.id IS NULL AND " +
+                    "p.proposalAdminUserId = :requestUserId"
+    )
+    Long getPendingMyProposalCount(@Param("requestUserId")Long requestUserId);
+
+    @Query(
+            "SELECT COUNT(p.id) " +
+            "FROM Proposal p " +
+            "LEFT JOIN CommonDetailCode dtc ON dtc.id = p.docTypeCodeId " +
+            "LEFT JOIN ProposalApproval pa ON pa.id = (" +
+            "    SELECT MAX(paSub.id) " +
+            "    FROM ProposalApproval paSub " +
+            "    WHERE paSub.proposalId = p.id" +
+            ")" +
+            "WHERE pa.id IS NULL AND " +
+                    "dtc.detailCodeId IN ('RET', 'REP')"
+    )
+    Long getRepairOrReturnPlannedCount();
+
     /** find */
     @Query(
             "SELECT new com.example.companyadmin.domain.approval.dto.pendingapproval.PendingApprovalDetailResponseDto(" +

@@ -11,6 +11,15 @@ import org.springframework.data.repository.query.Param;
 
 public interface AdminUserAssetRepository extends JpaRepository<AdminUserAsset, Long> {
     /** stat */
+    @Query("SELECT COUNT(aua.id) " +
+            "FROM AdminUserAsset aua " +
+            "JOIN Asset a ON a.id = aua.assetId " +
+            "JOIN CommonDetailCode cdc ON cdc.id = a.statusCodeId " +
+            "WHERE aua.adminUserId = :adminUserId " +
+            "  AND cdc.detailCodeId IN ('USING', 'REPAIR')"
+    )
+    Long getMyRetentionAssetCount(@Param("adminUserId") Long adminUserId);
+
     @Query("SELECT new com.example.companyadmin.domain.asset.dto.RetentionAssetStatResponseDto(" +
             "   COUNT(aua.id), " +
             "   CAST(MAX(pa.createdAt) AS LocalDate)" +

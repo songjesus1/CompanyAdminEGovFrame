@@ -1,5 +1,8 @@
 package com.example.companyadmin.domain.common.service;
 
+import com.example.companyadmin.domain.approval.repository.ProposalRepository;
+import com.example.companyadmin.domain.asset.repository.AdminUserAssetRepository;
+import com.example.companyadmin.domain.common.dto.DashBoardStatResponseDto;
 import com.example.companyadmin.domain.system.dto.commoncode.DetailCodeListResponseDto;
 import com.example.companyadmin.domain.system.entity.AdminUser;
 import com.example.companyadmin.domain.system.entity.CommonDetailCode;
@@ -18,18 +21,25 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 @Transactional
 public class CommonServiceImpl extends EgovAbstractServiceImpl implements CommonService {
+    private final Executor taskExecutor;
+
     private final JwtTokenProvider jwtTokenProvider;
 
     private final AdminUserRepository adminUserRepository;
     private final AdminUserAuthRepository adminUserAuthRepository;
+    private final AdminUserAssetRepository adminUserAssetRepository;
     private final CommonGroupCodeRepository commonGroupCodeRepository;
     private final CommonDetailCodeRepository commonDetailCodeRepository;
+    private final ProposalRepository proposalRepository;
 
     @Override
     public Map<String, List<DetailCodeListResponseDto>> getUsingDetailCodeList(List<String> groupCodeIds) {
@@ -69,5 +79,43 @@ public class CommonServiceImpl extends EgovAbstractServiceImpl implements Common
         AdminUser adminUser = jwtTokenProvider.getAdminUserFromAccessToken(request, adminUserRepository);
 
         return adminUserAuthRepository.findAdminMenuList(adminUser.getId());
+    }
+
+    @Override
+    public DashBoardStatResponseDto getDashBoardStatus(HttpServletRequest request) {
+        AdminUser adminUser = jwtTokenProvider.getAdminUserFromAccessToken(request, adminUserRepository);
+
+        //결재 대기 문서
+        CompletableFuture<Long> pendingProposalCount = CompletableFuture.supplyAsync(
+                proposalRepository::getPendingProposalCount,
+                taskExecutor
+        );
+
+        //진행 중인 내 기안
+        CompletableFuture<Long> pendingMyProposalCount = CompletableFuture.supplyAsync(
+                () -> proposalRepository.getPendingMyProposalCount(adminUser.getId()),
+                taskExecutor
+        );
+
+        //보유 자산 현황
+        CompletableFuture<Long> myRetentionAssetCountFuture = CompletableFuture.supplyAsync(
+                () -> adminUserAssetRepository.getMyRetentionAssetCount(adminUser.getId()),
+                taskExecutor
+        );
+
+        //수리/반납 예정
+        CompletableFuture<Long> repairOrReturnPlannedCount = CompletableFuture.supplyAsync(
+                proposalRepository::getRepairOrReturnPlannedCount,
+                taskExecutor
+        );
+
+        CompletableFuture.allOf(pendingProposalCount, pendingMyProposalCount, myRetentionAssetCountFuture, repairOrReturnPlannedCount).join();
+
+        return new DashBoardStatResponseDto(
+                pendingProposalCount.join(),
+                pendingMyProposalCount.join(),
+                myRetentionAssetCountFuture.join(),
+                repairOrReturnPlannedCount.join()
+        );
     }
 }

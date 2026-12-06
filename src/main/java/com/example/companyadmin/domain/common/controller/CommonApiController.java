@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.common.controller;
 
+import com.example.companyadmin.domain.common.dto.DashBoardStatResponseDto;
 import com.example.companyadmin.domain.common.service.CommonService;
 import com.example.companyadmin.domain.system.dto.commoncode.DetailCodeListResponseDto;
 import com.example.companyadmin.global.common.ApiResponse;
@@ -47,6 +48,18 @@ public class CommonApiController {
             HttpServletRequest request
     ){
         List<String> response = commonService.findAdminMenuList(request);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "대시보드 통계 api",
+            description = "결재 대기 문서 수, 진행 중인 내 기안 수, 보유 자산 수, 수리/반납 예정 자산 수를 가져옵니다."
+    )
+    @GetMapping("/dashboard-stat")
+    public ResponseEntity<ApiResponse<DashBoardStatResponseDto>> getDashBoardStat(
+            HttpServletRequest request
+    ){
+        DashBoardStatResponseDto response = commonService.getDashBoardStatus(request);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }
