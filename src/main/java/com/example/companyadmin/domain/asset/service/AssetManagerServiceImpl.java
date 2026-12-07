@@ -215,4 +215,17 @@ public class AssetManagerServiceImpl extends EgovAbstractServiceImpl implements 
     public List<AssetManagerAdminSearchListResponseDto> getAssetManagerAdminList(String keyword) {
         return adminUserRepository.searchAssetManagerList(keyword);
     }
+
+    @Override
+    public void updateAssetStatus(UpdateAssetStatusRequestDto request) {
+        CommonDetailCode assetStatusCode = commonDetailCodeRepository.validateGroupCode(
+                request.statusCodeId(),
+                CommonCodeUtils.ASSET_STATUS_GROUP_CODE
+        );
+        if(assetStatusCode == null || assetStatusCode.getDetailCodeId().equals(CommonCodeUtils.ASSET_STATUS_USING)){
+            throw new CustomException(ErrorCode.NO_ASSET_STATUS_CODE_SEARCHED);
+        }
+
+        assetRepository.updateAssetStatusNotUsing(request.assetIds(), request.statusCodeId());
+    }
 }

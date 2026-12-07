@@ -13,6 +13,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 public interface AssetRepository extends JpaRepository<Asset, Long> {
     /** update */
@@ -39,6 +40,18 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
           )
     """)
     void updateAssetStaus(@Param("id")Long id, @Param("docTypeCodeId")Long docTypeCodeId);
+
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query(
+            "UPDATE Asset a " +
+            "SET a.statusCodeId = :statusCodeId " +
+            "WHERE a.id IN :assetIds AND " +
+                    "EXISTS (" +
+                    "   SELECT 1 FROM CommonDetailCode sc " +
+                    "   WHERE sc.detailCodeId <> 'USING' " +
+                    ")"
+    )
+    void updateAssetStatusNotUsing(@Param("assetIds")List<Long> assetIds, @Param("statusCodeId")Long statusCodeId);
 
     /** find */
     Asset findByIdEquals(Long id);

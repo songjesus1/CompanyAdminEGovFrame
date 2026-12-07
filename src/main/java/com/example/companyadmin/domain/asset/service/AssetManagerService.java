@@ -19,4 +19,6 @@ public interface AssetManagerService {
     AssetDetailResponseDto getAssetDetail(Long id);
 
     List<AssetManagerAdminSearchListResponseDto> getAssetManagerAdminList(String keyword);
+
+    void updateAssetStatus(UpdateAssetStatusRequestDto request);
 }

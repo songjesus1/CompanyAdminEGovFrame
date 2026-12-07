@@ -55,6 +55,18 @@ public class AssetManagerApiController {
     }
 
     @Operation(
+            summary = "자산 상태 수정 api",
+            description = "선택한 id들 중 사용중이 아닌 자산들의 상태를 수정합니다."
+    )
+    @PatchMapping("/update-asset-status")
+    public ResponseEntity<ApiResponse<Void>> updateAssetStatus(
+            @Valid @RequestBody UpdateAssetStatusRequestDto request
+    ){
+        assetManagerService.updateAssetStatus(request);
+        return ResponseEntity.ok(ApiResponse.ok());
+    }
+
+    @Operation(
             summary = "자산 삭제 api",
             description = "입력한 id의 자산을 삭제합니다."
     )
