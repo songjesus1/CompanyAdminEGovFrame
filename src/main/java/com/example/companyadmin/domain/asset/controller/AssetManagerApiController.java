@@ -1,16 +1,22 @@
 package com.example.companyadmin.domain.asset.controller;
 
-import com.example.companyadmin.domain.asset.dto.CreateAssetRequestDto;
-import com.example.companyadmin.domain.asset.dto.UpdateAssetRequestDto;
+import com.example.companyadmin.domain.approval.dto.approvalhistory.ApprovalHistoryRequestDto;
+import com.example.companyadmin.domain.asset.dto.*;
 import com.example.companyadmin.domain.asset.entity.Asset;
 import com.example.companyadmin.domain.asset.service.AssetManagerService;
 import com.example.companyadmin.global.common.ApiResponse;
+import com.example.companyadmin.global.common.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -58,5 +64,18 @@ public class AssetManagerApiController {
     ){
         assetManagerService.deleteAsset(id);
         return ResponseEntity.ok(ApiResponse.ok());
+    }
+
+    @Operation(
+            summary = "전체 자산 목록 api",
+            description = "전체 자산 목록을 조회합니다."
+    )
+    @GetMapping("/list")
+    public ResponseEntity<ApiResponse<PageResponse<AssetListResponseDto>>> getRetentionAssetList(
+            @ParameterObject AssetListRequestDto request,
+            @ParameterObject @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
+    ){
+        PageResponse<AssetListResponseDto> response = assetManagerService.getAssetList(request, pageable);
+        return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }

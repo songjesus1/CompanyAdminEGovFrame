@@ -1,8 +1,6 @@
 package com.example.companyadmin.domain.asset.service;
 
-import com.example.companyadmin.domain.asset.dto.AssetCreateValidationCodeDto;
-import com.example.companyadmin.domain.asset.dto.CreateAssetRequestDto;
-import com.example.companyadmin.domain.asset.dto.UpdateAssetRequestDto;
+import com.example.companyadmin.domain.asset.dto.*;
 import com.example.companyadmin.domain.asset.entity.Asset;
 import com.example.companyadmin.domain.asset.repository.AssetRepository;
 import com.example.companyadmin.domain.system.entity.AdminUser;
@@ -13,10 +11,12 @@ import com.example.companyadmin.domain.system.repository.CommonDetailCodeReposit
 import com.example.companyadmin.domain.system.repository.CommonGroupCodeRepository;
 import com.example.companyadmin.global.common.AssetNumberGenerator;
 import com.example.companyadmin.global.common.CommonCodeUtils;
+import com.example.companyadmin.global.common.PageResponse;
 import com.example.companyadmin.global.error.CustomException;
 import com.example.companyadmin.global.error.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.egovframe.rte.fdl.cmmn.EgovAbstractServiceImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -170,5 +170,39 @@ public class AssetManagerServiceImpl extends EgovAbstractServiceImpl implements 
             throw new CustomException(ErrorCode.NO_ASSET_FOUND);
         }
         assetRepository.delete(asset);
+    }
+
+    @Override
+    public PageResponse<AssetListResponseDto> getAssetList(AssetListRequestDto request, Pageable pageable) {
+        //자산 분류 코드 검증
+        if(!request.typeCodeId().equals(0L)){
+            CommonDetailCode assetTypeCode = commonDetailCodeRepository.validateGroupCode(
+                    request.typeCodeId(),
+                    CommonCodeUtils.ASSET_TYPE_GROUP_CODE
+            );
+            if(assetTypeCode == null){
+                throw new CustomException(ErrorCode.NO_ASSET_TYPE_CODE_SEARCHED);
+            }
+        }
+
+        //자산 상태 코드 검증
+        if(!request.statusCodeId().equals(0L)){
+            CommonDetailCode assetStatusCode = commonDetailCodeRepository.validateGroupCode(
+                    request.statusCodeId(),
+                    CommonCodeUtils.ASSET_STATUS_GROUP_CODE
+            );
+            if(assetStatusCode == null){
+                throw new CustomException(ErrorCode.NO_ASSET_STATUS_CODE_SEARCHED);
+            }
+        }
+
+        return PageResponse.of(assetRepository.getAssetList(
+                request.typeCodeId(),
+                request.statusCodeId(),
+                request.introductionStartDt(),
+                request.introductionEndDt(),
+                request.keyword(),
+                request.pageAbleYn().equals("Y") ? pageable : Pageable.unpaged(pageable.getSort())
+        ));
     }
 }

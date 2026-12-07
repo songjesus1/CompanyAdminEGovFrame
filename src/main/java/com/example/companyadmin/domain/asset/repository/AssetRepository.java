@@ -1,6 +1,7 @@
 package com.example.companyadmin.domain.asset.repository;
 
 import com.example.companyadmin.domain.approval.dto.assetproposalwrite.ProposalWriteAssetResponseDto;
+import com.example.companyadmin.domain.asset.dto.AssetListResponseDto;
 import com.example.companyadmin.domain.asset.entity.Asset;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -8,6 +9,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public interface AssetRepository extends JpaRepository<Asset, Long> {
     /** update */
@@ -59,6 +63,43 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
     Page<ProposalWriteAssetResponseDto> searchProposalWriteAsset(
             @Param("docTypeCodeId")String docTypeCodeId,
             @Param("typeCodeId")Long typeCodeId,
+            @Param("keyword")String keyword,
+            Pageable pageable
+    );
+
+    @Query(
+            "SELECT new com.example.companyadmin.domain.asset.dto.AssetListResponseDto(" +
+                    "a.id, " +
+                    "a.assetNumber, " +
+                    "at.detailCodeName, " +
+                    "a.modelName, " +
+                    "au.name, " +
+                    "aud.detailCodeName, " +
+                    "a.introductionDt, " +
+                    "ast.detailCodeName " +
+                    ")" +
+            "FROM Asset a " +
+            "LEFT JOIN CommonDetailCode at ON at.id = a.typeCodeId " +
+            "LEFT JOIN CommonDetailCode ast ON ast.id = a.statusCodeId " +
+            "LEFT JOIN AdminUserAsset aua ON aua.id = (" +
+            "    SELECT MAX(auaSub.id) " +
+            "    FROM AdminUserAsset auaSub " +
+            "    WHERE auaSub.assetId = a.id" +
+            ") " +
+            "LEFT JOIN AdminUser au ON au.id = aua.adminUserId " +
+            "LEFT JOIN CommonDetailCode aud ON aud.id = au.departmentCodeId " +
+            "WHERE (:typeCodeId = 0L OR a.typeCodeId = :typeCodeId) AND " +
+                    "(:statusCodeId = 0L OR a.statusCodeId = :statusCodeId) AND " +
+                    "(:introductionStartDt <= a.introductionDt AND a.introductionDt <= :introductionEndDt) AND " +
+                    "(:keyword IS NULL OR :keyword = '' " +
+                    "       OR LOWER(COALESCE(au.name, '')) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
+                    "       OR LOWER(a.assetNumber) LIKE LOWER(CONCAT('%', :keyword, '%')))"
+    )
+    Page<AssetListResponseDto> getAssetList(
+            @Param("typeCodeId")Long typeCodeId,
+            @Param("statusCodeId")Long statusCodeId,
+            @Param("introductionStartDt") LocalDate introductionStartDt,
+            @Param("introductionEndDt") LocalDate introductionEndDt,
             @Param("keyword")String keyword,
             Pageable pageable
     );
