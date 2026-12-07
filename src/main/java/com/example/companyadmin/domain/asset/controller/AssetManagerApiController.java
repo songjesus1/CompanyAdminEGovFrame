@@ -21,6 +21,8 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Tag(name = "전체 자산 대장 (asset/manager)", description = "전체 자산 대장 관리 API")
 @RestController
 @RequestMapping("/api/asset/manager")
@@ -90,6 +92,19 @@ public class AssetManagerApiController {
             Long id
     ){
         AssetDetailResponseDto response = assetManagerService.getAssetDetail(id);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "담당자 목록 조회 api",
+            description = "담당자 목록을 조회합니다.(관리자 목록이랑 비슷한 맥락입니다.)"
+    )
+    @GetMapping("/manager-admin-list")
+    public ResponseEntity<ApiResponse<List<AssetManagerAdminSearchListResponseDto>>> getAssetManagerAdminList(
+            @Schema(description = "검색어(담당자 이름)", example = "홍길동")
+            String keyword
+    ){
+        List<AssetManagerAdminSearchListResponseDto> response = assetManagerService.getAssetManagerAdminList(keyword);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }

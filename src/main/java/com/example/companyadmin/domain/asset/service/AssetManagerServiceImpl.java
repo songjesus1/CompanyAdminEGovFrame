@@ -210,4 +210,9 @@ public class AssetManagerServiceImpl extends EgovAbstractServiceImpl implements 
     public AssetDetailResponseDto getAssetDetail(Long id) {
         return assetRepository.getAssetDetail(id);
     }
+
+    @Override
+    public List<AssetManagerAdminSearchListResponseDto> getAssetManagerAdminList(String keyword) {
+        return adminUserRepository.searchAssetManagerList(keyword);
+    }
 }
