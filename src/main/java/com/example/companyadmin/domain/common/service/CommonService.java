@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.common.service;
 
+import com.example.companyadmin.domain.common.dto.DashBoardProposalListResponseDto;
 import com.example.companyadmin.domain.common.dto.DashBoardStatResponseDto;
 import com.example.companyadmin.domain.system.dto.commoncode.DetailCodeListResponseDto;
 import jakarta.servlet.http.HttpServletRequest;
@@ -13,4 +14,6 @@ public interface CommonService {
     List<String> findAdminMenuList(HttpServletRequest request);
 
     DashBoardStatResponseDto getDashBoardStatus(HttpServletRequest request);
+
+    List<DashBoardProposalListResponseDto> getDashBoardProposalList();
 }

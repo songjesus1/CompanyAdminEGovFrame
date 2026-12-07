@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.common.controller;
 
+import com.example.companyadmin.domain.common.dto.DashBoardProposalListResponseDto;
 import com.example.companyadmin.domain.common.dto.DashBoardStatResponseDto;
 import com.example.companyadmin.domain.common.service.CommonService;
 import com.example.companyadmin.domain.system.dto.commoncode.DetailCodeListResponseDto;
@@ -60,6 +61,18 @@ public class CommonApiController {
             HttpServletRequest request
     ){
         DashBoardStatResponseDto response = commonService.getDashBoardStatus(request);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "대시보드-최근 결재 진행 현황 api",
+            description = "대시보드에서 최근 결재 진행 현황 중 최근 5개 리스트를 가져옵니다."
+    )
+    @GetMapping("/dashboard-recent-proposal-list")
+    public ResponseEntity<ApiResponse<List<DashBoardProposalListResponseDto>>> getDashBoardProposalList(
+
+    ){
+        List<DashBoardProposalListResponseDto> response = commonService.getDashBoardProposalList();
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }

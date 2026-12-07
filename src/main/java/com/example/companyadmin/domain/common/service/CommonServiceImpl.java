@@ -2,6 +2,7 @@ package com.example.companyadmin.domain.common.service;
 
 import com.example.companyadmin.domain.approval.repository.ProposalRepository;
 import com.example.companyadmin.domain.asset.repository.AdminUserAssetRepository;
+import com.example.companyadmin.domain.common.dto.DashBoardProposalListResponseDto;
 import com.example.companyadmin.domain.common.dto.DashBoardStatResponseDto;
 import com.example.companyadmin.domain.system.dto.commoncode.DetailCodeListResponseDto;
 import com.example.companyadmin.domain.system.entity.AdminUser;
@@ -117,5 +118,10 @@ public class CommonServiceImpl extends EgovAbstractServiceImpl implements Common
                 myRetentionAssetCountFuture.join(),
                 repairOrReturnPlannedCount.join()
         );
+    }
+
+    @Override
+    public List<DashBoardProposalListResponseDto> getDashBoardProposalList() {
+        return proposalRepository.getDashBoardProposalList();
     }
 }
