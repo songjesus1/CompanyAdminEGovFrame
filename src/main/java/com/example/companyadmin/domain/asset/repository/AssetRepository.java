@@ -1,6 +1,7 @@
 package com.example.companyadmin.domain.asset.repository;
 
 import com.example.companyadmin.domain.approval.dto.assetproposalwrite.ProposalWriteAssetResponseDto;
+import com.example.companyadmin.domain.asset.dto.AssetDetailResponseDto;
 import com.example.companyadmin.domain.asset.dto.AssetListResponseDto;
 import com.example.companyadmin.domain.asset.entity.Asset;
 import org.springframework.data.domain.Page;
@@ -41,6 +42,34 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
 
     /** find */
     Asset findByIdEquals(Long id);
+
+    @Query(
+            "SELECT new com.example.companyadmin.domain.asset.dto.AssetDetailResponseDto(" +
+                    "a.id, " +
+                    "a.typeCodeId, " +
+                    "a.modelName, " +
+                    "a.manufacturer, " +
+                    "a.serialNumber, " +
+                    "a.introductionDt, " +
+                    "a.price, " +
+                    "a.statusCodeId, " +
+                    "a.storeName, " +
+                    "a.warrantyPeriodCodeId, " +
+                    "au.name, " +
+                    "aud.detailCodeName, " +
+                    "a.comment" +
+                    ")" +
+            "FROM Asset a " +
+            "LEFT JOIN AdminUserAsset aua ON aua.id = (" +
+            "    SELECT MAX(auaSub.id) " +
+            "    FROM AdminUserAsset auaSub " +
+            "    WHERE auaSub.assetId = a.id" +
+            ") " +
+            "LEFT JOIN AdminUser au ON au.id = aua.adminUserId " +
+            "LEFT JOIN CommonDetailCode aud ON aud.id = au.departmentCodeId " +
+            "WHERE a.id = :id"
+    )
+    AssetDetailResponseDto getAssetDetail(@Param("id")Long id);
 
     /** list */
     @Query(

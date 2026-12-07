@@ -8,6 +8,7 @@ import com.example.companyadmin.global.common.ApiResponse;
 import com.example.companyadmin.global.common.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -76,6 +77,19 @@ public class AssetManagerApiController {
             @ParameterObject @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.DESC) Pageable pageable
     ){
         PageResponse<AssetListResponseDto> response = assetManagerService.getAssetList(request, pageable);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "자산 상세 정보 조회 api",
+            description = "자산 상세 정보를 조회합니다."
+    )
+    @GetMapping("/detail")
+    public ResponseEntity<ApiResponse<AssetDetailResponseDto>> getAssetDetail(
+            @Schema(description = "자산 id", example = "1")
+            Long id
+    ){
+        AssetDetailResponseDto response = assetManagerService.getAssetDetail(id);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }

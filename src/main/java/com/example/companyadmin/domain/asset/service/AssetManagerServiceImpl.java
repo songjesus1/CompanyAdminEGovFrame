@@ -205,4 +205,9 @@ public class AssetManagerServiceImpl extends EgovAbstractServiceImpl implements 
                 request.pageAbleYn().equals("Y") ? pageable : Pageable.unpaged(pageable.getSort())
         ));
     }
+
+    @Override
+    public AssetDetailResponseDto getAssetDetail(Long id) {
+        return assetRepository.getAssetDetail(id);
+    }
 }
