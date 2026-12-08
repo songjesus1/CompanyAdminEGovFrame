@@ -39,6 +39,8 @@ public class SecurityConfig {
                         .requestMatchers("/", "/login", "/api/auth/**").permitAll()
                         // Swagger UI 접근 허용 경로 추가
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                        // 컴포넌트 테스트 페이지 접근 허용 경로 추가
+                        .requestMatchers("/test/**").permitAll()
 
                         // 세부 권한 코드(detail_code_id) 기반 경로 접근 제어
                         .requestMatchers("/api/approval/proposal-write/**").hasAuthority("APPROVAL_WRITE")

@@ -1,0 +1,25 @@
+<%@ tag language="java" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
+<%-- Props 정의 --%>
+<%@ attribute name="text" required="true" %>
+<%@ attribute
+    name="weight"
+    required="false"
+    type="com.example.companyadmin.global.enums.FontWeight" %>  <%-- 'REGULAR'(기본값), 'MEDIUM', 'BOLD' --%>
+<%@ attribute name="color" required="false" %>   <%-- '--color-black' 또는 'black' 등 --%>
+<%@ attribute name="textSize" required="false" %> <%-- '14'(기본값) --%>
+
+<%-- 폰트 사이즈 결정 --%>
+<c:set var="fontSize" value="${empty textSize ? '14' : textSize}" />
+
+<%-- 폰트 굵기(접미사) 결정 (기본값: Regular) --%>
+<c:set var="resolvedFont"
+       value="${empty weight ? 'NotoSansKR-Regular' : weight.fontFamily}" />
+
+<%-- 색상 처리 --%>
+<c:set var="resolvedColor" value="${empty color ? 'var(--color-black)' : (color.startsWith('--') ? 'var('.concat(color).concat(')') : color)}" />
+
+<div style="font-family: '${resolvedFont}', sans-serif; font-size: ${fontSize}px; color: ${resolvedColor};">
+    ${text}
+</div>

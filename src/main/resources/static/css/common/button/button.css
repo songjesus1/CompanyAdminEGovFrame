@@ -1,0 +1,28 @@
+.btn-primary{
+    display: inline-flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--color-primary-blue);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-primary.is-disabled {
+    background-color: var(--color-gray);
+    cursor: not-allowed;
+}
+
+.btn-primary--medium{
+    padding: 10px;
+}
+
+.btn-primary--small{
+    padding: 4px 10px;
+}
+
+.btn-primary__icon{
+    width: 16px;
+    height: 16px;
+}
