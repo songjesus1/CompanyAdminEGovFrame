@@ -1,7 +1,11 @@
+@import url("./button/button.css");
+@import url("./input/textfield.css");
+
 :root {
     /* 🎨 커스텀 Hex 컬러 변수 */
     --color-black: #000000;
     --color-white: #ffffff;
+    --color-light-gray: #d1d5db;
     --color-gray: #9ca3af;
     --color-blue: #0000ff;
     --color-primary-blue: #1e82cd;

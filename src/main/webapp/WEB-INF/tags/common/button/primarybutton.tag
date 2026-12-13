@@ -5,9 +5,9 @@
 <%-- Props 정의 --%>
 <%@ attribute name="text" required="true" %>
 <%@ attribute
-    name="buttonSize"
+    name="componentSize"
     required="false"
-    type="com.example.companyadmin.global.enums.ButtonSize" %>  <%-- 'MEDIUM'(기본값), 'SMALL' --%>
+    type="com.example.companyadmin.global.enums.ComponentSize" %>  <%-- 'MEDIUM'(기본값), 'SMALL' --%>
 <%@ attribute name="leftIcon" required="false" %>  <%-- 아이콘 이미지 경로 (예: /images/icons/eye.svg) --%>
 <%@ attribute name="rightIcon" required="false" %>
 <%@ attribute name="sizeType" required="false" type="com.example.companyadmin.global.enums.SizeType" %>
@@ -17,13 +17,13 @@
 
 <%-- 기본값 처리 --%>
 
-<c:set var="btnSize"
-       value="${empty buttonSize ? 'medium' : buttonSize.size}" />
+<c:set var="cpnSize"
+       value="${empty componentSize ? 'medium' : componentSize.size}" />
 
 <%-- Enum 메서드로 width 계산 (기본값은 DEFAULT_SIZE) --%>
 <c:set var="computedWidth" value="${empty sizeType ? '' : sizeType.getComponentWidth(fixWidth)}" />
 
-<div class="btn-primary btn-primary--${btnSize} ${disabled ? 'is-disabled' : ''}"
+<div class="btn-primary btn-primary--${cpnSize} ${disabled ? 'is-disabled' : ''}"
      <c:if test="${not empty computedWidth}">style="width: ${computedWidth};"</c:if>
      <c:if test="${not empty onClick and not disabled}">onclick="${onClick}"</c:if>
      <c:if test="${disabled}">aria-disabled="true"</c:if>>

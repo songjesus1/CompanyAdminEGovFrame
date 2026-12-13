@@ -3,12 +3,12 @@
 <c:if test="${component eq 'primarybutton'}">
     <div class="controls">
         <section class="control-group">
-            <strong>buttonSize</strong>
+            <strong>componentSize</strong>
             <div class="options">
-                <button type="button" data-name="buttonSize" data-value="MEDIUM">
+                <button type="button" data-name="componentSize" data-value="MEDIUM">
                     Medium
                 </button>
-                <button type="button" data-name="buttonSize" data-value="SMALL">
+                <button type="button" data-name="componentSize" data-value="SMALL">
                     Small
                 </button>
             </div>
@@ -82,7 +82,7 @@
     <section class="preview">
         <button:primarybutton
             text="확인"
-            buttonSize="${buttonSize}"
+            componentSize="${componentSize}"
             leftIcon="${leftIcon}"
             rightIcon="${rightIcon}"
             sizeType="${sizeType}"
@@ -109,8 +109,8 @@
                 <td>버튼 안에 표시할 문구입니다. 필수 속성입니다.</td>
             </tr>
             <tr>
-                <td><code>buttonSize</code></td>
-                <td>ButtonSize</td>
+                <td><code>componentSize</code></td>
+                <td>ComponentSize</td>
                 <td>MEDIUM</td>
                 <td>MEDIUM 또는 SMALL로 버튼의 크기를 정합니다.</td>
             </tr>
@@ -162,7 +162,7 @@
         <h2>사용 예시</h2>
         <pre><code>&lt;button:primarybutton
             text="확인"
-            buttonSize="<c:out value='${buttonSize}'/>"
+            componentSize="<c:out value='${componentSize}'/>"
             leftIcon="<c:out value='${leftIcon}'/>"
             rightIcon="<c:out value='${rightIcon}'/>"
             sizeType="<c:out value='${sizeType}'/>"

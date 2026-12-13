@@ -2,11 +2,15 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="text" tagdir="/WEB-INF/tags/common/text" %>
 <%@ taglib prefix="button" tagdir="/WEB-INF/tags/common/button" %>
+<%@ taglib prefix="input" tagdir="/WEB-INF/tags/common/input" %>
 
 <%-- 지원하는 컴포넌트 이름만 허용하고, 나머지는 text로 처리 --%>
 <c:choose>
     <c:when test="${param.component eq 'primarybutton'}">
         <c:set var="component" value="primarybutton" />
+    </c:when>
+    <c:when test="${param.component eq 'textfield'}">
+        <c:set var="component" value="textfield" />
     </c:when>
     <c:otherwise>
         <c:set var="component" value="text" />
@@ -21,6 +25,9 @@
 <c:set var="leftIcon" value="${empty param.leftIcon ? '/images/eye.png' : param.leftIcon}" />
 <c:set var="rightIcon" value="${empty param.rightIcon ? '/images/eye.png' : param.rightIcon}" />
 <c:set var="disabled" value="${param.disabled eq 'true'}" />
+<c:set var="type" value="${empty param.type ? 'text' : param.type}" />
+<c:set var="value" value="${empty param.value ? '' : param.value}" />
+<c:set var="placeholder" value="${empty param.placeholder ? '' : param.placeholder}" />
 
 <!DOCTYPE html>
 <html lang="ko">
@@ -30,7 +37,6 @@
     <title>컴포넌트 테스트</title>
 
     <link rel="stylesheet" href="<c:url value='/css/common/common.css'/>">
-    <link rel="stylesheet" href="<c:url value='/css/common/button/button.css'/>">
 
     <style>
         body {
@@ -194,12 +200,21 @@
             data-value="primarybutton">
             Primary Button
         </button>
+
+        <button
+            type="button"
+            class="${component eq 'textfield' ? 'active' : ''}"
+            data-name="component"
+            data-value="textfield">
+            Text Field
+        </button>
     </aside>
 
     <main class="content">
         <h1>
             <c:choose>
                 <c:when test="${component eq 'primarybutton'}">Primary Button</c:when>
+                <c:when test="${component eq 'textfield'}">Text Field</c:when>
                 <c:otherwise>Text</c:otherwise>
             </c:choose>
             컴포넌트
@@ -211,7 +226,7 @@
 
             <%-- TestViewController가 enum으로 바인딩하는 값 --%>
             <input type="hidden" name="weight" id="weight" value="${weight}">
-            <input type="hidden" name="buttonSize" id="buttonSize" value="${buttonSize}">
+            <input type="hidden" name="componentSize" id="componentSize" value="${componentSize}">
 
             <%-- 나머지 컴포넌트 옵션 --%>
             <input type="hidden" name="color" id="color" value="${color}">
@@ -222,10 +237,14 @@
             <input type="hidden" name="rightIcon" id="rightIcon" value="${rightIcon}">
             <input type="hidden" name="disabled" id="disabled"
                    value="${disabled ? 'true' : 'false'}">
+            <input type="hidden" name="type" id="type" value="${type}">
+            <input type="hidden" name="value" id="value" value="${value}">
+            <input type="hidden" name="placeholder" id="placeholder" value="${placeholder}">
 
             <%-- 컴포넌트별 옵션, 미리보기, 문서 --%>
             <%@ include file="/WEB-INF/jsp/test/components/text/text.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/button/primarybutton.jspf" %>
+            <%@ include file="/WEB-INF/jsp/test/components/input/textfield.jspf" %>
         </form>
     </main>
 </div>
