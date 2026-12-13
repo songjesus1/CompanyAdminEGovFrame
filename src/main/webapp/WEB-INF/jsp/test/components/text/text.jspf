@@ -1,0 +1,98 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
+<c:if test="${component eq 'text'}">
+    <div class="controls">
+        <section class="control-group">
+            <strong>weight</strong>
+            <div class="options">
+                <button type="button" data-name="weight" data-value="REGULAR">Regular</button>
+                <button type="button" data-name="weight" data-value="MEDIUM">Medium</button>
+                <button type="button" data-name="weight" data-value="BOLD">Bold</button>
+            </div>
+        </section>
+
+        <section class="control-group">
+            <strong>color</strong>
+            <label class="field">
+                색상 또는 CSS 변수명
+                <input
+                    type="text"
+                    data-name="color"
+                    data-input="true"
+                    value="<c:out value='${color}'/>"
+                    placeholder="red 또는 --color-black">
+            </label>
+        </section>
+
+        <section class="control-group">
+            <strong>textSize</strong>
+            <label class="field">
+                글자 크기 (px)
+                <input
+                    type="number"
+                    min="1"
+                    data-name="textSize"
+                    data-input="true"
+                    value="<c:out value='${textSize}'/>">
+            </label>
+        </section>
+    </div>
+
+    <h2>미리보기</h2>
+    <section class="preview">
+        <text:text
+            text="기본 텍스트 컴포넌트입니다."
+            weight="${weight}"
+            color="${color}"
+            textSize="${textSize}" />
+    </section>
+
+    <section class="option-reference">
+        <h2>전체 옵션 및 설명</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>속성</th>
+                <th>타입</th>
+                <th>기본값</th>
+                <th>설명</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>text</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>화면에 표시할 문구입니다. 필수 속성입니다.</td>
+            </tr>
+            <tr>
+                <td><code>weight</code></td>
+                <td>FontWeight</td>
+                <td>REGULAR</td>
+                <td>REGULAR, MEDIUM, BOLD 중 글자 굵기를 선택합니다.</td>
+            </tr>
+            <tr>
+                <td><code>color</code></td>
+                <td>String</td>
+                <td>--color-black</td>
+                <td>CSS 색상값 또는 CSS 변수명을 지정합니다.</td>
+            </tr>
+            <tr>
+                <td><code>textSize</code></td>
+                <td>String</td>
+                <td>14</td>
+                <td>글자 크기를 지정합니다. 태그에서 px 단위로 적용됩니다.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="code-example">
+        <h2>사용 예시</h2>
+        <pre><code>&lt;text:text
+            text="기본 텍스트 컴포넌트입니다."
+            weight="<c:out value='${weight}'/>"
+            color="<c:out value='${color}'/>"
+            textSize="<c:out value='${textSize}'/>" /&gt;</code></pre>
+    </section>
+</c:if>

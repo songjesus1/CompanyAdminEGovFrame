@@ -1,0 +1,173 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
+<c:if test="${component eq 'primarybutton'}">
+    <div class="controls">
+        <section class="control-group">
+            <strong>buttonSize</strong>
+            <div class="options">
+                <button type="button" data-name="buttonSize" data-value="MEDIUM">
+                    Medium
+                </button>
+                <button type="button" data-name="buttonSize" data-value="SMALL">
+                    Small
+                </button>
+            </div>
+        </section>
+
+        <section class="control-group">
+            <strong>sizeType</strong>
+            <div class="options">
+                <button type="button" data-name="sizeType" data-value="DEFAULT_SIZE">
+                    Default
+                </button>
+                <button type="button" data-name="sizeType" data-value="FILL_MAX_SIZE">
+                    Fill max
+                </button>
+                <button type="button" data-name="sizeType" data-value="FIX_SIZE">
+                    Fixed
+                </button>
+            </div>
+        </section>
+
+        <section class="control-group">
+            <strong>fixWidth</strong>
+            <label class="field">
+                고정 너비 (px, FIX_SIZE일 때 사용)
+                <input
+                    type="number"
+                    min="1"
+                    data-name="fixWidth"
+                    data-input="true"
+                    value="<c:out value='${fixWidth}'/>">
+            </label>
+        </section>
+
+        <section class="control-group">
+            <strong>disabled</strong>
+            <div class="options">
+                <button type="button" data-name="disabled" data-value="false">
+                    Enabled
+                </button>
+                <button type="button" data-name="disabled" data-value="true">
+                    Disabled
+                </button>
+            </div>
+        </section>
+
+        <section class="control-group">
+            <strong>아이콘 경로</strong>
+            <label class="field">
+                leftIcon
+                <input
+                    type="text"
+                    data-name="leftIcon"
+                    data-input="true"
+                    value="<c:out value='${leftIcon}'/>"
+                    placeholder="/images/icons/left.svg">
+            </label>
+
+            <label class="field">
+                rightIcon
+                <input
+                    type="text"
+                    data-name="rightIcon"
+                    data-input="true"
+                    value="<c:out value='${rightIcon}'/>"
+                    placeholder="/images/icons/right.svg">
+            </label>
+        </section>
+    </div>
+
+    <h2>미리보기</h2>
+    <section class="preview">
+        <button:primarybutton
+            text="확인"
+            buttonSize="${buttonSize}"
+            leftIcon="${leftIcon}"
+            rightIcon="${rightIcon}"
+            sizeType="${sizeType}"
+            fixWidth="${fixWidth}"
+            disabled="${disabled}" />
+    </section>
+
+    <section class="option-reference">
+        <h2>전체 옵션 및 설명</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>속성</th>
+                <th>타입</th>
+                <th>기본값</th>
+                <th>설명</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>text</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>버튼 안에 표시할 문구입니다. 필수 속성입니다.</td>
+            </tr>
+            <tr>
+                <td><code>buttonSize</code></td>
+                <td>ButtonSize</td>
+                <td>MEDIUM</td>
+                <td>MEDIUM 또는 SMALL로 버튼의 크기를 정합니다.</td>
+            </tr>
+            <tr>
+                <td><code>leftIcon</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>버튼 왼쪽에 표시할 아이콘 이미지 경로입니다.</td>
+            </tr>
+            <tr>
+                <td><code>rightIcon</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>버튼 오른쪽에 표시할 아이콘 이미지 경로입니다.</td>
+            </tr>
+            <tr>
+                <td><code>sizeType</code></td>
+                <td>SizeType</td>
+                <td>DEFAULT_SIZE</td>
+                <td>
+                    DEFAULT_SIZE는 기본 너비,
+                    FILL_MAX_SIZE는 부모 너비 채우기,
+                    FIX_SIZE는 고정 너비를 사용합니다.
+                </td>
+            </tr>
+            <tr>
+                <td><code>fixWidth</code></td>
+                <td>Integer</td>
+                <td>없음</td>
+                <td>sizeType이 FIX_SIZE일 때 적용할 너비(px)입니다.</td>
+            </tr>
+            <tr>
+                <td><code>disabled</code></td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>true이면 비활성화 스타일을 적용하고 클릭 처리를 막습니다.</td>
+            </tr>
+            <tr>
+                <td><code>onClick</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>활성 상태일 때 실행할 클릭 핸들러입니다.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="code-example">
+        <h2>사용 예시</h2>
+        <pre><code>&lt;button:primarybutton
+            text="확인"
+            buttonSize="<c:out value='${buttonSize}'/>"
+            leftIcon="<c:out value='${leftIcon}'/>"
+            rightIcon="<c:out value='${rightIcon}'/>"
+            sizeType="<c:out value='${sizeType}'/>"
+            fixWidth="<c:out value='${fixWidth}'/>"
+            disabled="<c:out value='${disabled}'/>"
+            onClick="function();" /&gt;</code></pre>
+    </section>
+</c:if>

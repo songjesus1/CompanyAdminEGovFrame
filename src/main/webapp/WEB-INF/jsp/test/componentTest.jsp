@@ -3,7 +3,7 @@
 <%@ taglib prefix="text" tagdir="/WEB-INF/tags/common/text" %>
 <%@ taglib prefix="button" tagdir="/WEB-INF/tags/common/button" %>
 
-<%-- 지원하는 컴포넌트만 선택되도록 기본값 처리 --%>
+<%-- 지원하는 컴포넌트 이름만 허용하고, 나머지는 text로 처리 --%>
 <c:choose>
     <c:when test="${param.component eq 'primarybutton'}">
         <c:set var="component" value="primarybutton" />
@@ -13,13 +13,14 @@
     </c:otherwise>
 </c:choose>
 
-<c:set var="textSize" value="${empty param.textSize ? '14' : param.textSize}" />
+<%-- 요청 파라미터 기본값 --%>
 <c:set var="color" value="${empty param.color ? '--color-black' : param.color}" />
+<c:set var="textSize" value="${empty param.textSize ? '14' : param.textSize}" />
+<c:set var="sizeType" value="${empty param.sizeType ? 'DEFAULT_SIZE' : param.sizeType}" />
+<c:set var="fixWidth" value="${empty param.fixWidth ? '100' : param.fixWidth}" />
+<c:set var="leftIcon" value="${empty param.leftIcon ? '/images/eye.png' : param.leftIcon}" />
+<c:set var="rightIcon" value="${empty param.rightIcon ? '/images/eye.png' : param.rightIcon}" />
 <c:set var="disabled" value="${param.disabled eq 'true'}" />
-<c:set var="leftIcon" value="/images/eye.png" />
-<c:set var="rightIcon" value="/images/eye.png" />
-<c:set var="sizeType" value="DEFAULT_SIZE" />
-<c:set var="fixWidth" value="100" />
 
 <!DOCTYPE html>
 <html lang="ko">
@@ -75,6 +76,7 @@
 
         .content {
             flex: 1;
+            min-width: 0;
             padding: 32px;
         }
 
@@ -87,6 +89,10 @@
             flex-wrap: wrap;
             gap: 24px;
             margin-bottom: 24px;
+        }
+
+        .control-group {
+            min-width: 180px;
         }
 
         .control-group strong {
@@ -104,8 +110,21 @@
             padding: 8px 12px;
             border: 1px solid #ccc;
             border-radius: 6px;
-            background: white;
+            background: #fff;
             cursor: pointer;
+        }
+
+        .field {
+            display: block;
+            margin-top: 8px;
+        }
+
+        .field input {
+            box-sizing: border-box;
+            width: 240px;
+            max-width: 100%;
+            margin-top: 4px;
+            padding: 8px;
         }
 
         .preview {
@@ -117,8 +136,27 @@
             border-radius: 8px;
         }
 
+        .option-reference,
         .code-example {
-            margin-top: 24px;
+            margin-top: 28px;
+        }
+
+        .option-reference table {
+            width: 100%;
+            margin-top: 12px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .option-reference th,
+        .option-reference td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        .option-reference th {
+            background: #f5f5f5;
         }
 
         .code-example pre {
@@ -130,7 +168,8 @@
             line-height: 1.5;
         }
 
-        .code-example code {
+        .code-example code,
+        .option-reference code {
             font-family: monospace;
         }
     </style>
@@ -167,114 +206,33 @@
         </h1>
 
         <form id="componentForm" method="get" action="<c:url value='/test/component'/>">
+            <%-- 선택 컴포넌트 --%>
             <input type="hidden" name="component" id="component" value="${component}">
+
+            <%-- TestViewController가 enum으로 바인딩하는 값 --%>
             <input type="hidden" name="weight" id="weight" value="${weight}">
-            <input type="hidden" name="color" id="color" value="${color}">
             <input type="hidden" name="buttonSize" id="buttonSize" value="${buttonSize}">
+
+            <%-- 나머지 컴포넌트 옵션 --%>
+            <input type="hidden" name="color" id="color" value="${color}">
+            <input type="hidden" name="textSize" id="textSize" value="${textSize}">
+            <input type="hidden" name="sizeType" id="sizeType" value="${sizeType}">
+            <input type="hidden" name="fixWidth" id="fixWidth" value="${fixWidth}">
+            <input type="hidden" name="leftIcon" id="leftIcon" value="${leftIcon}">
+            <input type="hidden" name="rightIcon" id="rightIcon" value="${rightIcon}">
             <input type="hidden" name="disabled" id="disabled"
                    value="${disabled ? 'true' : 'false'}">
 
-            <div class="controls">
-                <c:if test="${component eq 'text'}">
-                    <section class="control-group">
-                        <strong>weight</strong>
-                        <div class="options">
-                            <button type="button" data-name="weight" data-value="REGULAR">Regular</button>
-                            <button type="button" data-name="weight" data-value="MEDIUM">Medium</button>
-                            <button type="button" data-name="weight" data-value="BOLD">Bold</button>
-                        </div>
-                    </section>
-
-                    <section class="control-group">
-                        <strong>color</strong>
-                        <div class="options">
-                            <button type="button" data-name="color" data-value="--color-black">
-                                Black
-                            </button>
-                            <button type="button" data-name="color" data-value="red">
-                                Red
-                            </button>
-                            <button type="button" data-name="color" data-value="blue">
-                                Blue
-                            </button>
-                        </div>
-                    </section>
-                </c:if>
-
-                <c:if test="${component eq 'primarybutton'}">
-                    <section class="control-group">
-                        <strong>size</strong>
-                        <div class="options">
-                            <button type="button" data-name="buttonSize" data-value="MEDIUM">
-                                Medium
-                            </button>
-                            <button type="button" data-name="buttonSize" data-value="SMALL">
-                                Small
-                            </button>
-                        </div>
-                    </section>
-
-                    <section class="control-group">
-                        <strong>disabled</strong>
-                        <div class="options">
-                            <button type="button" data-name="disabled" data-value="false">
-                                Enabled
-                            </button>
-                            <button type="button" data-name="disabled" data-value="true">
-                                Disabled
-                            </button>
-                        </div>
-                    </section>
-                </c:if>
-            </div>
+            <%-- 컴포넌트별 옵션, 미리보기, 문서 --%>
+            <%@ include file="/WEB-INF/jsp/test/components/text/text.jspf" %>
+            <%@ include file="/WEB-INF/jsp/test/components/button/primarybutton.jspf" %>
         </form>
-
-        <section class="preview">
-            <c:if test="${component eq 'text'}">
-                <text:text
-                    text="기본 텍스트 컴포넌트입니다."
-                    weight="${weight}"
-                    color="${color}"
-                    textSize="${textSize}"/>
-            </c:if>
-
-            <c:if test="${component eq 'primarybutton'}">
-                <button:primarybutton
-                    text="확인"
-                    buttonSize="${buttonSize}"
-                    leftIcon="${leftIcon}"
-                    rightIcon="${rightIcon}"
-                    disabled="${disabled}" />
-            </c:if>
-        </section>
-
-        <section class="code-example">
-            <h2>사용 예시</h2>
-
-            <c:if test="${component eq 'text'}">
-                <pre><code>&lt;text:text
-                text="기본 텍스트 컴포넌트입니다."
-                weight="<c:out value='${weight}'/>"
-                color="<c:out value='${color}'/>"
-                textSize="<c:out value='${textSize}'/>" /&gt;</code></pre>
-            </c:if>
-
-            <c:if test="${component eq 'primarybutton'}">
-                <pre><code>&lt;button:primarybutton
-                text="확인"
-                buttonSize="<c:out value='${buttonSize}'/>"
-                leftIcon="<c:out value='${leftIcon}'/>"
-                rightIcon="<c:out value='${rightIcon}'/>"
-                sizeType="<c:out value='${sizeType}'/>"
-                fixWidth="<c:out value='${fixWidth}'/>"
-                disabled="<c:out value='${disabled}'/>"
-                onClick="function();" /&gt;</code></pre>
-            </c:if>
-        </section>
     </main>
 </div>
 
 <script>
+    const form = document.getElementById("componentForm");
+
     document.querySelectorAll("[data-name][data-value]").forEach((button) => {
         button.addEventListener("click", () => {
             const input = document.getElementById(button.dataset.name);
@@ -284,7 +242,20 @@
             }
 
             input.value = button.dataset.value;
-            document.getElementById("componentForm").requestSubmit();
+            form.requestSubmit();
+        });
+    });
+
+    document.querySelectorAll("[data-name][data-input]").forEach((input) => {
+        input.addEventListener("change", () => {
+            const hiddenInput = document.getElementById(input.dataset.name);
+
+            if (!hiddenInput) {
+                return;
+            }
+
+            hiddenInput.value = input.value;
+            form.requestSubmit();
         });
     });
 </script>
