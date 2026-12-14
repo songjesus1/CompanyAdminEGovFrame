@@ -3,6 +3,7 @@
 <%@ taglib prefix="text" tagdir="/WEB-INF/tags/common/text" %>
 <%@ taglib prefix="button" tagdir="/WEB-INF/tags/common/button" %>
 <%@ taglib prefix="input" tagdir="/WEB-INF/tags/common/input" %>
+<%@ taglib prefix="dashboard" tagdir="/WEB-INF/tags/common/dashboard" %>
 
 <%-- 지원하는 컴포넌트 이름만 허용하고, 나머지는 text로 처리 --%>
 <c:choose>
@@ -12,6 +13,9 @@
     <c:when test="${param.component eq 'textfield'}">
         <c:set var="component" value="textfield" />
     </c:when>
+    <c:when test="${param.component eq 'dashboardGuide'}">
+        <c:set var="component" value="dashboardGuide" />
+    </c:when>
     <c:otherwise>
         <c:set var="component" value="text" />
     </c:otherwise>
@@ -19,11 +23,13 @@
 
 <%-- 요청 파라미터 기본값 --%>
 <c:set var="color" value="${empty param.color ? '--color-black' : param.color}" />
+<c:set var="backgroundColor" value="${empty param.backgroundColor ? '--color-black' : param.backgroundColor}" />
 <c:set var="textSize" value="${empty param.textSize ? '14' : param.textSize}" />
 <c:set var="sizeType" value="${empty param.sizeType ? 'DEFAULT_SIZE' : param.sizeType}" />
 <c:set var="fixWidth" value="${empty param.fixWidth ? '100' : param.fixWidth}" />
 <c:set var="leftIcon" value="${empty param.leftIcon ? '/images/eye.png' : param.leftIcon}" />
 <c:set var="rightIcon" value="${empty param.rightIcon ? '/images/eye.png' : param.rightIcon}" />
+<c:set var="icon" value="${empty param.icon ? '/images/eye.png' : param.icon}" />
 <c:set var="disabled" value="${param.disabled eq 'true'}" />
 <c:set var="type" value="${empty param.type ? 'text' : param.type}" />
 <c:set var="value" value="${empty param.value ? '' : param.value}" />
@@ -208,6 +214,14 @@
             data-value="textfield">
             Text Field
         </button>
+
+        <button
+            type="button"
+            class="${component eq 'dashboardGuide' ? 'active' : ''}"
+            data-name="component"
+            data-value="dashboardGuide">
+            DashboardGuide
+        </button>
     </aside>
 
     <main class="content">
@@ -215,6 +229,7 @@
             <c:choose>
                 <c:when test="${component eq 'primarybutton'}">Primary Button</c:when>
                 <c:when test="${component eq 'textfield'}">Text Field</c:when>
+                <c:when test="${component eq 'dashboardGuide'}">DashboardGuide</c:when>
                 <c:otherwise>Text</c:otherwise>
             </c:choose>
             컴포넌트
@@ -230,11 +245,13 @@
 
             <%-- 나머지 컴포넌트 옵션 --%>
             <input type="hidden" name="color" id="color" value="${color}">
+            <input type="hidden" name="backgroundColor" id="backgroundColor" value="${backgroundColor}">
             <input type="hidden" name="textSize" id="textSize" value="${textSize}">
             <input type="hidden" name="sizeType" id="sizeType" value="${sizeType}">
             <input type="hidden" name="fixWidth" id="fixWidth" value="${fixWidth}">
             <input type="hidden" name="leftIcon" id="leftIcon" value="${leftIcon}">
             <input type="hidden" name="rightIcon" id="rightIcon" value="${rightIcon}">
+            <input type="hidden" name="icon" id="icon" value="${icon}">
             <input type="hidden" name="disabled" id="disabled"
                    value="${disabled ? 'true' : 'false'}">
             <input type="hidden" name="type" id="type" value="${type}">
@@ -245,6 +262,7 @@
             <%@ include file="/WEB-INF/jsp/test/components/text/text.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/button/primarybutton.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/input/textfield.jspf" %>
+            <%@ include file="/WEB-INF/jsp/test/components/dashboard/dashboardGuide.jspf" %>
         </form>
     </main>
 </div>

@@ -1,0 +1,110 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
+<c:if test="${component eq 'dashboardGuide'}">
+    <div class="controls">
+        <section class="control-group">
+            <strong>backgroundColor</strong>
+            <label class="field">
+                배경 색상 또는 CSS 변수명
+                <input
+                    type="text"
+                    data-name="backgroundColor"
+                    data-input="true"
+                    value="<c:out value='${backgroundColor}'/>"
+                    placeholder="red 또는 --color-black">
+            </label>
+        </section>
+
+        <section class="control-group">
+            <strong>아이콘 경로</strong>
+            <label class="field">
+                icon
+                <input
+                    type="text"
+                    data-name="icon"
+                    data-input="true"
+                    value="<c:out value='${icon}'/>"
+                    placeholder="/images/icons/icon.svg">
+            </label>
+        </section>
+
+        <section class="control-group">
+            <strong>value</strong>
+            <label class="field">
+                통계 값
+                <input
+                    type="text"
+                    data-name="value"
+                    data-input="true"
+                    value="<c:out value='${value}'/>"
+                    placeholder="value">
+            </label>
+        </section>
+    </div>
+
+    <h2>미리보기</h2>
+    <section class="preview">
+        <dashboard:dashboardGuide
+            title="제목"
+            backgroundColor="${backgroundColor}"
+            icon="${icon}"
+            bindValue="bindValue"
+            value="${value}" />
+    </section>
+
+    <section class="option-reference">
+        <h2>전체 옵션 및 설명</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>속성</th>
+                <th>타입</th>
+                <th>기본값</th>
+                <th>설명</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>title</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>가이드 제목 텍스트입니다.</td>
+            </tr>
+            <tr>
+                <td><code>backgroundColor</code></td>
+                <td>String</td>
+                <td>--color-black</td>
+                <td>가이드 배경 색상입니다.</td>
+            </tr>
+            <tr>
+                <td><code>icon</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>가이드에 표시될 아이콘 이미지 경로입니다.</td>
+            </tr>
+            <tr>
+                <td><code>bindValue</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>값을 입력할 경우 해당 변수값에 따라 value값이 보이게 됩니다.</td>
+            </tr>
+            <tr>
+                <td><code>value</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>가이드에 표시될 통계 값입니다.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="code-example">
+        <h2>사용 예시</h2>
+        <pre><code>&lt;dashboard:dashboardGuide
+            title="제목"
+            backgroundColor="<c:out value='${backgroundColor}'/>"
+            icon="<c:out value='${icon}'/>"
+            bindValue="bindValue"
+            value="<c:out value='${value}'/>" /&gt;</code></pre>
+    </section>
+</c:if>

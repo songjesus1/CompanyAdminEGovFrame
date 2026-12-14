@@ -2,6 +2,7 @@
 @import url("./input/textfield.css");
 @import url("./sidebar.css");
 @import url("./dialog.css");
+@import url("./dashboard/dashboardGuide.css");
 
 :root {
     /* 🎨 커스텀 Hex 컬러 변수 */

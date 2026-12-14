@@ -1,0 +1,25 @@
+.dashboardGuideBackground{
+    width: 200px;
+    display: inline-flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 4px;
+    border-radius: 8px;
+}
+
+.dashboardGuideContent{
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.dashboardGuideIcon{
+    width: 24px;
+    height: 24px;
+}
+
+.dashboardGuideValue{
+    font-family: "NotoSansKR-Bold", sans-serif;
+    font-size: 32px;
+    color: var(--color-white);
+}
