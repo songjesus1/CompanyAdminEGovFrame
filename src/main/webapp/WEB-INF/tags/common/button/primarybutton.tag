@@ -14,6 +14,7 @@
 <%@ attribute name="fixWidth" required="false" type="java.lang.Integer" %>
 <%@ attribute name="disabled" required="false" type="java.lang.Boolean" %>
 <%@ attribute name="onClick" required="false" %>
+<%@ attribute name="bindDisabled" required="false" %> <%-- 바인딩할 JS 상태 변수명 (예: isValid) --%>
 
 <%-- 기본값 처리 --%>
 
@@ -23,10 +24,11 @@
 <%-- Enum 메서드로 width 계산 (기본값은 DEFAULT_SIZE) --%>
 <c:set var="computedWidth" value="${empty sizeType ? '' : sizeType.getComponentWidth(fixWidth)}" />
 
-<div class="btn-primary btn-primary--${cpnSize} ${disabled ? 'is-disabled' : ''}"
+<div class="btn-primary btn-primary--${cpnSize} ${disabled or not empty bindDisabled ? 'is-disabled' : ''}"
+     <c:if test="${not empty bindDisabled}">data-bind-disabled="${bindDisabled}"</c:if>
      <c:if test="${not empty computedWidth}">style="width: ${computedWidth};"</c:if>
      <c:if test="${not empty onClick and not disabled}">onclick="${onClick}"</c:if>
-     <c:if test="${disabled}">aria-disabled="true"</c:if>>
+     <c:if test="${disabled or not empty bindDisabled}">aria-disabled="true"</c:if>>
 
     <c:if test="${not empty leftIcon}">
         <img src="${leftIcon}" alt="" class="btn-primary__icon" />

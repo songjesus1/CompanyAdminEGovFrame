@@ -1,59 +1,66 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- Spring Boot 3.x (Jakarta EE) 기준 JSTL URI --%>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="cmm" tagdir="/WEB-INF/tags/common" %>
+<%@ taglib prefix="text" tagdir="/WEB-INF/tags/common/text" %>
+<%@ taglib prefix="button" tagdir="/WEB-INF/tags/common/button" %>
+<%@ taglib prefix="input" tagdir="/WEB-INF/tags/common/input" %>
+<%@ taglib prefix="dialog" tagdir="/WEB-INF/tags/common/dialog" %>
 
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>게시글 목록</title>
-    <%-- WebMvcConfig에 등록한 static 리소스 경로 사용 --%>
-    <link rel="stylesheet" href="<c:url value='/css/style.css'/>">
-</head>
-<body>
+<cmm:loginlayout>
+    <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center;">
+        <div style="display: flex; gap: 10px">
+            <img src="/images/logo.png" alt="스마트자산" style="width: 24px; height: 24px;" />
+            <text:text text="스마트자산" weight="BOLD" color="--color-title" />
+        </div>
+        <text:text text="전자결재 및 자산·비품 통합 관리 시스템" weight="BOLD" color="--color-title" />
+        <input:textfield
+            title="사번"
+            componentSize="MEDIUM"
+            type="text"
+            value=""
+            placeholder="사번을 입력하세요"
+            leftIcon="/images/user.png"
+            sizeType="FIX_SIZE"
+            fixWidth="300"
+            disabled="false"
+            onInput="LoginPage.handleInput('userNumber', this.value)" />
 
-    <h1>게시글 목록 (총 ${pageData.totalElements}건)</h1>
+        <input:textfield
+            title="비밀번호"
+            componentSize="MEDIUM"
+            type="password"
+            value=""
+            placeholder="비밀번호를 입력하세요"
+            leftIcon="/images/lock.png"
+            rightIcon="/images/eye.png"
+            onRightIconClick="LoginPage.togglePassword(this)"
+            sizeType="FIX_SIZE"
+            fixWidth="300"
+            disabled="false"
+            onInput="LoginPage.handleInput('password', this.value)" />
 
-    <table>
-        <thead>
-            <tr>
-                <th>번호</th>
-                <th>제목</th>
-                <th>작성자</th>
-                <th>작성일</th>
-            </tr>
-        </thead>
-        <tbody>
-            <%-- JSTL 조건문 및 반복문 예시 --%>
-            <c:choose>
-                <c:when test="${empty pageData.content}">
-                    <tr>
-                        <td colspan="4">등록된 게시글이 없습니다.</td>
-                    </tr>
-                </c:when>
-                <c:otherwise>
-                    <c:forEach var="item" items="${pageData.content}" varStatus="status">
-                        <tr>
-                            <td>${item.id}</td>
-                            <td>
-                                <%-- XSS 방지를 위해 c:out 사용 권장 --%>
-                                <a href="<c:url value='/board/${item.id}'/>">
-                                    <c:out value="${item.title}"/>
-                                </a>
-                            </td>
-                            <td><c:out value="${item.createdBy}"/></td>
-                            <td>${item.createdAt}</td>
-                        </tr>
-                    </c:forEach>
-                </c:otherwise>
-            </c:choose>
-        </tbody>
-    </table>
+        <button:primarybutton
+            text="로그인"
+            sizeType="FIX_SIZE"
+            fixWidth="300"
+            onClick="LoginPage.submitLogin()"
+            bindDisabled="isValid"/>
+    </div>
 
-    <%-- 공통 JS 호출 (REST API 연동 등) --%>
-    <script src="<c:url value='/js/common.js'/>"></script>
-</body>
-</html>
+    <dialog:customDialog
+        title="로그인 실패"
+        bindOpen="isErrorOpen"
+        onClose="LoginPage.closeErrorDialog()">
+        <%-- 오류 메시지가 자동으로 바인딩되는 영역 --%>
+        <p data-bind-text="errorMessage" style="width: 100%; text-align: center; font-size: 14px; color: var(--color-black);"></p>
+
+        <div style="display: flex; justify-content: center; padding: 10px;">
+            <button:primarybutton
+                text="확인"
+                sizeType="FIX_SIZE"
+                fixWidth="100"
+                onClick="LoginPage.closeErrorDialog()" />
+        </div>
+    </dialog:customDialog>
+
+    <script src="/js/pages/login.js"></script>
+</cmm:loginlayout>

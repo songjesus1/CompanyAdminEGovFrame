@@ -149,6 +149,12 @@
                 <td>true이면 비활성화 스타일을 적용하고 클릭 처리를 막습니다.</td>
             </tr>
             <tr>
+                <td><code>bindDisabled</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>값을 입력할 경우 해당 변수값에 따라 disable 처리를 합니다.</td>
+            </tr>
+            <tr>
                 <td><code>onClick</code></td>
                 <td>String</td>
                 <td>없음</td>
@@ -168,6 +174,7 @@
             sizeType="<c:out value='${sizeType}'/>"
             fixWidth="<c:out value='${fixWidth}'/>"
             disabled="<c:out value='${disabled}'/>"
+            bindDisabled="isValid"
             onClick="function();" /&gt;</code></pre>
     </section>
 </c:if>

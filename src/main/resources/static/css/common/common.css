@@ -1,8 +1,11 @@
 @import url("./button/button.css");
 @import url("./input/textfield.css");
+@import url("./sidebar.css");
+@import url("./dialog.css");
 
 :root {
     /* 🎨 커스텀 Hex 컬러 변수 */
+    --color-title: #23374b;
     --color-black: #000000;
     --color-white: #ffffff;
     --color-light-gray: #d1d5db;
@@ -35,4 +38,5 @@
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
