@@ -10,8 +10,17 @@
     <c:when test="${param.component eq 'primarybutton'}">
         <c:set var="component" value="primarybutton" />
     </c:when>
+    <c:when test="${param.component eq 'outlinedButton'}">
+        <c:set var="component" value="outlinedButton" />
+    </c:when>
     <c:when test="${param.component eq 'textfield'}">
         <c:set var="component" value="textfield" />
+    </c:when>
+    <c:when test="${param.component eq 'textBox'}">
+        <c:set var="component" value="textBox" />
+    </c:when>
+    <c:when test="${param.component eq 'radioButton'}">
+        <c:set var="component" value="radioButton" />
     </c:when>
     <c:when test="${param.component eq 'dashboardGuide'}">
         <c:set var="component" value="dashboardGuide" />
@@ -23,7 +32,9 @@
 
 <%-- 요청 파라미터 기본값 --%>
 <c:set var="color" value="${empty param.color ? '--color-black' : param.color}" />
+<c:set var="textColor" value="${empty param.textColor ? '--color-black' : param.textColor}" />
 <c:set var="backgroundColor" value="${empty param.backgroundColor ? '--color-black' : param.backgroundColor}" />
+<c:set var="borderColor" value="${empty param.borderColor ? '--color-gray' : param.borderColor}" />
 <c:set var="textSize" value="${empty param.textSize ? '14' : param.textSize}" />
 <c:set var="sizeType" value="${empty param.sizeType ? 'DEFAULT_SIZE' : param.sizeType}" />
 <c:set var="fixWidth" value="${empty param.fixWidth ? '100' : param.fixWidth}" />
@@ -31,6 +42,7 @@
 <c:set var="rightIcon" value="${empty param.rightIcon ? '/images/eye.png' : param.rightIcon}" />
 <c:set var="icon" value="${empty param.icon ? '/images/eye.png' : param.icon}" />
 <c:set var="disabled" value="${param.disabled eq 'true'}" />
+<c:set var="isChecked" value="${param.isChecked eq 'true'}" />
 <c:set var="type" value="${empty param.type ? 'text' : param.type}" />
 <c:set var="value" value="${empty param.value ? '' : param.value}" />
 <c:set var="placeholder" value="${empty param.placeholder ? '' : param.placeholder}" />
@@ -209,10 +221,34 @@
 
         <button
             type="button"
+            class="${component eq 'outlinedButton' ? 'active' : ''}"
+            data-name="component"
+            data-value="outlinedButton">
+            Outlined Button
+        </button>
+
+        <button
+            type="button"
             class="${component eq 'textfield' ? 'active' : ''}"
             data-name="component"
             data-value="textfield">
             Text Field
+        </button>
+
+        <button
+            type="button"
+            class="${component eq 'textBox' ? 'active' : ''}"
+            data-name="component"
+            data-value="textBox">
+            Text Box
+        </button>
+
+        <button
+            type="button"
+            class="${component eq 'radioButton' ? 'active' : ''}"
+            data-name="component"
+            data-value="radioButton">
+            RadioButton
         </button>
 
         <button
@@ -228,7 +264,10 @@
         <h1>
             <c:choose>
                 <c:when test="${component eq 'primarybutton'}">Primary Button</c:when>
+                <c:when test="${component eq 'outlinedButton'}">Outlined Button</c:when>
                 <c:when test="${component eq 'textfield'}">Text Field</c:when>
+                <c:when test="${component eq 'textBox'}">Text Box</c:when>
+                <c:when test="${component eq 'radioButton'}">RadioButton</c:when>
                 <c:when test="${component eq 'dashboardGuide'}">DashboardGuide</c:when>
                 <c:otherwise>Text</c:otherwise>
             </c:choose>
@@ -245,7 +284,9 @@
 
             <%-- 나머지 컴포넌트 옵션 --%>
             <input type="hidden" name="color" id="color" value="${color}">
+            <input type="hidden" name="textColor" id="textColor" value="${textColor}">
             <input type="hidden" name="backgroundColor" id="backgroundColor" value="${backgroundColor}">
+            <input type="hidden" name="borderColor" id="borderColor" value="${borderColor}">
             <input type="hidden" name="textSize" id="textSize" value="${textSize}">
             <input type="hidden" name="sizeType" id="sizeType" value="${sizeType}">
             <input type="hidden" name="fixWidth" id="fixWidth" value="${fixWidth}">
@@ -254,6 +295,8 @@
             <input type="hidden" name="icon" id="icon" value="${icon}">
             <input type="hidden" name="disabled" id="disabled"
                    value="${disabled ? 'true' : 'false'}">
+            <input type="hidden" name="isChecked" id="isChecked"
+                   value="${isChecked ? 'true' : 'false'}">
             <input type="hidden" name="type" id="type" value="${type}">
             <input type="hidden" name="value" id="value" value="${value}">
             <input type="hidden" name="placeholder" id="placeholder" value="${placeholder}">
@@ -261,7 +304,10 @@
             <%-- 컴포넌트별 옵션, 미리보기, 문서 --%>
             <%@ include file="/WEB-INF/jsp/test/components/text/text.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/button/primarybutton.jspf" %>
+            <%@ include file="/WEB-INF/jsp/test/components/button/outlinedButton.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/input/textfield.jspf" %>
+            <%@ include file="/WEB-INF/jsp/test/components/input/textBox.jspf" %>
+            <%@ include file="/WEB-INF/jsp/test/components/input/radioButton.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/dashboard/dashboardGuide.jspf" %>
         </form>
     </main>

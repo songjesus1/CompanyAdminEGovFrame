@@ -9,20 +9,32 @@
     cursor: pointer;
 }
 
-.btn-primary.is-disabled {
+.btn-outlined{
+    display: inline-flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--color-white);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-primary.is-disabled,
+.btn-outlined.is-disabled {
     background-color: var(--color-gray);
     cursor: not-allowed;
 }
 
-.btn-primary--medium{
+.btn-primary--medium,.btn-outlined--medium{
     padding: 10px;
 }
 
-.btn-primary--small{
+.btn-primary--small,.btn-outlined--small{
     padding: 4px 10px;
 }
 
-.btn-primary__icon{
+.btn-primary__icon,.btn-outlined__icon{
     width: 16px;
     height: 16px;
 }

@@ -1,0 +1,145 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
+<c:if test="${component eq 'textBox'}">
+    <div class="controls">
+        <section class="control-group">
+            <strong>value</strong>
+            <label class="field">
+                텍스트 입력 값
+                <input
+                    type="text"
+                    data-name="value"
+                    data-input="true"
+                    value="<c:out value='${value}'/>"
+                    placeholder="value">
+            </label>
+        </section>
+        <section class="control-group">
+            <strong>placeholder</strong>
+            <label class="field">
+                텍스트 입력 전 가이드 텍스트
+                <input
+                    type="text"
+                    data-name="placeholder"
+                    data-input="true"
+                    value="<c:out value='${placeholder}'/>"
+                    placeholder="placeholder">
+            </label>
+        </section>
+        <section class="control-group">
+            <strong>disabled</strong>
+            <div class="options">
+                <button type="button" data-name="disabled" data-value="false">
+                    Enabled
+                </button>
+                <button type="button" data-name="disabled" data-value="true">
+                    Disabled
+                </button>
+            </div>
+        </section>
+        <section class="control-group">
+            <strong>sizeType</strong>
+            <div class="options">
+                <button type="button" data-name="sizeType" data-value="DEFAULT_SIZE">
+                    Default
+                </button>
+                <button type="button" data-name="sizeType" data-value="FILL_MAX_SIZE">
+                    Fill max
+                </button>
+                <button type="button" data-name="sizeType" data-value="FIX_SIZE">
+                    Fixed
+                </button>
+            </div>
+        </section>
+
+        <section class="control-group">
+            <strong>fixWidth</strong>
+            <label class="field">
+                고정 너비 (px, FIX_SIZE일 때 사용)
+                <input
+                    type="number"
+                    min="1"
+                    data-name="fixWidth"
+                    data-input="true"
+                    value="<c:out value='${fixWidth}'/>">
+            </label>
+        </section>
+    </div>
+
+    <h2>미리보기</h2>
+    <section class="preview">
+        <input:textBox
+            value="${value}"
+            placeholder="${placeholder}"
+            sizeType="${sizeType}"
+            fixWidth="${fixWidth}"
+            disabled="${disabled}" />
+    </section>
+
+    <section class="option-reference">
+        <h2>전체 옵션 및 설명</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>속성</th>
+                <th>타입</th>
+                <th>기본값</th>
+                <th>설명</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>value</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>텍스트박스에 입력된 값입니다.</td>
+            </tr>
+            <tr>
+                <td><code>placeholder</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>텍스트박스에 입력되기 전에 나타나는 가이드 텍스트입니다.</td>
+            </tr>
+            <tr>
+                <td><code>sizeType</code></td>
+                <td>SizeType</td>
+                <td>DEFAULT_SIZE</td>
+                <td>
+                    DEFAULT_SIZE는 기본 너비,
+                    FILL_MAX_SIZE는 부모 너비 채우기,
+                    FIX_SIZE는 고정 너비를 사용합니다.
+                </td>
+            </tr>
+            <tr>
+                <td><code>fixWidth</code></td>
+                <td>Integer</td>
+                <td>없음</td>
+                <td>sizeType이 FIX_SIZE일 때 적용할 너비(px)입니다.</td>
+            </tr>
+            <tr>
+                <td><code>disabled</code></td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>true이면 비활성화 스타일을 적용하고 입력을 막습니다.</td>
+            </tr>
+            <tr>
+                <td><code>onInput</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>텍스트박스의 입력값이 바뀔 때마다 실시간으로 실행됩니다.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="code-example">
+        <h2>사용 예시</h2>
+        <pre><code>&lt;input:textBox
+            value="<c:out value='${value}'/>"
+            placeholder="<c:out value='${placeholder}'/>"
+            sizeType="<c:out value='${sizeType}'/>"
+            fixWidth="<c:out value='${fixWidth}'/>"
+            disabled="<c:out value='${disabled}'/>"
+            onInput="function();" /&gt;</code></pre>
+    </section>
+</c:if>

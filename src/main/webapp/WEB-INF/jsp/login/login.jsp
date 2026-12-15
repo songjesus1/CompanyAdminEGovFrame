@@ -50,15 +50,17 @@
         title="로그인 실패"
         bindOpen="isErrorOpen"
         onClose="LoginPage.closeErrorDialog()">
-        <%-- 오류 메시지가 자동으로 바인딩되는 영역 --%>
-        <p data-bind-text="errorMessage" style="width: 100%; text-align: center; font-size: 14px; color: var(--color-black);"></p>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 10px;">
+            <%-- 오류 메시지가 자동으로 바인딩되는 영역 --%>
+            <p data-bind-text="errorMessage" style="width: 100%; text-align: center; font-size: 14px; color: var(--color-black);"></p>
 
-        <div style="display: flex; justify-content: center; padding: 10px;">
-            <button:primarybutton
-                text="확인"
-                sizeType="FIX_SIZE"
-                fixWidth="100"
-                onClick="LoginPage.closeErrorDialog()" />
+            <div class="horizontalButtonList">
+                <button:primarybutton
+                    text="확인"
+                    sizeType="FIX_SIZE"
+                    fixWidth="100"
+                    onClick="LoginPage.closeErrorDialog()" />
+            </div>
         </div>
     </dialog:customDialog>
 

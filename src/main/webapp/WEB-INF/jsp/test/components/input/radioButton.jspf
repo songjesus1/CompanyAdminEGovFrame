@@ -1,0 +1,94 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
+<c:if test="${component eq 'radioButton'}">
+    <div class="controls">
+        <section class="control-group">
+            <strong>isChecked</strong>
+            <div class="options">
+                <button type="button" data-name="isChecked" data-value="false">
+                    UnChecked
+                </button>
+                <button type="button" data-name="isChecked" data-value="true">
+                    Checked
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <h2>미리보기</h2>
+    <section class="preview">
+        <input:radioButton
+            text="라디오버튼"
+            isChecked="${isChecked}" />
+    </section>
+
+    <section class="option-reference">
+        <h2>전체 옵션 및 설명</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>속성</th>
+                <th>타입</th>
+                <th>기본값</th>
+                <th>설명</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>text</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>라디오버튼의 보조 텍스트입니다.</td>
+            </tr>
+            <tr>
+                <td><code>isChecked</code></td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>라디오버튼의 체크 여부입니다.</td>
+            </tr>
+            <tr>
+                <td><code>bindChecked</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>Boolean 타입 JS state 키</td>
+            </tr>
+            <tr>
+                <td><code>bindValue</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>String/Number 타입 JS state 키</td>
+            </tr>
+            <tr>
+                <td><code>value</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>bindValue와 비교할 정적 고유 값</td>
+            </tr>
+            <tr>
+                <td><code>valueField</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>data-bind-list 내부에서 item 객체의 값을 추출할 필드명</td>
+            </tr>
+            <tr>
+                <td><code>onClick</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>활성 상태일 때 실행할 클릭 핸들러입니다.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="code-example">
+        <h2>사용 예시</h2>
+        <pre><code>&lt;input:radioButton
+            text="<c:out value='${text}'/>"
+            isChecked="<c:out value='${isChecked}'/>"
+            bindChecked="isValid"
+            bindValue="isValid"
+            value="isValid"
+            valueField="isValid"
+            onClick="function();" /&gt;</code></pre>
+    </section>
+</c:if>

@@ -111,6 +111,14 @@ CommonUtil.syncBindElements = function(key, value) {
                     $cell.attr('data-value', cellValue);
                 });
 
+                $row.find('[data-bind-radio]').each(function() {
+                    let $radio = $(this);
+                    let valueField = $radio.attr('data-value-field'); // 어떤 필드를 값으로 쓸지 지정
+                    if (valueField && item[valueField] !== undefined) {
+                        $radio.attr('data-radio-value', item[valueField]);
+                    }
+                });
+
                 $container.append($row);
             });
         });
@@ -123,6 +131,42 @@ CommonUtil.syncBindElements = function(key, value) {
         });
         return;
     }
+
+    $('[data-bind-checked="' + key + '"]').each(function() {
+        let $el = $(this);
+        let $icon = $el.find('.checkIcon');
+        let checked = Boolean(value);
+
+        // HTML에 심어둔 각 컴포넌트별 on/off 이미지 경로 읽기
+        let onSrc = $el.attr('data-on-src');
+        let offSrc = $el.attr('data-off-src');
+
+        if (checked) {
+            $el.addClass('is-checked');
+            if (onSrc) $icon.attr('src', onSrc);
+        } else {
+            $el.removeClass('is-checked');
+            if (offSrc) $icon.attr('src', offSrc);
+        }
+    });
+
+    $('[data-bind-radio="' + key + '"]').each(function() {
+        let $el = $(this);
+        let $icon = $el.find('.checkIcon');
+        let myValue = String($el.attr('data-radio-value') || '');
+        let isMatch = (value !== null && value !== undefined && myValue === String(value));
+
+        let onSrc = $el.attr('data-on-src');
+        let offSrc = $el.attr('data-off-src');
+
+        if (isMatch) {
+            $el.addClass('is-checked');
+            if (onSrc) $icon.attr('src', onSrc);
+        } else {
+            $el.removeClass('is-checked');
+            if (offSrc) $icon.attr('src', offSrc);
+        }
+    });
 
     $('[data-bind-disabled="' + key + '"]').each(function() {
         let $el = $(this);
