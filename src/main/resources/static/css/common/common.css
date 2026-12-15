@@ -2,6 +2,7 @@
 @import url("./input/textfield.css");
 @import url("./sidebar.css");
 @import url("./dialog.css");
+@import url("./table.css");
 @import url("./dashboard/dashboardGuide.css");
 
 :root {
@@ -10,9 +11,13 @@
     --color-black: #000000;
     --color-white: #ffffff;
     --color-light-gray: #d1d5db;
+    --color-soft-gray: #f1f3f5;
     --color-gray: #9ca3af;
     --color-blue: #0000ff;
     --color-primary-blue: #1e82cd;
+    --color-primary-green: #2e8b8a;
+    --color-primary-yellow: #e5bd42;
+    --color-primary-red: #da554b;
 }
 
 @font-face {
@@ -40,4 +45,20 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+.contentContainer{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 10px 10px 20px;
+}
+
+.grayOutlineSection{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--color-gray);
+    border-radius: 8px;
 }

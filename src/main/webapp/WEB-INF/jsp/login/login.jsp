@@ -62,5 +62,5 @@
         </div>
     </dialog:customDialog>
 
-    <script src="/js/pages/login.js"></script>
+    <script src="/js/pages/login/login.js"></script>
 </cmm:loginlayout>

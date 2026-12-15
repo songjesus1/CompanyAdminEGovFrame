@@ -76,6 +76,54 @@ $(document).ready(function() {
 });
 
 CommonUtil.syncBindElements = function(key, value) {
+    if (Array.isArray(value)) {
+        $('[data-bind-list="' + key + '"]').each(function() {
+            let $container = $(this);
+            let templateHtml = $container.find('template').html();
+            if (!templateHtml) return;
+
+            // 기존 렌더링된 행 제거 (<template> 태그는 보존)
+            $container.children().not('template').remove();
+
+            // 데이터가 없을 때 빈 안내 문구 처리 (선택사항)
+            let emptyText = $container.attr('data-empty-text');
+            if (value.length === 0 && emptyText) {
+                let colCount = $(templateHtml).find('td, th').length || 1;
+                $container.append('<tr><td colspan="' + colCount + '" class="cmm-table__empty">' + emptyText + '</td></tr>');
+                return;
+            }
+
+            // 배열 순회하며 행 복제 및 데이터 매핑
+            value.forEach(function(item, index) {
+                let $row = $(templateHtml);
+
+                // 행 전체에 원본 데이터 보관 (행 클릭 이벤트에서 활용 가능)
+                $row.data('item', item);
+
+                // data-field="필드명" 속성을 가진 요소에 값 주입
+                $row.find('[data-field]').each(function() {
+                    let $cell = $(this);
+                    let fieldName = $cell.attr('data-field');
+                    let cellValue = (fieldName === '$index') ? (index + 1) : item[fieldName];
+
+                    $cell.text(cellValue !== null && cellValue !== undefined ? cellValue : '');
+                    // 상태 배지 스타일링을 위해 data-status 속성도 함께 부여
+                    $cell.attr('data-value', cellValue);
+                });
+
+                $container.append($row);
+            });
+        });
+        return;
+    }
+
+    if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+        Object.keys(value).forEach(function(subKey) {
+            CommonUtil.syncBindElements(key + '.' + subKey, value[subKey]);
+        });
+        return;
+    }
+
     $('[data-bind-disabled="' + key + '"]').each(function() {
         let $el = $(this);
         let isDisabled = !value;
