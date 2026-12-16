@@ -95,6 +95,12 @@
                 <td>텍스트박스에 입력된 값입니다.</td>
             </tr>
             <tr>
+                <td><code>bindValue</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>state 키로 주입된 텍스트필드 초기 값입니다.</td>
+            </tr>
+            <tr>
                 <td><code>placeholder</code></td>
                 <td>String</td>
                 <td>없음</td>
@@ -136,6 +142,7 @@
         <h2>사용 예시</h2>
         <pre><code>&lt;input:textBox
             value="<c:out value='${value}'/>"
+            bindValue="isValid"
             placeholder="<c:out value='${placeholder}'/>"
             sizeType="<c:out value='${sizeType}'/>"
             fixWidth="<c:out value='${fixWidth}'/>"

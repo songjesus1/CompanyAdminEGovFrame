@@ -76,7 +76,8 @@ public interface CommonDetailCodeRepository extends JpaRepository<CommonDetailCo
 
     @Query("SELECT new com.example.companyadmin.domain.system.dto.commoncode.DetailCodeInfoResponseDto(" +
             "   cg.groupCodeId, " +
-            "   cg.groupCodeName, " +
+            "   cg.groupCodeName," +
+            "   cd.detailCodeId, " +
             "   cd.detailCodeName, " +
             "   cd.sort, " +
             "   cd.useYn, " +

@@ -19,6 +19,11 @@
             componentSize="MEDIUM"
             bindDisabled="selectedGroupCodeId"
             onClick="CommonCodePage.openAddDetailCodeModal()" />
+        <button:primarybutton
+            text="선택 항목 수정"
+            componentSize="MEDIUM"
+            bindDisabled="selectedDetailCodeId"
+            onClick="CommonCodePage.openModifyDetailCodeModal()" />
     </div>
     <%-- 상세코드 목록 --%>
     <div class="grayOutlineSection">

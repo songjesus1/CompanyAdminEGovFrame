@@ -4,6 +4,7 @@
 
 <%-- Props 정의 --%>
 <%@ attribute name="value" required="false" %>
+<%@ attribute name="bindValue" required="false" %>
 <%@ attribute name="placeholder" required="false" %>
 <%@ attribute name="disabled" required="false" type="java.lang.Boolean" %>
 <%@ attribute name="sizeType" required="false" type="com.example.companyadmin.global.enums.SizeType" %>
@@ -16,6 +17,7 @@
 <div class="text-box-border ${disabled ? 'is-disabled' : ''}"
     <c:if test="${not empty computedWidth}">style="width: ${computedWidth};"</c:if>>
     <textarea
+        <c:if test="${not empty bindValue}">data-bind-value="${bindValue}"</c:if>
         <c:if test="${not empty placeholder}">placeholder="${placeholder}"</c:if>
         <c:if test="${not empty onInput}">oninput="${onInput}"</c:if>
         class="text-box-input"

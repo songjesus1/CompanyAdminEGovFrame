@@ -26,6 +26,8 @@
     <systemPage:commonGroupCodeAddDialog/>
     <%-- 상세코드 추가 --%>
     <systemPage:commonDetailCodeAddDialog/>
+    <%-- 상세코드 수정 --%>
+    <systemPage:commonDetailCodeModifyDialog/>
 
     <script src="/js/pages/system/commonCode.js"></script>
 </cmm:layout>

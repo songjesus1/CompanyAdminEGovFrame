@@ -10,6 +10,9 @@ public record DetailCodeInfoResponseDto(
         @Schema(description = "그룹코드 이름", example = "부서코드")
         String groupCodeName,
 
+        @Schema(description = "상세코드 id", example = "MONITOR")
+        String detailCodeId,
+
         @Schema(description = "코드명", example = "일반사용자")
         String detailCodeName,
 
