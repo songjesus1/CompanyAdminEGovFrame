@@ -28,6 +28,8 @@
     <systemPage:commonDetailCodeAddDialog/>
     <%-- 상세코드 수정 --%>
     <systemPage:commonDetailCodeModifyDialog/>
+    <%-- 상세코드 삭제 --%>
+    <systemPage:commonDetailCodeDeleteDialog/>
 
     <script src="/js/pages/system/commonCode.js"></script>
 </cmm:layout>

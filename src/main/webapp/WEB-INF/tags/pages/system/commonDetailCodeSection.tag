@@ -24,6 +24,11 @@
             componentSize="MEDIUM"
             bindDisabled="selectedDetailCodeId"
             onClick="CommonCodePage.openModifyDetailCodeModal()" />
+        <button:primarybutton
+            text="선택 항목 삭제"
+            componentSize="MEDIUM"
+            bindDisabled="selectedDetailCodeId"
+            onClick="CommonCodePage.openDeleteDetailCodeModal()" />
     </div>
     <%-- 상세코드 목록 --%>
     <div class="grayOutlineSection">

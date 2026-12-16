@@ -11,6 +11,7 @@ CommonCodePage.state = CommonUtil.createState({
     isAddGroupCodeOpen: false, // 공통코드 그룹 추가 다이얼로그
     isAddDetailCodeOpen: false, // 상세코드 추가 다이얼로그
     isModifyDetailCodeOpen: false, //상세코드 수정 다이얼로그
+    isDeleteDetailCodeOpen: false, //상세코드 삭제 다이얼로그
     groupCodeKeyword: '',
     groupCodeList: [],
     detailCodeList: []
@@ -143,6 +144,14 @@ CommonCodePage.closeModifyDetailCodeModal = function (){
     CommonCodePage.state.isModifyDetailCodeOpen = false;
 }
 
+CommonCodePage.openDeleteDetailCodeModal = function (){
+    CommonCodePage.state.isDeleteDetailCodeOpen = true;
+}
+
+CommonCodePage.closeDeleteDetailCodeModal = function (){
+    CommonCodePage.state.isDeleteDetailCodeOpen = false;
+}
+
 //그룹코드 리스트 검색
 CommonCodePage.searchGroupCodeList = function() {
     ApiClient.request({
@@ -216,6 +225,18 @@ CommonCodePage.modifyDetailCode = function (){
         data: JSON.stringify(CommonDetailCodeModifyModal.state),
     }).done(function(res) {
         CommonCodePage.closeModifyDetailCodeModal()
+        CommonCodePage.searchDetailCodeList();
+    });
+}
+
+//상세코드 삭제
+CommonCodePage.deleteDetailCode = function (){
+    ApiClient.request({
+        url: `/api/system/codes/delete-detail-code/${CommonCodePage.state.selectedDetailCodeId}`,
+        method: 'DELETE',
+        contentType: 'application/json',
+    }).done(function(res) {
+        CommonCodePage.closeDeleteDetailCodeModal()
         CommonCodePage.searchDetailCodeList();
     });
 }
