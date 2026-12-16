@@ -7,6 +7,7 @@
 <%@ attribute name="title" required="false" %>
 <%@ attribute name="type" required="false" %>   <%-- text(기본값), password, number 등 --%>
 <%@ attribute name="value" required="false" %>
+<%@ attribute name="bindValue" required="false" %>
 <%@ attribute name="placeholder" required="false" %>
 <%@ attribute name="disabled" required="false" type="java.lang.Boolean" %>
 <%@ attribute name="leftIcon" required="false" %>       <%-- 왼쪽 아이콘 경로 --%>
@@ -39,6 +40,7 @@
         </c:if>
         <input type="${empty type ? 'text' : type}"
            <c:if test="${not empty value}">value="${value}"</c:if>
+           <c:if test="${not empty bindValue}">data-bind-value="${bindValue}"</c:if>
            <c:if test="${not empty placeholder}">placeholder="${placeholder}"</c:if>
            <c:if test="${not empty onInput}">oninput="${onInput}"</c:if>
            class="text-field-input"

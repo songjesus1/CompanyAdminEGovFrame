@@ -165,6 +165,12 @@
                 <td>텍스트필드에 입력된 값입니다.</td>
             </tr>
             <tr>
+                <td><code>bindValue</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>state 키로 주입된 텍스트필드 초기 값입니다.</td>
+            </tr>
+            <tr>
                 <td><code>placeholder</code></td>
                 <td>String</td>
                 <td>없음</td>
@@ -227,6 +233,7 @@
             componentSize="<c:out value='${componentSize}'/>"
             type="<c:out value='${type}'/>"
             value="<c:out value='${value}'/>"
+            bindValue="isValid"
             placeholder="<c:out value='${placeholder}'/>"
             leftIcon="<c:out value='${leftIcon}'/>"
             rightIcon="<c:out value='${rightIcon}'/>"

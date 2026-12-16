@@ -8,6 +8,8 @@ const LayoutSize = {
     WRAP_CONTENT: 'wrapContent'
 };
 
+CommonUtil.isDigitsOnly = (str) => typeof str === 'string' && /^[0-9]+$/.test(str);
+
 // 너비 계산 공통 함수
 CommonUtil.getComponentWidth = function(sizeType, fixWidth) {
     if (sizeType === LayoutSize.FIX_SIZE) {
@@ -190,5 +192,13 @@ CommonUtil.syncBindElements = function(key, value) {
 
     $('[data-bind-text="' + key + '"]').each(function() {
         $(this).text(value || '');
+    });
+
+    $('[data-bind-value="' + key + '"]').each(function() {
+        let newVal = (value !== null && value !== undefined) ? value : '';
+        // 사용자가 타이핑 중일 때 커서가 튀는 것을 방지하기 위해 값이 다를 때만 반영
+        if ($(this).val() !== String(newVal)) {
+            $(this).val(newVal);
+        }
     });
 };

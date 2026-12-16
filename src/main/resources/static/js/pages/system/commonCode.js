@@ -1,9 +1,11 @@
 window.CommonCodePage = window.CommonCodePage || {};
 window.CommonGroupCodeModal = window.CommonGroupCodeModal || {};
+window.CommonDetailCodeAddModal = window.CommonDetailCodeAddModal || {};
 
 //페이지 상태
 CommonCodePage.state = CommonUtil.createState({
     selectedGroupCodeId: 0,
+    selectedGroupCodeName: "",
     selectedDetailCodeId: 0,
     isAddGroupCodeOpen: false, // 공통코드 그룹 추가 다이얼로그
     isAddDetailCodeOpen: false, // 상세코드 추가 다이얼로그
@@ -24,10 +26,29 @@ CommonGroupCodeModal.state = CommonUtil.createState({
     }
 });
 
+//상세코드 추가 다이얼로그 상태
+CommonDetailCodeAddModal.state = CommonUtil.createState({
+    commonGroupCodeId: 0,
+    commonGroupCodeName: "",
+    detailCodeId: "",
+    detailCodeName: "",
+    sort: "",
+    useYn: "Y",
+    comment: ""
+}, function (state, changedKey){
+    if (changedKey === 'detailCodeId' || changedKey === 'detailCodeName' || changedKey === 'sort') {
+        state.isValid = state.detailCodeId.trim() !== ''
+            && state.detailCodeName.trim() !== ''
+            && state.sort.trim() !== ''
+            && CommonUtil.isDigitsOnly(state.sort.trim());
+    }
+});
+
 CommonCodePage.selectGroupCode = function(item) {
     if (!item) return;
 
     CommonCodePage.state.selectedGroupCodeId = item.id;
+    CommonCodePage.state.selectedGroupCodeName = `${item.groupCodeId} (${item.groupCodeName})`;
 
     CommonCodePage.searchDetailCodeList();
 };
@@ -42,6 +63,10 @@ CommonGroupCodeModal.handleInput = function(field, value) {
     CommonGroupCodeModal.state[field] = value;
 };
 
+CommonDetailCodeAddModal.handleInput = function(field, value) {
+    CommonDetailCodeAddModal.state[field] = value;
+};
+
 CommonCodePage.openAddGroupCodeModal = function (){
     CommonCodePage.state.isAddGroupCodeOpen = true;
 }
@@ -51,6 +76,8 @@ CommonCodePage.closeAddGroupCodeModal = function (){
 }
 
 CommonCodePage.openAddDetailCodeModal = function (){
+    CommonDetailCodeAddModal.state.commonGroupCodeId = CommonCodePage.state.selectedGroupCodeId;
+    CommonDetailCodeAddModal.state.commonGroupCodeName = CommonCodePage.state.selectedGroupCodeName;
     CommonCodePage.state.isAddDetailCodeOpen = true;
 }
 
@@ -62,6 +89,7 @@ CommonCodePage.handleInput = function(field, value) {
     CommonCodePage.state[field] = value;
 };
 
+//그룹코드 리스트 검색
 CommonCodePage.searchGroupCodeList = function() {
     ApiClient.request({
         url: '/api/system/codes/group-code-list',
@@ -80,6 +108,7 @@ CommonCodePage.searchGroupCodeList = function() {
     });
 };
 
+//상세코드 리스트 검색
 CommonCodePage.searchDetailCodeList = function(){
     ApiClient.request({
         url: '/api/system/codes/detail-code-list',
@@ -98,6 +127,7 @@ CommonCodePage.searchDetailCodeList = function(){
     });
 }
 
+//그룹코드 추가
 CommonCodePage.addGroupCode = function (){
     ApiClient.request({
         url: '/api/system/codes/create-group-code',
@@ -107,6 +137,19 @@ CommonCodePage.addGroupCode = function (){
     }).done(function(res) {
         CommonCodePage.closeAddGroupCodeModal();
         CommonCodePage.searchGroupCodeList();
+    });
+}
+
+//상세코드 추가
+CommonCodePage.addDetailCode = function (){
+    ApiClient.request({
+        url: '/api/system/codes/create-detail-code',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(CommonDetailCodeAddModal.state),
+    }).done(function(res) {
+        CommonCodePage.closeAddDetailCodeModal()
+        CommonCodePage.searchDetailCodeList();
     });
 }
 
