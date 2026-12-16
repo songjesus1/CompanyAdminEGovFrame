@@ -3,10 +3,13 @@ window.CommonGroupCodeModal = window.CommonGroupCodeModal || {};
 
 //페이지 상태
 CommonCodePage.state = CommonUtil.createState({
-    selectedId: 0,
+    selectedGroupCodeId: 0,
+    selectedDetailCodeId: 0,
     isAddGroupCodeOpen: false, // 공통코드 그룹 추가 다이얼로그
+    isAddDetailCodeOpen: false, // 상세코드 추가 다이얼로그
     groupCodeKeyword: '',
-    groupCodeList: []
+    groupCodeList: [],
+    detailCodeList: []
 });
 
 //그룹코드 추가 다이얼로그 상태
@@ -24,9 +27,15 @@ CommonGroupCodeModal.state = CommonUtil.createState({
 CommonCodePage.selectGroupCode = function(item) {
     if (!item) return;
 
-    CommonCodePage.state.selectedId = item.id;
+    CommonCodePage.state.selectedGroupCodeId = item.id;
 
-    // 선택 시 실행할 후속 로직
+    CommonCodePage.searchDetailCodeList();
+};
+
+CommonCodePage.selectDetailCode = function(item) {
+    if (!item) return;
+
+    CommonCodePage.state.selectedDetailCodeId = item.id;
 };
 
 CommonGroupCodeModal.handleInput = function(field, value) {
@@ -39,6 +48,14 @@ CommonCodePage.openAddGroupCodeModal = function (){
 
 CommonCodePage.closeAddGroupCodeModal = function (){
     CommonCodePage.state.isAddGroupCodeOpen = false;
+}
+
+CommonCodePage.openAddDetailCodeModal = function (){
+    CommonCodePage.state.isAddDetailCodeOpen = true;
+}
+
+CommonCodePage.closeAddDetailCodeModal = function (){
+    CommonCodePage.state.isAddDetailCodeOpen = false;
 }
 
 CommonCodePage.handleInput = function(field, value) {
@@ -58,10 +75,28 @@ CommonCodePage.searchGroupCodeList = function() {
         if (res.data && res.data.length > 0) {
             CommonCodePage.selectGroupCode(res.data[0]);
         } else {
-            CommonCodePage.state.selectedId = '';
+            CommonCodePage.state.selectedGroupCodeId = 0;
         }
     });
 };
+
+CommonCodePage.searchDetailCodeList = function(){
+    ApiClient.request({
+        url: '/api/system/codes/detail-code-list',
+        method: 'GET',
+        data: {
+            commonGroupCodeId: CommonCodePage.state.selectedGroupCodeId
+        }
+    }).done(function(res) {
+        CommonCodePage.state.detailCodeList = res.data;
+
+        if (res.data && res.data.length > 0) {
+            CommonCodePage.selectDetailCode(res.data[0]);
+        } else {
+            CommonCodePage.state.selectedDetailCodeId = 0;
+        }
+    });
+}
 
 CommonCodePage.addGroupCode = function (){
     ApiClient.request({
