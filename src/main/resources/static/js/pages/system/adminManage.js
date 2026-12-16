@@ -1,0 +1,1 @@
+window.AdminManagePage = window.AdminManagePage || {};

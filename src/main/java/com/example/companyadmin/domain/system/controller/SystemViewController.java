@@ -17,4 +17,9 @@ public class SystemViewController {
     public String commonCodeJsp(Model model) {
         return "system/commonCode";
     }
+
+    @GetMapping("/user")
+    public String adminManageJsp(Model model){
+        return "system/adminManage";
+    }
 }
