@@ -4,6 +4,7 @@
 <%@ taglib prefix="button" tagdir="/WEB-INF/tags/common/button" %>
 <%@ taglib prefix="input" tagdir="/WEB-INF/tags/common/input" %>
 <%@ taglib prefix="dashboard" tagdir="/WEB-INF/tags/common/dashboard" %>
+<%@ taglib prefix="pagination" tagdir="/WEB-INF/tags/common/pagination" %>
 
 <%-- 지원하는 컴포넌트 이름만 허용하고, 나머지는 text로 처리 --%>
 <c:choose>
@@ -12,6 +13,9 @@
     </c:when>
     <c:when test="${param.component eq 'outlinedButton'}">
         <c:set var="component" value="outlinedButton" />
+    </c:when>
+    <c:when test="${param.component eq 'pageButton'}">
+        <c:set var="component" value="pageButton" />
     </c:when>
     <c:when test="${param.component eq 'textfield'}">
         <c:set var="component" value="textfield" />
@@ -24,6 +28,9 @@
     </c:when>
     <c:when test="${param.component eq 'dashboardGuide'}">
         <c:set var="component" value="dashboardGuide" />
+    </c:when>
+    <c:when test="${param.component eq 'pagination'}">
+        <c:set var="component" value="pagination" />
     </c:when>
     <c:otherwise>
         <c:set var="component" value="text" />
@@ -46,6 +53,9 @@
 <c:set var="type" value="${empty param.type ? 'text' : param.type}" />
 <c:set var="value" value="${empty param.value ? '' : param.value}" />
 <c:set var="placeholder" value="${empty param.placeholder ? '' : param.placeholder}" />
+<c:set var="page" value="${empty param.page ? '1' : param.page}" />
+<c:set var="currentPage" value="${empty param.currentPage ? '1' : param.currentPage}" />
+<c:set var="blockSize" value="${empty param.blockSize ? '5' : param.blockSize}" />
 
 <!DOCTYPE html>
 <html lang="ko">
@@ -54,6 +64,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>컴포넌트 테스트</title>
 
+    <script src="/webjars/jquery/3.7.1/jquery.min.js"></script>
+    <script src="/js/common/common.js"></script>
     <link rel="stylesheet" href="<c:url value='/css/common/common.css'/>">
 
     <style>
@@ -229,6 +241,22 @@
 
         <button
             type="button"
+            class="${component eq 'pageButton' ? 'active' : ''}"
+            data-name="component"
+            data-value="pageButton">
+            Page Button
+        </button>
+
+        <button
+            type="button"
+            class="${component eq 'pagination' ? 'active' : ''}"
+            data-name="component"
+            data-value="pagination">
+            Pagination
+        </button>
+
+        <button
+            type="button"
             class="${component eq 'textfield' ? 'active' : ''}"
             data-name="component"
             data-value="textfield">
@@ -265,6 +293,8 @@
             <c:choose>
                 <c:when test="${component eq 'primarybutton'}">Primary Button</c:when>
                 <c:when test="${component eq 'outlinedButton'}">Outlined Button</c:when>
+                <c:when test="${component eq 'pageButton'}">Page Button</c:when>
+                <c:when test="${component eq 'pagination'}">Pagination</c:when>
                 <c:when test="${component eq 'textfield'}">Text Field</c:when>
                 <c:when test="${component eq 'textBox'}">Text Box</c:when>
                 <c:when test="${component eq 'radioButton'}">RadioButton</c:when>
@@ -300,11 +330,16 @@
             <input type="hidden" name="type" id="type" value="${type}">
             <input type="hidden" name="value" id="value" value="${value}">
             <input type="hidden" name="placeholder" id="placeholder" value="${placeholder}">
+            <input type="hidden" name="page" id="page" value="${page}">
+            <input type="hidden" name="currentPage" id="currentPage" value="${currentPage}">
+            <input type="hidden" name="blockSize" id="blockSize" value="${blockSize}">
 
             <%-- 컴포넌트별 옵션, 미리보기, 문서 --%>
             <%@ include file="/WEB-INF/jsp/test/components/text/text.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/button/primarybutton.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/button/outlinedButton.jspf" %>
+            <%@ include file="/WEB-INF/jsp/test/components/button/pageButton.jspf" %>
+            <%@ include file="/WEB-INF/jsp/test/components/pagination/pagination.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/input/textfield.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/input/textBox.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/input/radioButton.jspf" %>

@@ -1,0 +1,88 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
+<c:if test="${component eq 'pagination'}">
+    <div class="controls">
+        <section class="control-group">
+            <strong>blockSize</strong>
+            <label class="field">
+                한 화면에 보여질 페이지 수
+                <input
+                    type="number"
+                    min="1"
+                    data-name="blockSize"
+                    data-input="true"
+                    value="<c:out value='${blockSize}'/>">
+            </label>
+        </section>
+    </div>
+
+    <h2>미리보기</h2>
+    <section class="preview">
+        <pagination:pagination
+            bindPage="previewPageInfo"
+            blockSize="${blockSize}"
+            onPageChange="PreviewPagination.changePage" />
+    </section>
+
+    <section class="option-reference">
+        <h2>전체 옵션 및 설명</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>속성</th>
+                <th>타입</th>
+                <th>기본값</th>
+                <th>설명</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>blockSize</code></td>
+                <td>Integer</td>
+                <td>1</td>
+                <td>한 화면에 보여질 페이지 수입니다.</td>
+            </tr>
+            <tr>
+                <td><code>onPageChange</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>페이지 버튼 클릭시 실행될 클릭 핸들러입니다.</td>
+            </tr>
+            <tr>
+                <td><code>pageInfo</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>페이지 ui를 렌더링하기 위한 정보입니다. page(현재 페이지)와 totalPages(총 페이지 수)로 이루어져 있습니다.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="code-example">
+        <h2>사용 예시</h2>
+        <pre><code>&lt;pagination:pagination
+            bindPage="previewPageInfo"
+            blockSize="<c:out value='${blockSize}'/>"
+            onPageChange="PreviewPagination.changePage" /&gt;</code></pre>
+    </section>
+
+    <script>
+        $(document).ready(function() {
+            window.PreviewPagination = window.PreviewPagination || {};
+
+            PreviewPagination.state = CommonUtil.createState({
+                previewPageInfo: {
+                    currentPage: 1,
+                    totalPages: 12
+                }
+            });
+
+            PreviewPagination.changePage = function(nextPage) {
+                PreviewPagination.state.previewPageInfo = {
+                    currentPage: nextPage,
+                    totalPages: 12
+                };
+            };
+        });
+    </script>
+</c:if>

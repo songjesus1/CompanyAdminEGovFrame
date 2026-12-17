@@ -1,0 +1,73 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
+<c:if test="${component eq 'pageButton'}">
+    <div class="controls">
+        <section class="control-group">
+            <strong>page</strong>
+            <label class="field">
+                버튼에 표시될 페이지
+                <input
+                    type="number"
+                    min="1"
+                    data-name="page"
+                    data-input="true"
+                    value="<c:out value='${page}'/>">
+            </label>
+        </section>
+        <section class="control-group">
+            <strong>currentPage</strong>
+            <label class="field">
+                현재 페이지
+                <input
+                    type="number"
+                    min="1"
+                    data-name="currentPage"
+                    data-input="true"
+                    value="<c:out value='${currentPage}'/>">
+            </label>
+        </section>
+    </div>
+
+    <h2>미리보기</h2>
+    <section class="preview">
+        <button:pageButton
+            page="${page}"
+            currentPage="${currentPage}" />
+    </section>
+
+    <section class="option-reference">
+        <h2>전체 옵션 및 설명</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>속성</th>
+                <th>타입</th>
+                <th>기본값</th>
+                <th>설명</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>page</code></td>
+                <td>Integer</td>
+                <td>1</td>
+                <td>버튼에 표시될 페이지 값입니다.</td>
+            </tr>
+            <tr>
+                <td><code>currentPage</code></td>
+                <td>Integer</td>
+                <td>1</td>
+                <td>현재 페이지 값입니다.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="code-example">
+        <h2>사용 예시</h2>
+        <pre><code>&lt;button:pageButton
+            page="<c:out value='${page}'/>"
+            currentPage="<c:out value='${currentPage}'/>"
+            onClick="function();" /&gt;</code></pre>
+    </section>
+</c:if>

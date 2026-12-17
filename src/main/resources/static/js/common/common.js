@@ -127,6 +127,79 @@ CommonUtil.syncBindElements = function(key, value) {
         return;
     }
 
+    // 페이지네이션 바인딩 (pageButton.tag 템플릿 + 아이콘 이미지 방식)
+    let $paginations = $('[data-bind-pagination="' + key + '"]');
+    if ($paginations.length > 0 && value && typeof value === 'object') {
+        $paginations.each(function() {
+            let $container = $(this);
+            let onPageChange = $container.attr('data-on-page-change');
+            let blockSize = parseInt($container.attr('data-block-size') || '5', 10);
+
+            let currentPage = parseInt(value.page || 1, 10);
+            let totalPages = parseInt(value.totalPages || 0, 10);
+
+            let $listWrap = $container.find('.cmm-page-list');
+            let templateHtml = $listWrap.find('template').html();
+            let $prevIcon = $container.find('.cmm-page-prev');
+            let $nextIcon = $container.find('.cmm-page-next');
+
+            // 기존 페이지 버튼 초기화 (<template> 보존)
+            $listWrap.children().not('template').remove();
+
+            if (totalPages <= 0) {
+                $container.hide();
+                return;
+            }
+            $container.css('display', 'inline-flex');
+
+            // 5페이지 단위 시작/끝 번호 계산 (6페이지면 6~10)
+            let currentBlock = Math.ceil(currentPage / blockSize);
+            let startPage = (currentBlock - 1) * blockSize + 1;
+            let endPage = Math.min(startPage + blockSize - 1, totalPages);
+
+            // 왼쪽 이전 화살표 아이콘 제어 (이전 블록의 마지막 페이지로 이동)
+            let prevTarget = Math.max(1, startPage - 1);
+            if (currentPage <= 1) {
+                $prevIcon.addClass('is-disabled').removeAttr('onclick');
+            } else {
+                $prevIcon.removeClass('is-disabled');
+                if (onPageChange) $prevIcon.attr('onclick', onPageChange + '(' + prevTarget + ')');
+            }
+
+            // pageButton.tag 템플릿을 복제하여 startPage ~ endPage 렌더링
+            for (let p = startPage; p <= endPage; p++) {
+                let $btn = $(templateHtml);
+                let $textEl = $btn.children('div');
+                let isCurrent = (p === currentPage);
+
+                $textEl.text(p);
+
+                if (isCurrent) {
+                    $btn.removeClass('is-off').removeAttr('onclick');
+                    $textEl.css('color', 'var(--color-white)');
+                } else {
+                    $btn.addClass('is-off');
+                    $textEl.css('color', 'var(--color-black)');
+                    if (onPageChange) {
+                        $btn.attr('onclick', onPageChange + '(' + p + ')');
+                    }
+                }
+
+                $listWrap.append($btn);
+            }
+
+            // 오른쪽 다음 화살표 아이콘 제어 (다음 블록의 첫 페이지, 예: 6으로 이동)
+            let nextTarget = Math.min(totalPages, endPage + 1);
+            if (currentPage >= totalPages) {
+                $nextIcon.addClass('is-disabled').removeAttr('onclick');
+            } else {
+                $nextIcon.removeClass('is-disabled');
+                if (onPageChange) $nextIcon.attr('onclick', onPageChange + '(' + nextTarget + ')');
+            }
+        });
+        return;
+    }
+
     if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
         Object.keys(value).forEach(function(subKey) {
             CommonUtil.syncBindElements(key + '.' + subKey, value[subKey]);

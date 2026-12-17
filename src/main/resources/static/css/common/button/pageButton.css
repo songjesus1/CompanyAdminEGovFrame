@@ -1,0 +1,36 @@
+.pageButton{
+    padding: 10px;
+    background-color: var(--color-primary-blue);
+    border-radius: 8px;
+    cursor: default;
+}
+
+.pageButton.is-off {
+    background-color: var(--color-light-gray);
+    cursor: pointer;
+}
+
+.pageIconButton{
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.cmm-pagination {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+}
+
+.cmm-page-list {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pageIconButton.is-disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
+}
