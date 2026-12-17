@@ -79,6 +79,7 @@ $(document).ready(function() {
 
 CommonUtil.syncBindElements = function(key, value) {
     if (Array.isArray(value)) {
+        // 리스트 테이블 바인딩 (data-bind-list)
         $('[data-bind-list="' + key + '"]').each(function() {
             let $container = $(this);
             let templateHtml = $container.find('template').html();
@@ -113,17 +114,49 @@ CommonUtil.syncBindElements = function(key, value) {
                     $cell.attr('data-value', cellValue);
                 });
 
+                // 행 내부 라디오버튼에 비교 값 주입
                 $row.find('[data-bind-radio]').each(function() {
                     let $radio = $(this);
-                    let valueField = $radio.attr('data-value-field'); // 어떤 필드를 값으로 쓸지 지정
+                    let valueField = $radio.attr('data-value-field');
                     if (valueField && item[valueField] !== undefined) {
                         $radio.attr('data-radio-value', item[valueField]);
+                    }
+                });
+
+                // 행 내부 다중 선택 체크박스에 비교 값 주입
+                $row.find('[data-bind-checkbox-list]').each(function() {
+                    let $chk = $(this);
+                    let valueField = $chk.attr('data-value-field');
+                    if (valueField && item[valueField] !== undefined) {
+                        $chk.attr('data-checkbox-value', item[valueField]);
                     }
                 });
 
                 $container.append($row);
             });
         });
+
+        // 다중 선택 체크박스 배열 상태 바인딩 (data-bind-checkbox-list)
+        $('[data-bind-checkbox-list="' + key + '"]').each(function() {
+            let $el = $(this);
+            let $icon = $el.find('.checkIcon');
+            let myValue = String($el.attr('data-checkbox-value') || '');
+
+            // 배열(value)에 현재 체크박스의 값(myValue)이 포함되어 있는지 확인
+            let isMatch = value.map(String).indexOf(myValue) !== -1;
+
+            let onSrc = $el.attr('data-on-src');
+            let offSrc = $el.attr('data-off-src');
+
+            if (isMatch) {
+                $el.addClass('is-checked');
+                if (onSrc) $icon.attr('src', onSrc);
+            } else {
+                $el.removeClass('is-checked');
+                if (offSrc) $icon.attr('src', offSrc);
+            }
+        });
+
         return;
     }
 
@@ -200,6 +233,7 @@ CommonUtil.syncBindElements = function(key, value) {
         return;
     }
 
+    // 중첩 객체 재귀 처리
     if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
         Object.keys(value).forEach(function(subKey) {
             CommonUtil.syncBindElements(key + '.' + subKey, value[subKey]);
@@ -207,6 +241,7 @@ CommonUtil.syncBindElements = function(key, value) {
         return;
     }
 
+    // 단일 체크박스 Boolean 바인딩 (data-bind-checked)
     $('[data-bind-checked="' + key + '"]').each(function() {
         let $el = $(this);
         let $icon = $el.find('.checkIcon');
@@ -225,6 +260,7 @@ CommonUtil.syncBindElements = function(key, value) {
         }
     });
 
+    // 라디오버튼 단일 선택 값 바인딩 (data-bind-radio)
     $('[data-bind-radio="' + key + '"]').each(function() {
         let $el = $(this);
         let $icon = $el.find('.checkIcon');
@@ -243,6 +279,7 @@ CommonUtil.syncBindElements = function(key, value) {
         }
     });
 
+    // 활성화/비활성화 바인딩 (data-bind-disabled)
     $('[data-bind-disabled="' + key + '"]').each(function() {
         let $el = $(this);
         let isDisabled = !value;
@@ -254,6 +291,7 @@ CommonUtil.syncBindElements = function(key, value) {
         }
     });
 
+    // 모달/다이얼로그 열림·닫힘 바인딩 (data-bind-open)
     $('[data-bind-open="' + key + '"]').each(function() {
         let $dialog = $(this);
         if (value) {
@@ -263,15 +301,17 @@ CommonUtil.syncBindElements = function(key, value) {
         }
     });
 
+    // 텍스트 출력 바인딩 (data-bind-text)
     $('[data-bind-text="' + key + '"]').each(function() {
-        $(this).text(value || '');
+        $(this).text(value !== null && value !== undefined ? value : '');
     });
 
+    // 입력 필드(input, textarea, select) 값 바인딩 (data-bind-value)
     $('[data-bind-value="' + key + '"]').each(function() {
         let newVal = (value !== null && value !== undefined) ? value : '';
-        // 사용자가 타이핑 중일 때 커서가 튀는 것을 방지하기 위해 값이 다를 때만 반영
         if ($(this).val() !== String(newVal)) {
             $(this).val(newVal);
         }
     });
 };
+
