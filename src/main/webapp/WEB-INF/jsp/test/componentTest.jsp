@@ -29,6 +29,9 @@
     <c:when test="${param.component eq 'checkbox'}">
         <c:set var="component" value="checkbox" />
     </c:when>
+    <c:when test="${param.component eq 'selector'}">
+        <c:set var="component" value="selector" />
+    </c:when>
     <c:when test="${param.component eq 'dashboardGuide'}">
         <c:set var="component" value="dashboardGuide" />
     </c:when>
@@ -292,6 +295,14 @@
 
         <button
             type="button"
+            class="${component eq 'selector' ? 'active' : ''}"
+            data-name="component"
+            data-value="selector">
+            Selector
+        </button>
+
+        <button
+            type="button"
             class="${component eq 'dashboardGuide' ? 'active' : ''}"
             data-name="component"
             data-value="dashboardGuide">
@@ -310,6 +321,7 @@
                 <c:when test="${component eq 'textBox'}">Text Box</c:when>
                 <c:when test="${component eq 'radioButton'}">RadioButton</c:when>
                 <c:when test="${component eq 'checkbox'}">Checkbox</c:when>
+                <c:when test="${component eq 'selector'}">Selector</c:when>
                 <c:when test="${component eq 'dashboardGuide'}">DashboardGuide</c:when>
                 <c:otherwise>Text</c:otherwise>
             </c:choose>
@@ -356,6 +368,7 @@
             <%@ include file="/WEB-INF/jsp/test/components/input/textBox.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/input/radioButton.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/input/checkbox.jspf" %>
+            <%@ include file="/WEB-INF/jsp/test/components/input/selector.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/dashboard/dashboardGuide.jspf" %>
         </form>
     </main>

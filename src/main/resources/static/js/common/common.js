@@ -157,6 +157,32 @@ CommonUtil.syncBindElements = function(key, value) {
             }
         });
 
+        $('[data-bind-selector-options="' + key + '"]').each(function() {
+            let $list = $(this);
+            let $selector = $list.closest('.cmm-selector');
+            let templateHtml = $list.find('template').html();
+            if (!templateHtml) return;
+
+            let labelField = $selector.attr('data-label-field') || 'label';
+            let valueField = $selector.attr('data-value-field') || 'value';
+
+            $list.children().not('template').remove();
+
+            value.forEach(function(opt) {
+                let $li = $(templateHtml);
+                $li.text(opt[labelField]);
+                $li.attr('data-opt-value', opt[valueField]);
+                $li.data('option', opt);
+                $list.append($li);
+            });
+
+            // 옵션이 늦게 로드되었을 경우 현재 선택된 값과 라벨 재동기화
+            let currentVal = $selector.attr('data-current-value');
+            if (currentVal !== undefined) {
+                CommonUtil.updateSelectorDisplay($selector, currentVal);
+            }
+        });
+
         return;
     }
 
@@ -313,5 +339,80 @@ CommonUtil.syncBindElements = function(key, value) {
             $(this).val(newVal);
         }
     });
+
+    $('[data-bind-selector="' + key + '"]').each(function() {
+        let $selector = $(this);
+        $selector.attr('data-current-value', value !== null && value !== undefined ? value : '');
+        CommonUtil.updateSelectorDisplay($selector, value);
+    });
 };
+
+CommonUtil.toggleSelector = function(boxEl, event) {
+    event.stopPropagation();
+    let $selector = $(boxEl).closest('.cmm-selector');
+    let isAlreadyOpen = $selector.hasClass('is-open');
+
+    // 다른 열려 있는 셀렉터들은 모두 닫기
+    $('.cmm-selector.is-open').removeClass('is-open');
+
+    // 닫혀 있었다면 열기 (이미 열려 있었다면 위에서 닫혔으므로 토글 완료)
+    if (!isAlreadyOpen) {
+        $selector.addClass('is-open');
+    }
+};
+
+// 드롭다운 아이템 클릭 시 선택 및 닫기
+CommonUtil.selectSelectorItem = function(itemEl, event) {
+    event.stopPropagation();
+    let $item = $(itemEl);
+    let $selector = $item.closest('.cmm-selector');
+    let selectedData = $item.data('option');
+    let onSelect = $selector.attr('data-on-select');
+
+    // 드롭다운 닫기
+    $selector.removeClass('is-open');
+
+    // onSelect 핸들러가 지정되어 있으면 선택된 옵션 객체 전달
+    if (onSelect) {
+        // 문자열 함수 경로(예: 'UserPage.onSelectRole') 실행
+        let fn = onSelect.split('.').reduce(function(obj, key) { return obj && obj[key]; }, window);
+        if (typeof fn === 'function') {
+            fn(selectedData);
+        }
+    }
+};
+
+CommonUtil.updateSelectorDisplay = function($selector, value) {
+    let $textEl = $selector.find('.cmm-selector__text');
+    let placeholder = $textEl.attr('data-placeholder');
+    let $items = $selector.find('.cmm-selector__item');
+
+    $items.removeClass('is-selected');
+
+    if (value === null || value === undefined || value === '') {
+        $textEl.text(placeholder).addClass('is-placeholder');
+        return;
+    }
+
+    let matchedText = null;
+    $items.each(function() {
+        if (String($(this).attr('data-opt-value')) === String(value)) {
+            $(this).addClass('is-selected');
+            matchedText = $(this).text();
+        }
+    });
+
+    if (matchedText !== null) {
+        $textEl.text(matchedText).removeClass('is-placeholder');
+    } else {
+        $textEl.text(placeholder).addClass('is-placeholder');
+    }
+};
+
+// 화면 바깥 영역 클릭 시 열려 있는 셀렉터 모두 닫기
+$(document).ready(function() {
+    $(document).on('click', function() {
+        $('.cmm-selector.is-open').removeClass('is-open');
+    });
+});
 
