@@ -3,6 +3,7 @@
 
 <%-- Props 정의 --%>
 <%@ attribute name="text" required="true" %>
+<%@ attribute name="bindText" required="false" %>
 <%@ attribute
     name="weight"
     required="false"
@@ -25,6 +26,7 @@
 <%-- 색상 처리 --%>
 <c:set var="resolvedColor" value="${empty color ? 'var(--color-black)' : (color.startsWith('--') ? 'var('.concat(color).concat(')') : color)}" />
 
-<div style="font-family: '${resolvedFont}', sans-serif; font-size: ${fontSize}px; color: ${resolvedColor}; width: ${computedWidth};">
+<div style="font-family: '${resolvedFont}', sans-serif; font-size: ${fontSize}px; color: ${resolvedColor}; width: ${computedWidth};"
+    <c:if test="${not empty bindText}">data-bind-text="${bindText}"</c:if>>
     ${text}
 </div>

@@ -124,12 +124,23 @@ CommonUtil.syncBindElements = function(key, value) {
                 });
 
                 // 행 내부 다중 선택 체크박스에 비교 값 주입
-                $row.find('[data-bind-checkbox-list]').each(function() {
+                $row.find('[data-bind-checkbox-list]').addBack('[data-bind-checkbox-list]').each(function() {
                     let $chk = $(this);
                     let valueField = $chk.attr('data-value-field');
+                    let textField = $chk.attr('data-text-field');
+
+                    // 비교할 ID 값 주입 (예: item.id)
                     if (valueField && item[valueField] !== undefined) {
                         $chk.attr('data-checkbox-value', item[valueField]);
                     }
+
+                    // 우측 라벨 텍스트 주입 (예: item.detailCodeName -> '기안문 작성')
+                    if (textField && item[textField] !== undefined) {
+                        $chk.children('div').text(item[textField]);
+                    }
+
+                    // 원본 item 객체 보관
+                    $chk.data('item', item);
                 });
 
                 $container.append($row);

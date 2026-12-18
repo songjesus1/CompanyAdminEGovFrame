@@ -14,9 +14,11 @@
             weight="BOLD"
             color="black"
             textSize="20" />
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 10px; align-items: flex-start;">
             <%-- 사원 리스트 부분 --%>
             <adminManagePage:adminManageAdminListSection/>
+            <%-- 사원 상세정보 부분 --%>
+            <adminManagePage:adminManageAdminDetailSection/>
         </div>
     </div>
 

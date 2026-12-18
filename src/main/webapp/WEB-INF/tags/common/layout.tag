@@ -1,6 +1,7 @@
 <%-- /WEB-INF/tags/common/layout.tag --%>
 <%@ tag language="java" pageEncoding="UTF-8" %>
 <%@ taglib prefix="cmm" tagdir="/WEB-INF/tags/common" %>
+<%@ tag import="com.example.companyadmin.global.common.CommonCodeUtils" %>
 
 <!DOCTYPE html>
 <html>
@@ -18,6 +19,13 @@
     </script>
     <script src="/js/common/common.js"></script>
     <script src="/js/common/api.js"></script>
+
+    <script>
+        CommonUtil.DEPARTMENT_GROUP_CODE  = '<%= CommonCodeUtils.DEPARTMENT_GROUP_CODE %>';
+        CommonUtil.JOB_GRADE_GROUP_CODE   = '<%= CommonCodeUtils.JOB_GRADE_GROUP_CODE %>';
+        CommonUtil.AUTH_GROUP_GROUP_CODE  = '<%= CommonCodeUtils.AUTH_GROUP_GROUP_CODE %>';
+        CommonUtil.DETAIL_AUTH_GROUP_CODE = '<%= CommonCodeUtils.DETAIL_AUTH_GROUP_CODE %>';
+    </script>
 </head>
 <body style="display: flex;">
     <%-- 왼쪽 사이드바 고정 배치 --%>

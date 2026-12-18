@@ -41,6 +41,12 @@
                 <td>체크박스의 보조 텍스트입니다.</td>
             </tr>
             <tr>
+                <td><code>textField</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>data-bind-list 내부에서 라벨을 추출할 필드명입니다.</td>
+            </tr>
+            <tr>
                 <td><code>isChecked</code></td>
                 <td>Boolean</td>
                 <td>false</td>

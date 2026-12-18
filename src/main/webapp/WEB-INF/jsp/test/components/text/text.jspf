@@ -96,6 +96,12 @@
                 <td>화면에 표시할 문구입니다. 필수 속성입니다.</td>
             </tr>
             <tr>
+                <td><code>bindText</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>입력 시 상태값에 따라 텍스트가 변경됩니다.</td>
+            </tr>
+            <tr>
                 <td><code>weight</code></td>
                 <td>FontWeight</td>
                 <td>REGULAR</td>
@@ -137,6 +143,7 @@
         <h2>사용 예시</h2>
         <pre><code>&lt;text:text
             text="기본 텍스트 컴포넌트입니다."
+            bindText="bindText"
             weight="<c:out value='${weight}'/>"
             color="<c:out value='${color}'/>"
             textSize="<c:out value='${textSize}'/>"
