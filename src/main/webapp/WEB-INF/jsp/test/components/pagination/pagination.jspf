@@ -72,14 +72,14 @@
 
             PreviewPagination.state = CommonUtil.createState({
                 previewPageInfo: {
-                    currentPage: 1,
+                    page: 1,
                     totalPages: 12
                 }
             });
 
             PreviewPagination.changePage = function(nextPage) {
                 PreviewPagination.state.previewPageInfo = {
-                    currentPage: nextPage,
+                    page: nextPage,
                     totalPages: 12
                 };
             };

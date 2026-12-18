@@ -4,6 +4,7 @@
 <%@ taglib prefix="input" tagdir="/WEB-INF/tags/common/input" %>
 <%@ taglib prefix="button" tagdir="/WEB-INF/tags/common/button" %>
 <%@ taglib prefix="dialog" tagdir="/WEB-INF/tags/common/dialog" %>
+<%@ taglib prefix="adminManagePage" tagdir="/WEB-INF/tags/pages/system/adminmanage" %>
 
 <cmm:layout>
     <div class="contentContainer">
@@ -14,9 +15,10 @@
             color="black"
             textSize="20" />
         <div style="display: flex; gap: 10px;">
-
+            <%-- 사원 리스트 부분 --%>
+            <adminManagePage:adminManageAdminListSection/>
         </div>
     </div>
 
-    <script src="/js/pages/system/commonCode.js"></script>
+    <script src="/js/pages/system/adminManage.js"></script>
 </cmm:layout>
