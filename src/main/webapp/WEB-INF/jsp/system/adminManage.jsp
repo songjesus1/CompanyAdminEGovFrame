@@ -22,5 +22,7 @@
         </div>
     </div>
 
+    <adminManagePage:adminManageAdminAddDialog/>
+
     <script src="/js/pages/system/adminManage.js"></script>
 </cmm:layout>

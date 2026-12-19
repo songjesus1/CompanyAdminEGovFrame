@@ -1,7 +1,9 @@
 window.AdminManagePage = window.AdminManagePage || {};
+window.AdminAddModal = window.AdminAddModal || {};
 
 //페이지 상태
 AdminManagePage.state = CommonUtil.createState({
+    isAddAdminOpen: false,
     selectedAdminId: 0, //선택된 관리자 id
     adminKeyword: '', // 사원 검색 키워드
     adminList: [], //사원 리스트
@@ -26,9 +28,44 @@ AdminManagePage.state = CommonUtil.createState({
     }
 });
 
+AdminAddModal.state = CommonUtil.createState({
+    userNumber: "",
+    name: "",
+    password: "",
+    passwordCheck: "",
+    useYn: "Y",
+    departmentCodeId: 0,
+    jobGradeCodeId: 0,
+    authGroupCodeId: 0,
+    isValid: false
+}, function(state, changedKey) {
+    if (changedKey !== "isValid") {
+        state.isValid = state.userNumber.trim() !== ''
+                        && state.name.trim() !== ''
+                        && state.password.trim() !== ''
+                        && state.password === state.passwordCheck
+                        && state.departmentCodeId >= 1
+                        && state.jobGradeCodeId >= 1
+                        && state.authGroupCodeId >= 1
+    }
+});
+
+//각 모달 여는 함수들
+AdminManagePage.openAddAdminModal = function (){
+    AdminManagePage.state.isAddAdminOpen = true;
+}
+
+AdminManagePage.closeAddAdminModal = function (){
+    AdminManagePage.state.isAddAdminOpen = false;
+}
+
 //상태 변경 함수
 AdminManagePage.handleInput = function(field, value) {
     AdminManagePage.state[field] = value;
+};
+
+AdminAddModal.handleInput = function(field, value) {
+    AdminAddModal.state[field] = value;
 };
 
 //사원 상세정보 변경 함수
@@ -60,6 +97,18 @@ AdminManagePage.onSelectJobGrade = function(option) {
 
 AdminManagePage.onSelectAuthGroup = function(option) {
     AdminManagePage.onAdminDetailInfoSelect('authGroupCodeId', option);
+};
+
+AdminAddModal.onSelectDepartment = function(option) {
+    AdminAddModal.handleInput('departmentCodeId', option.id);
+};
+
+AdminAddModal.onSelectJobGrade = function(option) {
+    AdminAddModal.handleInput('jobGradeCodeId', option.id);
+};
+
+AdminAddModal.onSelectAuthGroup = function(option) {
+    AdminAddModal.handleInput('authGroupCodeId', option.id);
 };
 
 //사원 리스트 - 사원 선택 함수
@@ -158,6 +207,19 @@ AdminManagePage.getDetailCodeList = function (){
 
         const currentIds = AdminManagePage.state.adminDetail.detailAuthCodeIds || [];
         CommonUtil.syncBindElements('adminDetail.detailAuthCodeIds', currentIds);
+    });
+}
+
+//신규 사원 등록하기
+AdminManagePage.addAdmin = function (){
+    ApiClient.request({
+        url: '/api/system/users/create-admin-user',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(AdminAddModal.state),
+    }).done(function(res) {
+        AdminManagePage.searchAdminList();
+        AdminManagePage.closeAddAdminModal();
     });
 }
 

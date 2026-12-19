@@ -35,7 +35,7 @@
                 sizeType="FIX_SIZE"
                 fixWidth="150"
                 disabled="false"
-                onClick="" />
+                onClick="AdminManagePage.openAddAdminModal()" />
         </div>
     </div>
     <%-- 사원 리스트 부분 --%>
