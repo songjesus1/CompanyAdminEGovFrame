@@ -117,6 +117,7 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
                     "a.modelName, " +
                     "au.name, " +
                     "aud.detailCodeName, " +
+                    "COALESCE(CONCAT(au.name, '(', aud.detailCodeName, ')'), '-'), " +
                     "a.introductionDt, " +
                     "ast.detailCodeName," +
                     "ast.detailCodeId " +

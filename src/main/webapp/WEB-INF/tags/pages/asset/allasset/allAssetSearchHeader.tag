@@ -50,7 +50,7 @@
         sizeType="FIX_SIZE"
         fixWidth="200"
         disabled="false"
-        onSave="AllAssetPage.onDateChange(searchStartDate, searchEndDate)" />
+        onSave="AllAssetPage.onDateChange" />
     <div class="verticalInput">
         <text:text
             text="자산번호/사용자"
@@ -73,5 +73,5 @@
         sizeType="FIX_SIZE"
         fixWidth="100"
         disabled="false"
-        onClick="" />
+        onClick="AllAssetPage.getAssetList()" />
 </div>

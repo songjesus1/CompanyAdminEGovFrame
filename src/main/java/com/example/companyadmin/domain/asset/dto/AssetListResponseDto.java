@@ -25,6 +25,9 @@ public record AssetListResponseDto(
         @Schema(description = "현재 사용자가 속한 부서명", example = "인사팀")
         String currentUserDepartment,
 
+        @Schema(description = "현재 사용자명 + 현재 사용자가 속한 부서명", example = "홍길동(인사팀)")
+        String currentUser,
+
         @Schema(description = "구매일(yyyy-MM-dd)", example = "2026-12-03", type = "string", format = "date")
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
         LocalDate introductionDt,

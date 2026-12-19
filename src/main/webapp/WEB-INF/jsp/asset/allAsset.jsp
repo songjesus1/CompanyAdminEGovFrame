@@ -18,6 +18,8 @@
         <allAssetPage:allAssetSearchHeader/>
         <%-- 자산 상태 변경, 엑셀 다운로드, 신규 자산 등록 부분 --%>
         <allAssetPage:allAssetMenuContent/>
+        <%-- 자산 목록 테이블 및 페이지네이션 부분 --%>
+        <allAssetPage:allAssetListTableContent/>
     </div>
 
     <script src="/js/pages/asset/allAsset.js"></script>

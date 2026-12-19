@@ -149,6 +149,14 @@ CommonUtil.syncBindElements = function(key, value) {
                     $chk.data('item', item);
                 });
 
+                $row.find('[data-bind-visible]').each(function() {
+                    const key = $(this).data('bind-visible');
+                    const isVisible = Boolean(item[key]);
+
+                    // 레이아웃(셀 높이/너비)을 유지하려면 visibility 사용, 아예 공간을 없애려면 .toggle(isVisible) 사용
+                    $(this).css('visibility', isVisible ? 'visible' : 'hidden');
+                });
+
                 $container.append($row);
             });
         });
@@ -202,6 +210,15 @@ CommonUtil.syncBindElements = function(key, value) {
 
         return;
     }
+
+    $('[data-bind-visible]').each(function() {
+        // data-bind-list 템플릿 내부에 있는 요소는 행 렌더링 시 처리하므로 제외
+        if ($(this).closest('[data-bind-list]').length > 0) return;
+
+        const key = $(this).data('bind-visible');
+        const isVisible = Boolean(state[key]);
+        $(this).toggle(isVisible);
+    });
 
     // 페이지네이션 바인딩 (pageButton.tag 템플릿 + 아이콘 이미지 방식)
     let $paginations = $('[data-bind-pagination="' + key + '"]');

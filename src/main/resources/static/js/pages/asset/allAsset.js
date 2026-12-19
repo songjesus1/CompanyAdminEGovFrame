@@ -8,6 +8,12 @@ AllAssetPage.state = CommonUtil.createState({
     searchStartDate: "",
     searchEndDate: "",
     keyword: "",
+    assetList: [], //자산 리스트
+    selectedAssetIds: [], //선택된 자산 리스트
+    assetPagination: { //자산 페이지네이션
+        page: 1,
+        totalPages: 1
+    },
     commonCodeList: { //공통코드 리스트
         [CommonUtil.ASSET_TYPE_GROUP_CODE] : [],
         [CommonUtil.ASSET_STATUS_GROUP_CODE]: [],
@@ -44,6 +50,63 @@ AllAssetPage.onSelectAssetStatus = function(option) {
 AllAssetPage.onSelectUpdateTargetAssetStatus = function(option) {
     AllAssetPage.handleInput('updateTargetAssetStatusCodeId', option.id);
 };
+
+//자산 리스트 - 페이지네이션 함수
+AllAssetPage.changePage = function(nextPage) {
+    AllAssetPage.state.assetPagination = {
+        ...AllAssetPage.state.assetPagination,
+        page: nextPage
+    }
+
+    AllAssetPage.getAssetList();
+};
+
+//checkbox 상태 업데이트
+AllAssetPage.toggleSelectedAssetIds = function(item) {
+    if (!item) return;
+
+    const currentIds = AllAssetPage.state.selectedAssetIds || [];
+    const exists = currentIds.indexOf(item.id) !== -1;
+
+    const nextIds = exists
+        ? currentIds.filter(id => id !== item.id)
+        : [...currentIds, item.id];
+
+    AllAssetPage.state.selectedAssetIds = nextIds;
+};
+
+//api 리스트
+
+//자산 리스트 가져오기
+AllAssetPage.getAssetList = function (){
+    ApiClient.request({
+        url: '/api/asset/manager/list',
+        method: 'GET',
+        data: {
+            typeCodeId: AllAssetPage.state.assetTypeCodeId,
+            statusCodeId: AllAssetPage.state.assetStatusCodeId,
+            introductionStartDt: AllAssetPage.state.searchStartDate,
+            introductionEndDt: AllAssetPage.state.searchEndDate,
+            keyword: AllAssetPage.state.keyword,
+            pageAbleYn: 'Y',
+            page: AllAssetPage.state.assetPagination.page
+        }
+    }).done(function(res) {
+        const list = (res.data.content || []).map(item => ({
+            ...item,
+            isSelectable: item.assetStatusCode !== CommonUtil.ASSET_STATUS_USING
+        }));
+
+        AllAssetPage.state.assetList = list;
+        AllAssetPage.state.assetPagination = {
+            page: res.data.page,
+            totalPages: res.data.totalPages
+        }
+
+        //체크박스 상태 초기화
+        AllAssetPage.state.selectedAssetIds = [];
+    });
+}
 
 //자산 분류,자산 상태 코드 리스트 가져오기
 AllAssetPage.getDetailCodeList = function (){
@@ -86,4 +149,5 @@ AllAssetPage.getDetailCodeList = function (){
 
 $(document).ready(function() {
     AllAssetPage.getDetailCodeList();
+    AllAssetPage.getAssetList();
 });
