@@ -27,6 +27,18 @@
             </label>
         </section>
         <section class="control-group">
+            <strong>maxLength</strong>
+            <label class="field">
+                최대 입력 글자 수
+                <input
+                    type="number"
+                    data-name="maxLength"
+                    data-input="true"
+                    value="<c:out value='${maxLength}'/>"
+                    placeholder="최대 입력 글자 수">
+            </label>
+        </section>
+        <section class="control-group">
             <strong>value</strong>
             <label class="field">
                 텍스트 입력 값
@@ -121,6 +133,7 @@
             type="${type}"
             value="${value}"
             placeholder="${placeholder}"
+            maxLength="${maxLength}"
             leftIcon="${leftIcon}"
             rightIcon="${rightIcon}"
             sizeType="${sizeType}"
@@ -175,6 +188,12 @@
                 <td>String</td>
                 <td>없음</td>
                 <td>텍스트필드에 입력되기 전에 나타나는 가이드 텍스트입니다.</td>
+            </tr>
+            <tr>
+                <td><code>maxLength</code></td>
+                <td>Integer</td>
+                <td>300</td>
+                <td>텍스트필드에 입력할 수 있는 최대 글자 수 입니다.</td>
             </tr>
             <tr>
                 <td><code>leftIcon</code></td>
@@ -235,6 +254,7 @@
             value="<c:out value='${value}'/>"
             bindValue="isValid"
             placeholder="<c:out value='${placeholder}'/>"
+            maxLength="<c:out value='${maxLength}'/>"
             leftIcon="<c:out value='${leftIcon}'/>"
             rightIcon="<c:out value='${rightIcon}'/>"
             sizeType="<c:out value='${sizeType}'/>"

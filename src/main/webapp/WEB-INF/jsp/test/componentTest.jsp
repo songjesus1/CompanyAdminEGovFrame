@@ -62,6 +62,7 @@
 <c:set var="page" value="${empty param.page ? '1' : param.page}" />
 <c:set var="currentPage" value="${empty param.currentPage ? '1' : param.currentPage}" />
 <c:set var="blockSize" value="${empty param.blockSize ? '5' : param.blockSize}" />
+<c:set var="maxLength" value="${empty param.maxLength ? '300' : param.maxLength}" />
 
 <!DOCTYPE html>
 <html lang="ko">
@@ -357,6 +358,7 @@
             <input type="hidden" name="page" id="page" value="${page}">
             <input type="hidden" name="currentPage" id="currentPage" value="${currentPage}">
             <input type="hidden" name="blockSize" id="blockSize" value="${blockSize}">
+            <input type="hidden" name="maxLength" id="maxLength" value="${maxLength}">
 
             <%-- 컴포넌트별 옵션, 미리보기, 문서 --%>
             <%@ include file="/WEB-INF/jsp/test/components/text/text.jspf" %>

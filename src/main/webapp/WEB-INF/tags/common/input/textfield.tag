@@ -20,10 +20,13 @@
 <%@ attribute name="sizeType" required="false" type="com.example.companyadmin.global.enums.SizeType" %>
 <%@ attribute name="fixWidth" required="false" type="java.lang.Integer" %>
 <%@ attribute name="onInput" required="false" %>   <%-- 타이핑할 때마다 실시간 실행 --%>
+<%@ attribute name="maxLength" required="false" %>
 
 <%-- 기본값 처리 --%>
 <c:set var="cpnSize"
        value="${empty componentSize ? 'medium' : componentSize.size}" />
+
+<c:set var="textFieldMaxLength" value="${empty maxLength ? '300' : maxLength}" />
 
 <%-- Enum 메서드로 width 계산 (기본값은 DEFAULT_SIZE) --%>
 <c:set var="computedWidth" value="${empty sizeType ? '' : sizeType.getComponentWidth(fixWidth)}" />
@@ -39,6 +42,7 @@
             <img src="${leftIcon}" alt="" class="btn-primary__icon" />
         </c:if>
         <input type="${empty type ? 'text' : type}"
+            maxlength="${textFieldMaxLength}"
            <c:if test="${not empty value}">value="${value}"</c:if>
            <c:if test="${not empty bindValue}">data-bind-value="${bindValue}"</c:if>
            <c:if test="${not empty placeholder}">placeholder="${placeholder}"</c:if>
