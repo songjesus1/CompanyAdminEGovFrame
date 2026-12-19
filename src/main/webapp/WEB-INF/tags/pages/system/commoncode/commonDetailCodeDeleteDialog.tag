@@ -31,4 +31,4 @@
                     onClick="CommonCodePage.deleteDetailCode()" />
             </div>
         </div>
-    </dialog:customDialog>
+</dialog:customDialog>

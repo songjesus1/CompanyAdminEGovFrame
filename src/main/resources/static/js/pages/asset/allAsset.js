@@ -2,6 +2,7 @@ window.AllAssetPage = window.AllAssetPage || {};
 
 //페이지 상태
 AllAssetPage.state = CommonUtil.createState({
+    isUpdateStatusOpen: false,
     assetTypeCodeId: 0,
     assetStatusCodeId: 0,
     updateTargetAssetStatusCodeId: 0, //일괄 상태 업데이트 선택 id
@@ -20,6 +21,15 @@ AllAssetPage.state = CommonUtil.createState({
     },
     updateTargetAssetStatusCodeList: []
 });
+
+//각 모달 여는 함수들
+AllAssetPage.openUpdateStatusModal = function (){
+    AllAssetPage.state.isUpdateStatusOpen = true;
+}
+
+AllAssetPage.closeUpdateStatusModal = function (){
+    AllAssetPage.state.isUpdateStatusOpen = false;
+}
 
 //상태 변경 함수
 AllAssetPage.handleInput = function(field, value) {
@@ -144,6 +154,22 @@ AllAssetPage.getDetailCodeList = function (){
         } else {
             AllAssetPage.state.updateTargetAssetStatusCodeId = 0;
         }
+    });
+}
+
+//일괄 상태 변경 api
+AllAssetPage.updateAssetStatus = function (){
+    ApiClient.request({
+        url: '/api/asset/manager/update-asset-status',
+        method: 'PATCH',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            assetIds: AllAssetPage.state.selectedAssetIds,
+            statusCodeId: AllAssetPage.state.updateTargetAssetStatusCodeId
+        }),
+    }).done(function(res) {
+        AllAssetPage.getAssetList();
+        AllAssetPage.closeUpdateStatusModal();
     });
 }
 

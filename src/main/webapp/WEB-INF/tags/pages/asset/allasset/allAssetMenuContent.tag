@@ -26,7 +26,7 @@
             sizeType="FIX_SIZE"
             fixWidth="100"
             disabled="false"
-            onClick="" />
+            onClick="AllAssetPage.openUpdateStatusModal()" />
     </div>
     <%-- 엑셀 다운로드 및 신규 자산 등록 부분 --%>
     <div style="display: flex; gap: 10px; align-items: center;">
