@@ -30,6 +30,9 @@ public record AssetListResponseDto(
         LocalDate introductionDt,
 
         @Schema(description = "자산 상태", example = "재고")
-        String assetStatus
+        String assetStatus,
+
+        @Schema(description = "자산 상태 코드", example = "USING")
+        String assetStatusCode
 ) {
 }

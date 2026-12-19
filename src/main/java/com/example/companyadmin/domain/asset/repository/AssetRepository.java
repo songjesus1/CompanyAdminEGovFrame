@@ -118,7 +118,8 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
                     "au.name, " +
                     "aud.detailCodeName, " +
                     "a.introductionDt, " +
-                    "ast.detailCodeName " +
+                    "ast.detailCodeName," +
+                    "ast.detailCodeId " +
                     ")" +
             "FROM Asset a " +
             "LEFT JOIN CommonDetailCode at ON at.id = a.typeCodeId " +
