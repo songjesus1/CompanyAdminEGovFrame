@@ -25,7 +25,7 @@
 
     <%-- 상단 라벨 --%>
     <c:if test="${not empty title}">
-        <text:text text="${title}" weight="BOLD" textSize="14" />
+        <text:text text="${title}" weight="BOLD" textSize="16" />
     </c:if>
 
     <%-- 날짜 표시 본체 (다시 클릭 시 저장 없이 닫힘) --%>

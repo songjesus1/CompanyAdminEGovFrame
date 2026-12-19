@@ -4,6 +4,7 @@
 <%@ taglib prefix="input" tagdir="/WEB-INF/tags/common/input" %>
 <%@ taglib prefix="button" tagdir="/WEB-INF/tags/common/button" %>
 <%@ taglib prefix="dialog" tagdir="/WEB-INF/tags/common/dialog" %>
+<%@ taglib prefix="allAssetPage" tagdir="/WEB-INF/tags/pages/asset/allasset" %>
 
 <cmm:layout>
     <div class="contentContainer">
@@ -13,7 +14,9 @@
             weight="BOLD"
             color="black"
             textSize="20" />
+        <%-- 검색 부분 --%>
+        <allAssetPage:allAssetSearchHeader/>
     </div>
 
-    <script src="/js/pages/system/allAsset.js"></script>
+    <script src="/js/pages/asset/allAsset.js"></script>
 </cmm:layout>

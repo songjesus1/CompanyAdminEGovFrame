@@ -1,6 +1,12 @@
 // 전역 네임스페이스 선언 (다른 JS 변수와 충돌 방지)
 window.CommonUtil = window.CommonUtil || {};
 
+CommonUtil.allDetailCode = {
+    id: 0,
+    detailCodeId: "",
+    detailCodeName: "전체"
+}
+
 // LayoutSize 상수 정의 (Enum 대체)
 const LayoutSize = {
     FIX_SIZE: 'fixSize',

@@ -72,6 +72,12 @@
     gap: 10px;
 }
 
+.verticalInput{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
 .horizontalButtonList{
     display: flex;
     justify-content: center;

@@ -25,6 +25,8 @@
         CommonUtil.JOB_GRADE_GROUP_CODE   = '<%= CommonCodeUtils.JOB_GRADE_GROUP_CODE %>';
         CommonUtil.AUTH_GROUP_GROUP_CODE  = '<%= CommonCodeUtils.AUTH_GROUP_GROUP_CODE %>';
         CommonUtil.DETAIL_AUTH_GROUP_CODE = '<%= CommonCodeUtils.DETAIL_AUTH_GROUP_CODE %>';
+        CommonUtil.ASSET_TYPE_GROUP_CODE = '<%= CommonCodeUtils.ASSET_TYPE_GROUP_CODE %>';
+        CommonUtil.ASSET_STATUS_GROUP_CODE = '<%= CommonCodeUtils.ASSET_STATUS_GROUP_CODE %>';
     </script>
 </head>
 <body style="display: flex;">
