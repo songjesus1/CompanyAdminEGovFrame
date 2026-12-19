@@ -1,0 +1,1 @@
+window.allAssetPage = window.allAssetPage || {};
