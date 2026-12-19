@@ -1,0 +1,167 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+
+<c:if test="${component eq 'datepicker'}">
+    <div class="controls">
+        <section class="control-group">
+            <strong>isRange</strong>
+            <div class="options">
+                <button type="button" data-name="isRange" data-value="false">
+                    false
+                </button>
+                <button type="button" data-name="isRange" data-value="true">
+                    true
+                </button>
+            </div>
+        </section>
+
+        <section class="control-group">
+            <strong>sizeType</strong>
+            <div class="options">
+                <button type="button" data-name="sizeType" data-value="DEFAULT_SIZE">
+                    Default
+                </button>
+                <button type="button" data-name="sizeType" data-value="FILL_MAX_SIZE">
+                    Fill max
+                </button>
+                <button type="button" data-name="sizeType" data-value="FIX_SIZE">
+                    Fixed
+                </button>
+            </div>
+        </section>
+
+        <section class="control-group">
+            <strong>fixWidth</strong>
+            <label class="field">
+                고정 너비 (px, FIX_SIZE일 때 사용)
+                <input
+                    type="number"
+                    min="1"
+                    data-name="fixWidth"
+                    data-input="true"
+                    value="<c:out value='${fixWidth}'/>">
+            </label>
+        </section>
+
+        <section class="control-group">
+            <strong>disabled</strong>
+            <div class="options">
+                <button type="button" data-name="disabled" data-value="false">
+                    Enabled
+                </button>
+                <button type="button" data-name="disabled" data-value="true">
+                    Disabled
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <h2>미리보기</h2>
+    <section class="preview">
+        <input:datepicker
+            title="구매일"
+            isRange="${isRange}"
+            bindStart="previewStartDate"
+            bindEnd="previewEndDate"
+            sizeType="${sizeType}"
+            fixWidth="${fixWidth}"
+            disabled="${disabled}"
+            onSave="PreviewDatePicker.onSave" />
+    </section>
+
+    <section class="option-reference">
+        <h2>전체 옵션 및 설명</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>속성</th>
+                <th>타입</th>
+                <th>기본값</th>
+                <th>설명</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>bindStart</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>시작일(또는 단일 날짜)이 저장될 JS state 키입니다. 기본값은 오늘 날짜(<code>YYYY-MM-DD</code>)입니다.</td>
+            </tr>
+            <tr>
+                <td><code>bindEnd</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td><code>isRange</code>가 <code>true</code>일 때 종료일이 저장될 JS state 키입니다.</td>
+            </tr>
+            <tr>
+                <td><code>isRange</code></td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td><code>false</code>이면 단일 날짜 달력 1개, <code>true</code>이면 시작일~종료일 달력 2개를 표시합니다.</td>
+            </tr>
+            <tr>
+                <td><code>title</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>상단에 표시할 라벨 텍스트입니다.</td>
+            </tr>
+            <tr>
+                <td><code>sizeType</code></td>
+                <td>SizeType</td>
+                <td>FILL_MAX_SIZE</td>
+                <td>
+                    DEFAULT_SIZE는 기본 너비,
+                    FILL_MAX_SIZE는 부모 너비 채우기,
+                    FIX_SIZE는 고정 너비를 사용합니다.
+                </td>
+            </tr>
+            <tr>
+                <td><code>fixWidth</code></td>
+                <td>Integer</td>
+                <td>없음</td>
+                <td><code>sizeType</code>이 <code>FIX_SIZE</code>일 때 적용할 너비(px)입니다.</td>
+            </tr>
+            <tr>
+                <td><code>disabled</code></td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td><code>true</code>이면 비활성화 스타일을 적용하고 클릭 및 달력 열기를 막습니다.</td>
+            </tr>
+            <tr>
+                <td><code>onSave</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>팝오버 하단의 <b>저장</b> 버튼 클릭 시 실행될 JS 콜백 함수입니다. <code>(startDate, endDate)</code>를 인자로 받습니다.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="code-example">
+        <h2>사용 예시</h2>
+        <pre><code>&lt;input:datepicker
+            title="구매일"
+            isRange="<c:out value='${isRange}'/>"
+            bindStart="searchForm.startDate"
+            bindEnd="searchForm.endDate"
+            sizeType="<c:out value='${sizeType}'/>"
+            fixWidth="<c:out value='${fixWidth}'/>"
+            disabled="<c:out value='${disabled}'/>"
+            onSave="function(startDate, endDate);" /&gt;</code></pre>
+    </section>
+
+    <script>
+        $(document).ready(function() {
+            window.PreviewDatePicker = window.PreviewDatePicker || {};
+
+            PreviewDatePicker.state = CommonUtil.createState({
+                previewStartDate: CommonUtil.getTodayStr(),
+                previewEndDate: CommonUtil.getTodayStr()
+            });
+
+            // 저장 버튼 클릭 시 실행되는 onSave 핸들러
+            PreviewDatePicker.onSave = function(startDate, endDate) {
+                console.log('[DatePicker onSave]', { startDate: startDate, endDate: endDate });
+            };
+        });
+    </script>
+</c:if>

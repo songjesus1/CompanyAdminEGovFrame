@@ -420,6 +420,168 @@ CommonUtil.updateSelectorDisplay = function($selector, value) {
     }
 };
 
+// 오늘 날짜 'YYYY-MM-DD' 반환 헬퍼
+CommonUtil.getTodayStr = function() {
+    let d = new Date();
+    let yyyy = d.getFullYear();
+    let mm = String(d.getMonth() + 1).padStart(2, '0');
+    let dd = String(d.getDate()).padStart(2, '0');
+    return yyyy + '-' + mm + '-' + dd;
+};
+
+// 본체 클릭 시 열기 / 저장 없이 닫기 토글
+CommonUtil.toggleDatePicker = function(boxEl, event) {
+    event.stopPropagation();
+    let $picker = $(boxEl).closest('.cmm-datepicker');
+    let isAlreadyOpen = $picker.hasClass('is-open');
+
+    // 다른 열린 팝오버 모두 닫기
+    $('.cmm-datepicker.is-open').removeClass('is-open');
+
+    // 닫혀 있었다면 열면서 현재 확정 값 기준으로 임시 상태 초기화 후 달력 렌더링
+    if (!isAlreadyOpen) {
+        let isRange = $picker.attr('data-is-range') === 'true';
+        let startVal = $picker.attr('data-val-start') || CommonUtil.getTodayStr();
+        let endVal = $picker.attr('data-val-end') || startVal;
+
+        $picker.data('tempStart', startVal);
+        $picker.data('tempEnd', endVal);
+
+        CommonUtil.renderCalendar($picker.find('.cmm-calendar[data-role="start"]'), startVal, 'start');
+        if (isRange) {
+            CommonUtil.renderCalendar($picker.find('.cmm-calendar[data-role="end"]'), endVal, 'end');
+        }
+
+        $picker.addClass('is-open');
+    }
+};
+
+// 달력 그리드 렌더링
+CommonUtil.renderCalendar = function($calEl, selectedDateStr, role, viewYear, viewMonth) {
+    let parts = selectedDateStr.split('-').map(Number);
+    let year = viewYear !== undefined ? viewYear : parts[0];
+    let month = viewMonth !== undefined ? viewMonth : parts[1]; // 1~12
+
+    let firstDay = new Date(year, month - 1, 1).getDay();
+    let lastDate = new Date(year, month, 0).getDate();
+
+    let html = '<div class="cmm-calendar__header">' +
+        '<button type="button" class="cmm-calendar__nav" data-dir="-1">&#10094;</button>' +
+        '<span>' + year + '.' + String(month).padStart(2, '0') + '</span>' +
+        '<button type="button" class="cmm-calendar__nav" data-dir="1">&#10095;</button>' +
+        '</div><div class="cmm-calendar__grid">';
+
+    ['일', '월', '화', '수', '목', '금', '토'].forEach(function(w) {
+        html += '<div class="cmm-calendar__weekday">' + w + '</div>';
+    });
+
+    for (let i = 0; i < firstDay; i++) {
+        html += '<div class="cmm-calendar__day is-empty"></div>';
+    }
+
+    for (let d = 1; d <= lastDate; d++) {
+        let dateStr = year + '-' + String(month).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        let isSel = (dateStr === selectedDateStr) ? ' is-selected' : '';
+        html += '<div class="cmm-calendar__day' + isSel + '" data-date="' + dateStr + '">' + d + '</div>';
+    }
+    html += '</div>';
+    $calEl.html(html);
+
+    // 월 이동 버튼 이벤트
+    $calEl.find('.cmm-calendar__nav').on('click', function(e) {
+        e.stopPropagation();
+        let dir = parseInt($(this).attr('data-dir'), 10);
+        let nextDate = new Date(year, month - 1 + dir, 1);
+        let $picker = $calEl.closest('.cmm-datepicker');
+        let currentSel = role === 'start' ? $picker.data('tempStart') : $picker.data('tempEnd');
+        CommonUtil.renderCalendar($calEl, currentSel, role, nextDate.getFullYear(), nextDate.getMonth() + 1);
+    });
+
+    // 날짜 셀 클릭 이벤트 (임시 상태만 변경, 아직 저장 안 됨)
+    $calEl.find('.cmm-calendar__day:not(.is-empty)').on('click', function(e) {
+        e.stopPropagation();
+        let picked = $(this).attr('data-date');
+        let $picker = $calEl.closest('.cmm-datepicker');
+
+        if (role === 'start') {
+            $picker.data('tempStart', picked);
+        } else {
+            $picker.data('tempEnd', picked);
+        }
+        CommonUtil.renderCalendar($calEl, picked, role, year, month);
+    });
+};
+
+// '저장' 버튼 클릭 시 확정 상태 업데이트 및 닫기
+CommonUtil.saveDatePicker = function(btnEl) {
+    let $picker = $(btnEl).closest('.cmm-datepicker');
+    let isRange = $picker.attr('data-is-range') === 'true';
+    let startKey = $picker.attr('data-bind-start');
+    let endKey = $picker.attr('data-bind-end');
+    let onSave = $picker.attr('data-on-save');
+
+    let finalStart = $picker.data('tempStart');
+    let finalEnd = $picker.data('tempEnd');
+
+    // 시작일이 종료일보다 늦으면 자동 보정
+    if (isRange && finalStart > finalEnd) {
+        let tmp = finalStart;
+        finalStart = finalEnd;
+        finalEnd = tmp;
+    }
+
+    // 페이지 state 객체 찾아 값 반영 (Proxy 트리거)
+    let stateOwner = $picker.data('stateOwner');
+    if (stateOwner) {
+        CommonUtil.setNestedState(stateOwner, startKey, finalStart);
+        if (isRange && endKey) {
+            CommonUtil.setNestedState(stateOwner, endKey, finalEnd);
+        }
+    }
+
+    // 화면 표시 업데이트 및 닫기
+    $picker.attr('data-val-start', finalStart);
+    if (isRange) $picker.attr('data-val-end', finalEnd);
+    CommonUtil.updateDatePickerDisplay($picker);
+    $picker.removeClass('is-open');
+
+    if (onSave) {
+        let fn = onSave.split('.').reduce(function(obj, k) { return obj && obj[k]; }, window);
+        if (typeof fn === 'function') fn(finalStart, isRange ? finalEnd : undefined);
+    }
+};
+
+CommonUtil.updateDatePickerDisplay = function($picker) {
+    let isRange = $picker.attr('data-is-range') === 'true';
+    let startVal = $picker.attr('data-val-start') || CommonUtil.getTodayStr();
+    let endVal = $picker.attr('data-val-end') || startVal;
+    $picker.find('.cmm-datepicker__display').text(isRange ? (startVal + ' ~ ' + endVal) : startVal);
+};
+
+CommonUtil.setNestedState = function(proxyObj, path, val) {
+    let keys = path.split('.');
+    if (keys.length === 1) {
+        proxyObj[keys[0]] = val;
+    } else {
+        proxyObj[keys[0]] = Object.assign({}, proxyObj[keys[0]], { [keys[1]]: val });
+    }
+};
+
+// 화면 바깥 영역 클릭 시 달력 저장 없이 닫기
+$(document).ready(function() {
+    // 초기 렌더링 시 오늘 날짜 세팅
+    $('.cmm-datepicker').each(function() {
+        let today = CommonUtil.getTodayStr();
+        if (!$(this).attr('data-val-start')) $(this).attr('data-val-start', today);
+        if (!$(this).attr('data-val-end')) $(this).attr('data-val-end', today);
+        CommonUtil.updateDatePickerDisplay($(this));
+    });
+
+    $(document).on('click', function() {
+        $('.cmm-datepicker.is-open').removeClass('is-open');
+    });
+});
+
 // 화면 바깥 영역 클릭 시 열려 있는 셀렉터 모두 닫기
 $(document).ready(function() {
     $(document).on('click', function() {

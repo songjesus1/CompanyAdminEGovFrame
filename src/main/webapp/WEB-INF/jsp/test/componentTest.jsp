@@ -32,6 +32,9 @@
     <c:when test="${param.component eq 'selector'}">
         <c:set var="component" value="selector" />
     </c:when>
+    <c:when test="${param.component eq 'datepicker'}">
+        <c:set var="component" value="datepicker" />
+    </c:when>
     <c:when test="${param.component eq 'dashboardGuide'}">
         <c:set var="component" value="dashboardGuide" />
     </c:when>
@@ -56,6 +59,7 @@
 <c:set var="icon" value="${empty param.icon ? '/images/eye.png' : param.icon}" />
 <c:set var="disabled" value="${param.disabled eq 'true'}" />
 <c:set var="isChecked" value="${param.isChecked eq 'true'}" />
+<c:set var="isRange" value="${param.isRange eq 'true'}" />
 <c:set var="type" value="${empty param.type ? 'text' : param.type}" />
 <c:set var="value" value="${empty param.value ? '' : param.value}" />
 <c:set var="placeholder" value="${empty param.placeholder ? '' : param.placeholder}" />
@@ -304,6 +308,14 @@
 
         <button
             type="button"
+            class="${component eq 'datepicker' ? 'active' : ''}"
+            data-name="component"
+            data-value="datepicker">
+            DatePicker
+        </button>
+
+        <button
+            type="button"
             class="${component eq 'dashboardGuide' ? 'active' : ''}"
             data-name="component"
             data-value="dashboardGuide">
@@ -323,6 +335,7 @@
                 <c:when test="${component eq 'radioButton'}">RadioButton</c:when>
                 <c:when test="${component eq 'checkbox'}">Checkbox</c:when>
                 <c:when test="${component eq 'selector'}">Selector</c:when>
+                <c:when test="${component eq 'datepicker'}">DatePicker</c:when>
                 <c:when test="${component eq 'dashboardGuide'}">DashboardGuide</c:when>
                 <c:otherwise>Text</c:otherwise>
             </c:choose>
@@ -352,6 +365,8 @@
                    value="${disabled ? 'true' : 'false'}">
             <input type="hidden" name="isChecked" id="isChecked"
                    value="${isChecked ? 'true' : 'false'}">
+            <input type="hidden" name="isRange" id="isRange"
+                   value="${isRange ? 'true' : 'false'}">
             <input type="hidden" name="type" id="type" value="${type}">
             <input type="hidden" name="value" id="value" value="${value}">
             <input type="hidden" name="placeholder" id="placeholder" value="${placeholder}">
@@ -371,6 +386,7 @@
             <%@ include file="/WEB-INF/jsp/test/components/input/radioButton.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/input/checkbox.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/input/selector.jspf" %>
+            <%@ include file="/WEB-INF/jsp/test/components/input/datepicker.jspf" %>
             <%@ include file="/WEB-INF/jsp/test/components/dashboard/dashboardGuide.jspf" %>
         </form>
     </main>
