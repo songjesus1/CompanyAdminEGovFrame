@@ -33,11 +33,11 @@
         <button:outlinedButton
             text="현재 페이지 엑셀 다운로드"
             disabled="false"
-            onClick="" />
+            onClick="AllAssetPage.assetListExcelDownload('Y')" />
         <button:outlinedButton
             text="전체 페이지 엑셀 다운로드"
             disabled="false"
-            onClick="" />
+            onClick="AllAssetPage.assetListExcelDownload('N')" />
         <button:primarybutton
             text="신규 자산 등록"
             disabled="false"

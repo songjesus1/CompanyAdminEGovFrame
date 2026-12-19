@@ -25,5 +25,8 @@
     <%-- 선택 항목 상태 변경 다이얼로그 --%>
     <allAssetPage:allAssetUpdateStatusDialog/>
 
+    <%-- 에러 다이얼로그 --%>
+    <allAssetPage:allAssetErrorDialog/>
+
     <script src="/js/pages/asset/allAsset.js"></script>
 </cmm:layout>

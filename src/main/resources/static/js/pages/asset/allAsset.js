@@ -3,6 +3,7 @@ window.AllAssetPage = window.AllAssetPage || {};
 //페이지 상태
 AllAssetPage.state = CommonUtil.createState({
     isUpdateStatusOpen: false,
+    errorModalText: "",
     assetTypeCodeId: 0,
     assetStatusCodeId: 0,
     updateTargetAssetStatusCodeId: 0, //일괄 상태 업데이트 선택 id
@@ -29,6 +30,10 @@ AllAssetPage.openUpdateStatusModal = function (){
 
 AllAssetPage.closeUpdateStatusModal = function (){
     AllAssetPage.state.isUpdateStatusOpen = false;
+}
+
+AllAssetPage.closeErrorModal = function (){
+    AllAssetPage.state.errorModalText = "";
 }
 
 //상태 변경 함수
@@ -115,6 +120,64 @@ AllAssetPage.getAssetList = function (){
 
         //체크박스 상태 초기화
         AllAssetPage.state.selectedAssetIds = [];
+    });
+}
+
+//엑셀 다운로드
+AllAssetPage.assetListExcelDownload = function (pageAbleYn){
+    ApiClient.request({
+        url: '/api/asset/manager/list',
+        method: 'GET',
+        data: {
+            typeCodeId: AllAssetPage.state.assetTypeCodeId,
+            statusCodeId: AllAssetPage.state.assetStatusCodeId,
+            introductionStartDt: AllAssetPage.state.searchStartDate,
+            introductionEndDt: AllAssetPage.state.searchEndDate,
+            keyword: AllAssetPage.state.keyword,
+            pageAbleYn: pageAbleYn,
+            page: AllAssetPage.state.assetPagination.page
+        }
+    }).done(function(res) {
+        const list = (res.data && res.data.content) ? res.data.content : [];
+
+        if (list.length === 0) {
+            AllAssetPage.state.errorModalText = '다운로드할 자산 데이터가 없습니다.';
+            return;
+        }
+
+        // 엑셀 컬럼(한글 헤더)에 맞게 데이터 매핑
+        const excelData = list.map(function(item) {
+            return {
+                '자산 번호': item.assetNumber || '',
+                '분류': item.assetType || '',
+                '모델명': item.modelName || '',
+                '현재 사용자': item.currentUser || '',
+                '구매일': item.introductionDt || '',
+                '상태': item.assetStatus || ''
+            };
+        });
+
+        // 워크시트 및 워크북 생성 (SheetJS 사용)
+        const worksheet = XLSX.utils.json_to_sheet(excelData);
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, '자산목록');
+
+        // 열 너비 자동 맞춤 (글자 잘림 방지)
+        worksheet['!cols'] = [
+            { wch: 18 }, // 자산 번호
+            { wch: 15 }, // 분류
+            { wch: 25 }, // 모델명
+            { wch: 20 }, // 현재 사용자
+            { wch: 15 }, // 구매일
+            { wch: 12 }  // 상태
+        ];
+
+        // 파일명 생성 및 다운로드 실행
+        const today = CommonUtil.getTodayStr ? CommonUtil.getTodayStr() : new Date().toISOString().slice(0, 10);
+        const suffix = pageAbleYn === 'Y' ? `_${AllAssetPage.state.assetPagination.page}페이지` : '_전체';
+        const fileName = `자산목록${suffix}_${today}.xlsx`;
+
+        XLSX.writeFile(workbook, fileName);
     });
 }
 

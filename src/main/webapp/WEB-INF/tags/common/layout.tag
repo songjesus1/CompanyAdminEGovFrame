@@ -9,6 +9,7 @@
     <meta charset="UTF-8">
     <title>스마트자산</title>
     <link rel="stylesheet" href="/css/common/common.css">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <script src="/webjars/jquery/3.7.1/jquery.min.js"></script>
 
     <%-- api.js 로드 직전에 전역 설정 객체 주입 --%>
