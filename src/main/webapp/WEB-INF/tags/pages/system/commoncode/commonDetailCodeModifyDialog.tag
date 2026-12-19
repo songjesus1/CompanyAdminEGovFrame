@@ -60,6 +60,7 @@
                     value=""
                     bindValue="detailCodeName"
                     placeholder="코드명을 입력하세요"
+                    maxLength="30"
                     sizeType="FIX_SIZE"
                     fixWidth="250"
                     disabled="false"
