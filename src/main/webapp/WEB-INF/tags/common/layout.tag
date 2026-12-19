@@ -27,6 +27,8 @@
         CommonUtil.DETAIL_AUTH_GROUP_CODE = '<%= CommonCodeUtils.DETAIL_AUTH_GROUP_CODE %>';
         CommonUtil.ASSET_TYPE_GROUP_CODE = '<%= CommonCodeUtils.ASSET_TYPE_GROUP_CODE %>';
         CommonUtil.ASSET_STATUS_GROUP_CODE = '<%= CommonCodeUtils.ASSET_STATUS_GROUP_CODE %>';
+
+        CommonUtil.ASSET_STATUS_USING = '<%= CommonCodeUtils.ASSET_STATUS_USING %>';
     </script>
 </head>
 <body style="display: flex;">

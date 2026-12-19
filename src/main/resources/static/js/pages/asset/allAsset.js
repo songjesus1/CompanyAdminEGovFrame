@@ -4,13 +4,15 @@ window.AllAssetPage = window.AllAssetPage || {};
 AllAssetPage.state = CommonUtil.createState({
     assetTypeCodeId: 0,
     assetStatusCodeId: 0,
+    updateTargetAssetStatusCodeId: 0, //일괄 상태 업데이트 선택 id
     searchStartDate: "",
     searchEndDate: "",
     keyword: "",
     commonCodeList: { //공통코드 리스트
         [CommonUtil.ASSET_TYPE_GROUP_CODE] : [],
         [CommonUtil.ASSET_STATUS_GROUP_CODE]: [],
-    }
+    },
+    updateTargetAssetStatusCodeList: []
 });
 
 //상태 변경 함수
@@ -39,6 +41,10 @@ AllAssetPage.onSelectAssetStatus = function(option) {
     AllAssetPage.onKeywordSelect('assetStatusCodeId', option);
 };
 
+AllAssetPage.onSelectUpdateTargetAssetStatus = function(option) {
+    AllAssetPage.handleInput('updateTargetAssetStatusCodeId', option.id);
+};
+
 //자산 분류,자산 상태 코드 리스트 가져오기
 AllAssetPage.getDetailCodeList = function (){
     const codes = [
@@ -59,10 +65,21 @@ AllAssetPage.getDetailCodeList = function (){
                 CommonUtil.allDetailCode,
                 ...data[CommonUtil.ASSET_TYPE_GROUP_CODE]
             ],
-            [CommonUtil.ASSET_STATUS_GROUP_CODE]: [
+            [CommonUtil.ASSET_STATUS_GROUP_CODE] : [
                 CommonUtil.allDetailCode,
                 ...data[CommonUtil.ASSET_STATUS_GROUP_CODE]
             ]
+        }
+        AllAssetPage.state.updateTargetAssetStatusCodeList =
+            data[CommonUtil.ASSET_STATUS_GROUP_CODE].filter(
+                (item) => item.detailCodeId !== CommonUtil.ASSET_STATUS_USING
+            );
+        //일괄 상태 업데이트는 기본값으로 첫번째 id 적용시키기
+        const updateTargetAssetStatusCodeList = AllAssetPage.state.updateTargetAssetStatusCodeList;
+        if (updateTargetAssetStatusCodeList && updateTargetAssetStatusCodeList.length > 0) {
+            AllAssetPage.onSelectUpdateTargetAssetStatus(updateTargetAssetStatusCodeList[0]);
+        } else {
+            AllAssetPage.state.updateTargetAssetStatusCodeId = 0;
         }
     });
 }

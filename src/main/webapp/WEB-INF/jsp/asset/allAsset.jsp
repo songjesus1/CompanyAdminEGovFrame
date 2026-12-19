@@ -16,6 +16,8 @@
             textSize="20" />
         <%-- 검색 부분 --%>
         <allAssetPage:allAssetSearchHeader/>
+        <%-- 자산 상태 변경, 엑셀 다운로드, 신규 자산 등록 부분 --%>
+        <allAssetPage:allAssetMenuContent/>
     </div>
 
     <script src="/js/pages/asset/allAsset.js"></script>
