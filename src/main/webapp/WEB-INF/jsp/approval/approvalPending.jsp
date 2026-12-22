@@ -13,6 +13,8 @@
             textSize="20" />
         <%-- 검색 부분 --%>
         <approvalPendingPage:approvalPendingSearchHeader/>
+        <%-- 반려/승인 버튼 부분 --%>
+        <approvalPendingPage:approvalPendingMenuContent/>
     </div>
 
     <script src="/js/pages/approval/approvalPending.js"></script>
