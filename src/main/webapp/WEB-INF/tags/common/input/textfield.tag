@@ -21,6 +21,8 @@
 <%@ attribute name="fixWidth" required="false" type="java.lang.Integer" %>
 <%@ attribute name="onInput" required="false" %>   <%-- 타이핑할 때마다 실시간 실행 --%>
 <%@ attribute name="maxLength" required="false" %>
+<%@ attribute name="bindError" required="false" %>
+<%@ attribute name="errorText" required="false" %>
 
 <%-- 기본값 처리 --%>
 <c:set var="cpnSize"
@@ -37,7 +39,7 @@
     <c:if test="${not empty title}">
         <text:text text="${title}" weight="MEDIUM" textSize="12" />
     </c:if>
-    <div class="text-field-border text-field--${cpnSize} ${disabled ? 'is-disabled' : ''}"">
+    <div class="text-field-border text-field--${cpnSize} ${disabled ? 'is-disabled' : ''}">
         <c:if test="${not empty leftIcon}">
             <img src="${leftIcon}" alt="" class="btn-primary__icon" />
         </c:if>
@@ -55,4 +57,9 @@
                 <c:if test="${not empty onRightIconClick}">onclick="${onRightIconClick}"</c:if> />
         </c:if>
     </div>
+    <c:if test="${not empty bindError and not empty errorText}">
+        <div data-bind-visible="${bindError}" style="display: none;">
+            <text:text text="${errorText}" textSize="12" color="red" />
+        </div>
+    </c:if>
 </div>

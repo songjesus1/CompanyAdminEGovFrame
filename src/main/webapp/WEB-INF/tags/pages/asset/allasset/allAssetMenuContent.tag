@@ -41,6 +41,6 @@
         <button:primarybutton
             text="신규 자산 등록"
             disabled="false"
-            onClick="" />
+            onClick="AllAssetPage.openCreateAssetModal()" />
     </div>
 </div>

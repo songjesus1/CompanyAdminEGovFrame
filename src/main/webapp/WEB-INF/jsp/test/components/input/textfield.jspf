@@ -241,6 +241,18 @@
                 <td>없음</td>
                 <td>텍스트필드의 입력값이 바뀔 때마다 실시간으로 실행됩니다.</td>
             </tr>
+            <tr>
+                <td><code>bindError</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>값을 입력할 경우 해당 변수값에 따라 밑에 error 텍스트가 뜹니다.</td>
+            </tr>
+            <tr>
+                <td><code>errorText</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>입력값에 오류가 있을 경우 오류를 알리기 위한 텍스트입니다.</td>
+            </tr>
             </tbody>
         </table>
     </section>
@@ -260,6 +272,8 @@
             sizeType="<c:out value='${sizeType}'/>"
             fixWidth="<c:out value='${fixWidth}'/>"
             disabled="<c:out value='${disabled}'/>"
+            bindError="isValid"
+            errorText="1000원 이상 입력해주세요"
             onRightIconClick="function();"
             onInput="function();" /&gt;</code></pre>
     </section>

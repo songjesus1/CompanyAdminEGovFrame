@@ -1,8 +1,10 @@
 window.AllAssetPage = window.AllAssetPage || {};
+window.AssetCreateModal = window.AssetCreateModal || {};
 
 //페이지 상태
 AllAssetPage.state = CommonUtil.createState({
-    isUpdateStatusOpen: false,
+    isUpdateStatusOpen: false, //자산 상태 변경 팝업
+    isCreateAssetOpen: false, //자산 등록 팝업
     errorModalText: "",
     assetTypeCodeId: 0,
     assetStatusCodeId: 0,
@@ -23,6 +25,53 @@ AllAssetPage.state = CommonUtil.createState({
     updateTargetAssetStatusCodeList: []
 });
 
+//신규 자산 등록 모달 상태
+AssetCreateModal.state = CommonUtil.createState({
+    typeCodeId: 0,
+    modelName: "",
+    manufacturer: "",
+    serialNumber: "",
+    introductionDt: CommonUtil.getTodayStr(),
+    price: "",
+    statusCodeId: 0,
+    storeName: "",
+    warrantyPeriodCodeId: 0,
+    managerKeyword: "",
+    managerId: 0,
+    comment: "",
+    managerAdminList: [],
+    assetCreateModalCodeList: {
+        [CommonUtil.ASSET_TYPE_GROUP_CODE] : [],
+        [CommonUtil.ASSET_STATUS_GROUP_CODE]: [],
+        [CommonUtil.WARRANTY_PERIOD_GROUP_CODE]: [],
+    },
+    isValid: false,
+    isPriceValid: false,
+    isPriceError: false,
+}, function(state, changedKey) {
+    if (changedKey === "price") {
+        const trimmed = state.price.trim();
+        state.isPriceValid = trimmed !== '' && Number(trimmed) >= 1000;
+        state.isPriceError = trimmed !== '' && !state.isPriceValid;
+    }
+
+    if (changedKey === "typeCodeId" || changedKey === "modelName" || changedKey === "manufacturer"
+        || changedKey === "serialNumber" || changedKey === "introductionDt" || changedKey === "price"
+        || changedKey === "statusCodeId" || changedKey === "storeName" || changedKey === "warrantyPeriodCodeId"
+        || changedKey === "managerId") {
+        state.isValid = state.typeCodeId >= 1
+            && state.modelName.trim() !== ''
+            && state.manufacturer.trim() !== ''
+            && state.serialNumber.trim() !== ''
+            && state.introductionDt.trim() !== ''
+            && state.isPriceValid
+            && state.statusCodeId >= 1
+            && state.storeName.trim() !== ''
+            && state.warrantyPeriodCodeId >= 1
+            && state.managerId >= 1;
+    }
+});
+
 //각 모달 여는 함수들
 AllAssetPage.openUpdateStatusModal = function (){
     AllAssetPage.state.isUpdateStatusOpen = true;
@@ -30,6 +79,16 @@ AllAssetPage.openUpdateStatusModal = function (){
 
 AllAssetPage.closeUpdateStatusModal = function (){
     AllAssetPage.state.isUpdateStatusOpen = false;
+}
+
+AllAssetPage.openCreateAssetModal = function (){
+    AllAssetPage.state.isCreateAssetOpen = true;
+
+    AllAssetPage.getManagerAdminList();
+}
+
+AllAssetPage.closeCreateAssetModal = function (){
+    AllAssetPage.state.isCreateAssetOpen = false;
 }
 
 AllAssetPage.closeErrorModal = function (){
@@ -41,10 +100,18 @@ AllAssetPage.handleInput = function(field, value) {
     AllAssetPage.state[field] = value;
 };
 
+AssetCreateModal.handleInput = function(field, value) {
+    AssetCreateModal.state[field] = value;
+};
+
 //datepicker 상태 변경 함수
 AllAssetPage.onDateChange = function (startDate, endDate){
     AllAssetPage.handleInput('searchStartDate', startDate);
     AllAssetPage.handleInput('searchEndDate', endDate);
+}
+
+AssetCreateModal.onDateChange = function (startDate){
+    AssetCreateModal.handleInput('introductionDt', startDate);
 }
 
 //selector 상태 변경 함수
@@ -64,6 +131,23 @@ AllAssetPage.onSelectAssetStatus = function(option) {
 
 AllAssetPage.onSelectUpdateTargetAssetStatus = function(option) {
     AllAssetPage.handleInput('updateTargetAssetStatusCodeId', option.id);
+};
+
+//신규 자산 등록 모달 상태 selector 업데이트
+AssetCreateModal.onSelectAssetType = function(option) {
+    AssetCreateModal.handleInput('typeCodeId', option.id);
+};
+
+AssetCreateModal.onSelectAssetStatus = function(option) {
+    AssetCreateModal.handleInput('statusCodeId', option.id);
+};
+
+AssetCreateModal.onSelectWarrantyPeriod = function(option) {
+    AssetCreateModal.handleInput('warrantyPeriodCodeId', option.id);
+};
+
+AssetCreateModal.onSelectManager = function(option) {
+    AssetCreateModal.handleInput('managerId', option.id);
 };
 
 //자산 리스트 - 페이지네이션 함수
@@ -186,6 +270,7 @@ AllAssetPage.getDetailCodeList = function (){
     const codes = [
         CommonUtil.ASSET_TYPE_GROUP_CODE,
         CommonUtil.ASSET_STATUS_GROUP_CODE,
+        CommonUtil.WARRANTY_PERIOD_GROUP_CODE
     ].join(',');
 
     ApiClient.request({
@@ -196,6 +281,7 @@ AllAssetPage.getDetailCodeList = function (){
         }
     }).done(function(res) {
         const data = res.data;
+
         AllAssetPage.state.commonCodeList = {
             [CommonUtil.ASSET_TYPE_GROUP_CODE] : [
                 CommonUtil.allDetailCode,
@@ -217,6 +303,16 @@ AllAssetPage.getDetailCodeList = function (){
         } else {
             AllAssetPage.state.updateTargetAssetStatusCodeId = 0;
         }
+
+        AssetCreateModal.state.assetCreateModalCodeList = {
+            [CommonUtil.ASSET_TYPE_GROUP_CODE] : data[CommonUtil.ASSET_TYPE_GROUP_CODE],
+            [CommonUtil.WARRANTY_PERIOD_GROUP_CODE]: data[CommonUtil.WARRANTY_PERIOD_GROUP_CODE],
+            [CommonUtil.ASSET_STATUS_GROUP_CODE]: updateTargetAssetStatusCodeList,
+        };
+        //신규 자산 등록-selector 상태 첫 코드로 맞추기
+        AssetCreateModal.state.typeCodeId = data[CommonUtil.ASSET_TYPE_GROUP_CODE][0].id;
+        AssetCreateModal.state.warrantyPeriodCodeId = data[CommonUtil.WARRANTY_PERIOD_GROUP_CODE][0].id;
+        AssetCreateModal.state.statusCodeId = updateTargetAssetStatusCodeList[0].id;
     });
 }
 
@@ -233,6 +329,44 @@ AllAssetPage.updateAssetStatus = function (){
     }).done(function(res) {
         AllAssetPage.getAssetList();
         AllAssetPage.closeUpdateStatusModal();
+    });
+}
+
+//신규 자산 등록 api
+AllAssetPage.createAsset = function (){
+    ApiClient.request({
+        url: '/api/asset/manager/create-asset',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            typeCodeId: AssetCreateModal.state.typeCodeId,
+            modelName: AssetCreateModal.state.modelName,
+            manufacturer: AssetCreateModal.state.manufacturer,
+            serialNumber: AssetCreateModal.state.serialNumber,
+            introductionDt: AssetCreateModal.state.introductionDt,
+            price: AssetCreateModal.state.price,
+            statusCodeId: AssetCreateModal.state.statusCodeId,
+            storeName: AssetCreateModal.state.storeName,
+            warrantyPeriodCodeId: AssetCreateModal.state.warrantyPeriodCodeId,
+            managerId: AssetCreateModal.state.managerId,
+            comment: AssetCreateModal.state.comment
+        }),
+    }).done(function(res) {
+        AllAssetPage.getAssetList();
+        AllAssetPage.closeCreateAssetModal();
+    });
+}
+
+//담당자 리스트 가져오기 api
+AllAssetPage.getManagerAdminList = function (){
+    ApiClient.request({
+        url: '/api/asset/manager/manager-admin-list',
+        method: 'GET',
+        data: {
+            keyword: AssetCreateModal.state.managerKeyword
+        }
+    }).done(function(res) {
+        AssetCreateModal.state.managerAdminList = res.data;
     });
 }
 

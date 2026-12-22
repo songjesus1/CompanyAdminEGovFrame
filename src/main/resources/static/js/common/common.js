@@ -55,21 +55,6 @@ CommonUtil.createState = function(initialState, onChangeCallback) {
     return proxy;
 };
 
-// data-bind-disabled 속성이 붙은 컴포넌트를 찾아 자동 제어
-CommonUtil.syncBindElements = function(key, value) {
-    // !value (false일 때 disabled 적용)
-    $('[data-bind-disabled="' + key + '"]').each(function() {
-        let $el = $(this);
-        let isDisabled = !value; // isValid가 false면 disabled = true
-
-        if (isDisabled) {
-            $el.addClass('is-disabled').attr('aria-disabled', 'true');
-        } else {
-            $el.removeClass('is-disabled').removeAttr('aria-disabled');
-        }
-    });
-};
-
 // 배경(Overlay) 클릭 및 ESC 키로 닫기 공통 이벤트
 $(document).ready(function() {
     $(document).on('click', '.cmm-dialog-overlay', function() {
@@ -84,6 +69,13 @@ $(document).ready(function() {
 });
 
 CommonUtil.syncBindElements = function(key, value) {
+    $('[data-bind-visible="' + key + '"]').each(function() {
+        // 리스트 템플릿 안의 요소는 행 렌더링 시 처리
+        if ($(this).closest('[data-bind-list]').length > 0) return;
+
+        $(this).toggle(Boolean(value));
+    });
+
     if (Array.isArray(value)) {
         // 리스트 테이블 바인딩 (data-bind-list)
         $('[data-bind-list="' + key + '"]').each(function() {
@@ -210,15 +202,6 @@ CommonUtil.syncBindElements = function(key, value) {
 
         return;
     }
-
-    $('[data-bind-visible]').each(function() {
-        // data-bind-list 템플릿 내부에 있는 요소는 행 렌더링 시 처리하므로 제외
-        if ($(this).closest('[data-bind-list]').length > 0) return;
-
-        const key = $(this).data('bind-visible');
-        const isVisible = Boolean(state[key]);
-        $(this).toggle(isVisible);
-    });
 
     // 페이지네이션 바인딩 (pageButton.tag 템플릿 + 아이콘 이미지 방식)
     let $paginations = $('[data-bind-pagination="' + key + '"]');
