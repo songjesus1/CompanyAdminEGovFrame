@@ -57,7 +57,7 @@
                                     text="삭제"
                                     componentSize="SMALL"
                                     disabled="false"
-                                    onClick="" />
+                                    onClick="AllAssetPage.openDeleteAssetModal($(this).closest('tr').data('item'))" />
                             </div>
                         </td>
                     </tr>

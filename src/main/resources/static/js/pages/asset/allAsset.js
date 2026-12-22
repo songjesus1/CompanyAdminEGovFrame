@@ -5,6 +5,7 @@ window.AssetCreateModal = window.AssetCreateModal || {};
 AllAssetPage.state = CommonUtil.createState({
     isUpdateStatusOpen: false, //자산 상태 변경 팝업
     isCreateAssetOpen: false, //자산 등록 팝업
+    deleteTargetAssetId: 0, //자산 삭제할 대상 및 팝업 상태
     errorModalText: "",
     assetTypeCodeId: 0,
     assetStatusCodeId: 0,
@@ -79,6 +80,14 @@ AllAssetPage.openUpdateStatusModal = function (){
 
 AllAssetPage.closeUpdateStatusModal = function (){
     AllAssetPage.state.isUpdateStatusOpen = false;
+}
+
+AllAssetPage.openDeleteAssetModal = function (option){
+    AllAssetPage.state.deleteTargetAssetId = option.id;
+}
+
+AllAssetPage.closeDeleteAssetModal = function (){
+    AllAssetPage.state.deleteTargetAssetId = 0;
 }
 
 AllAssetPage.openCreateAssetModal = function (){
@@ -354,6 +363,18 @@ AllAssetPage.createAsset = function (){
     }).done(function(res) {
         AllAssetPage.getAssetList();
         AllAssetPage.closeCreateAssetModal();
+    });
+}
+
+//자산 삭제 api
+AllAssetPage.deleteAsset = function (){
+    ApiClient.request({
+        url: `/api/asset/manager/delete-asset/${AllAssetPage.state.deleteTargetAssetId}`,
+        method: 'DELETE',
+        contentType: 'application/json',
+    }).done(function(res) {
+        AllAssetPage.getAssetList();
+        AllAssetPage.closeDeleteAssetModal();
     });
 }
 
