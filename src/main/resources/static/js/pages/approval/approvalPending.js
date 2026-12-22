@@ -1,0 +1,1 @@
+window.ApprovalPendingPage = window.ApprovalPendingPage || {};
