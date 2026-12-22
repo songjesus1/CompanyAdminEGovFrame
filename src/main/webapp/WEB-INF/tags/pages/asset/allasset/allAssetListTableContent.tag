@@ -52,7 +52,7 @@
                                     text="수정"
                                     componentSize="SMALL"
                                     disabled="false"
-                                    onClick="" />
+                                    onClick="AllAssetPage.openModifyAssetModal($(this).closest('tr').data('item'))" />
                                 <button:outlinedButton
                                     text="삭제"
                                     componentSize="SMALL"

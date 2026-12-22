@@ -44,6 +44,9 @@ public record AssetDetailResponseDto(
         @Schema(description = "현재 사용자가 속한 부서명", example = "인사팀")
         String currentUserDepartment,
 
+        @Schema(description = "현재 사용자명 + 현재 사용자가 속한 부서명", example = "홍길동(인사팀)")
+        String currentUser,
+
         @Schema(description = "비고", example = "비고내용")
         String comment
 ) {

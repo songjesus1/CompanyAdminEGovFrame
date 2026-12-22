@@ -1,11 +1,13 @@
 window.AllAssetPage = window.AllAssetPage || {};
 window.AssetCreateModal = window.AssetCreateModal || {};
+window.AssetModifyModal = window.AssetModifyModal || {};
 
 //페이지 상태
 AllAssetPage.state = CommonUtil.createState({
     isUpdateStatusOpen: false, //자산 상태 변경 팝업
     isCreateAssetOpen: false, //자산 등록 팝업
     deleteTargetAssetId: 0, //자산 삭제할 대상 및 팝업 상태
+    modifyTargetAssetId: 0, //자산 수정할 대상 및 팝업 상태
     errorModalText: "",
     assetTypeCodeId: 0,
     assetStatusCodeId: 0,
@@ -73,6 +75,46 @@ AssetCreateModal.state = CommonUtil.createState({
     }
 });
 
+//자산 수정 모달 상태
+AssetModifyModal.state = CommonUtil.createState({
+    assetInfo: {
+        id: 0,
+        typeCodeId: 0,
+        modelName: "",
+        manufacturer: "",
+        serialNumber: "",
+        introductionDt: "",
+        price: "",
+        statusCodeId: 0,
+        storeName: "",
+        warrantyPeriodCodeId: 0,
+        currentUser: "",
+        comment: ""
+    },
+    assetModifyModalCodeList: {
+        [CommonUtil.ASSET_TYPE_GROUP_CODE] : [],
+        [CommonUtil.ASSET_STATUS_GROUP_CODE]: [],
+        [CommonUtil.WARRANTY_PERIOD_GROUP_CODE]: [],
+    },
+    isValid: false,
+    isPriceValid: false,
+    isPriceError: false,
+}, function(state, changedKey) {
+    if (changedKey === "assetInfo") {
+        const assetInfo = state.assetInfo;
+
+        const trimmed = assetInfo.price.trim();
+        state.isPriceValid = trimmed !== '' && Number(trimmed) >= 1000;
+        state.isPriceError = trimmed !== '' && !state.isPriceValid;
+
+        state.isValid = assetInfo.modelName.trim() !== ''
+            && assetInfo.manufacturer.trim() !== ''
+            && state.isPriceValid
+            && assetInfo.storeName.trim() !== ''
+            && assetInfo.warrantyPeriodCodeId >= 1;
+    }
+});
+
 //각 모달 여는 함수들
 AllAssetPage.openUpdateStatusModal = function (){
     AllAssetPage.state.isUpdateStatusOpen = true;
@@ -88,6 +130,16 @@ AllAssetPage.openDeleteAssetModal = function (option){
 
 AllAssetPage.closeDeleteAssetModal = function (){
     AllAssetPage.state.deleteTargetAssetId = 0;
+}
+
+AllAssetPage.openModifyAssetModal = function (option){
+    AllAssetPage.state.modifyTargetAssetId = option.id;
+
+    AllAssetPage.getAssetDetail();
+}
+
+AllAssetPage.closeModifyAssetModal = function (){
+    AllAssetPage.state.modifyTargetAssetId = 0;
 }
 
 AllAssetPage.openCreateAssetModal = function (){
@@ -111,6 +163,17 @@ AllAssetPage.handleInput = function(field, value) {
 
 AssetCreateModal.handleInput = function(field, value) {
     AssetCreateModal.state[field] = value;
+};
+
+AssetModifyModal.handleInput = function(field, value) {
+    AssetModifyModal.state[field] = value;
+};
+
+AssetModifyModal.handleInputAssetInfo = function(field, value) {
+    AssetModifyModal.state.assetInfo = {
+        ...AssetModifyModal.state.assetInfo,
+        [field]: value
+    }
 };
 
 //datepicker 상태 변경 함수
@@ -157,6 +220,11 @@ AssetCreateModal.onSelectWarrantyPeriod = function(option) {
 
 AssetCreateModal.onSelectManager = function(option) {
     AssetCreateModal.handleInput('managerId', option.id);
+};
+
+//자산 수정 모달 상태 selector 업데이트
+AssetModifyModal.onSelectWarrantyPeriod = function(option) {
+    AssetModifyModal.handleInputAssetInfo('warrantyPeriodCodeId', option.id);
 };
 
 //자산 리스트 - 페이지네이션 함수
@@ -318,6 +386,7 @@ AllAssetPage.getDetailCodeList = function (){
             [CommonUtil.WARRANTY_PERIOD_GROUP_CODE]: data[CommonUtil.WARRANTY_PERIOD_GROUP_CODE],
             [CommonUtil.ASSET_STATUS_GROUP_CODE]: updateTargetAssetStatusCodeList,
         };
+        AssetModifyModal.state.assetModifyModalCodeList = data;
         //신규 자산 등록-selector 상태 첫 코드로 맞추기
         AssetCreateModal.state.typeCodeId = data[CommonUtil.ASSET_TYPE_GROUP_CODE][0].id;
         AssetCreateModal.state.warrantyPeriodCodeId = data[CommonUtil.WARRANTY_PERIOD_GROUP_CODE][0].id;
@@ -366,6 +435,19 @@ AllAssetPage.createAsset = function (){
     });
 }
 
+//자산 수정 api
+AllAssetPage.createAsset = function (){
+    ApiClient.request({
+        url: '/api/asset/manager/update-asset',
+        method: 'PATCH',
+        contentType: 'application/json',
+        data: JSON.stringify(AssetModifyModal.state.assetInfo),
+    }).done(function(res) {
+        AllAssetPage.getAssetList();
+        AllAssetPage.closeModifyAssetModal();
+    });
+}
+
 //자산 삭제 api
 AllAssetPage.deleteAsset = function (){
     ApiClient.request({
@@ -388,6 +470,22 @@ AllAssetPage.getManagerAdminList = function (){
         }
     }).done(function(res) {
         AssetCreateModal.state.managerAdminList = res.data;
+    });
+}
+
+//자산 상세정보 가져오기 api
+AllAssetPage.getAssetDetail = function (){
+    ApiClient.request({
+        url: '/api/asset/manager/detail',
+        method: 'GET',
+        data: {
+            id: AllAssetPage.state.modifyTargetAssetId
+        }
+    }).done(function(res) {
+        AssetModifyModal.state.assetInfo = {
+            ...res.data,
+            price: String(res.data.price)
+        }
     });
 }
 

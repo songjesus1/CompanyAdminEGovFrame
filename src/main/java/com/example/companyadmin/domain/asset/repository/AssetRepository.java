@@ -70,6 +70,7 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
                     "a.warrantyPeriodCodeId, " +
                     "au.name, " +
                     "aud.detailCodeName, " +
+                    "COALESCE(CONCAT(au.name, '(', aud.detailCodeName, ')'), '-'), " +
                     "a.comment" +
                     ")" +
             "FROM Asset a " +

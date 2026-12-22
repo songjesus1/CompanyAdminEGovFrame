@@ -28,6 +28,9 @@
     <%-- 신규 자산 등록 다이얼로그 --%>
     <allAssetPage:assetCreateDialog/>
 
+    <%-- 자산 수정 다이얼로그 --%>
+    <allAssetPage:assetModifyDialog/>
+
     <%-- 자산 삭제 다이얼로그 --%>
     <allAssetPage:assetDeleteDialog/>
 
