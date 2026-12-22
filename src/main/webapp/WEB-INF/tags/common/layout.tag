@@ -31,6 +31,7 @@
         CommonUtil.WARRANTY_PERIOD_GROUP_CODE = '<%= CommonCodeUtils.WARRANTY_PERIOD_GROUP_CODE %>';
         CommonUtil.APPROVAL_STATUS_GROUP_CODE = '<%= CommonCodeUtils.APPROVAL_STATUS %>';
         CommonUtil.DRAFT_APPROVAL_TYPE_GROUP_CODE = '<%= CommonCodeUtils.DRAFT_APPROVAL_TYPE %>';
+        CommonUtil.PROPOSAL_DOCUMENT_TYPE_GROUP_CODE = '<%= CommonCodeUtils.PROPOSAL_DOCUMENT_TYPE %>';
 
         CommonUtil.ASSET_STATUS_USING = '<%= CommonCodeUtils.ASSET_STATUS_USING %>';
     </script>

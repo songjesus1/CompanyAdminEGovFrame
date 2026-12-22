@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="cmm" tagdir="/WEB-INF/tags/common" %>
 <%@ taglib prefix="text" tagdir="/WEB-INF/tags/common/text" %>
+<%@ taglib prefix="approvalPendingPage" tagdir="/WEB-INF/tags/pages/approval/approvalpending" %>
 
 <cmm:layout>
     <div class="contentContainer">
@@ -10,6 +11,8 @@
             weight="BOLD"
             color="black"
             textSize="20" />
+        <%-- 검색 부분 --%>
+        <approvalPendingPage:approvalPendingSearchHeader/>
     </div>
 
     <script src="/js/pages/approval/approvalPending.js"></script>
