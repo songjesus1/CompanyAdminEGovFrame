@@ -1,0 +1,1 @@
+window.ApprovalHistoryPage = window.ApprovalHistoryPage || {};
