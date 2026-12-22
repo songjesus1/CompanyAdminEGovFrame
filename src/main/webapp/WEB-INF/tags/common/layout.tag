@@ -28,7 +28,9 @@
         CommonUtil.DETAIL_AUTH_GROUP_CODE = '<%= CommonCodeUtils.DETAIL_AUTH_GROUP_CODE %>';
         CommonUtil.ASSET_TYPE_GROUP_CODE = '<%= CommonCodeUtils.ASSET_TYPE_GROUP_CODE %>';
         CommonUtil.ASSET_STATUS_GROUP_CODE = '<%= CommonCodeUtils.ASSET_STATUS_GROUP_CODE %>';
-        CommonUtil.WARRANTY_PERIOD_GROUP_CODE = '<%= CommonCodeUtils.WARRANTY_PERIOD_GROUP_CODE %>'
+        CommonUtil.WARRANTY_PERIOD_GROUP_CODE = '<%= CommonCodeUtils.WARRANTY_PERIOD_GROUP_CODE %>';
+        CommonUtil.APPROVAL_STATUS_GROUP_CODE = '<%= CommonCodeUtils.APPROVAL_STATUS %>';
+        CommonUtil.DRAFT_APPROVAL_TYPE_GROUP_CODE = '<%= CommonCodeUtils.DRAFT_APPROVAL_TYPE %>';
 
         CommonUtil.ASSET_STATUS_USING = '<%= CommonCodeUtils.ASSET_STATUS_USING %>';
     </script>
