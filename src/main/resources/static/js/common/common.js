@@ -105,10 +105,11 @@ CommonUtil.syncBindElements = function(key, value) {
                 $row.find('[data-field]').each(function() {
                     let $cell = $(this);
                     let fieldName = $cell.attr('data-field');
+                    let defaultText = $cell.attr('data-default') ?? ''; // 기본값 속성 읽기
                     let cellValue = (fieldName === '$index') ? (index + 1) : item[fieldName];
 
-                    $cell.text(cellValue !== null && cellValue !== undefined ? cellValue : '');
-                    // 상태 배지 스타일링을 위해 data-status 속성도 함께 부여
+                    let isEmpty = (cellValue === null || cellValue === undefined || cellValue === '');
+                    $cell.text(isEmpty ? defaultText : cellValue);
                     $cell.attr('data-value', cellValue);
                 });
 

@@ -13,6 +13,8 @@
             textSize="20" />
         <%-- 검색 부분 --%>
         <approvalHistoryPage:approvalHistorySearchHeader/>
+        <%-- 기안/결재 이력 테이블 부분 --%>
+        <approvalHistoryPage:approvalHistoryTableContent/>
     </div>
 
     <script src="/js/pages/approval/approvalHistory.js"></script>

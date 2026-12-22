@@ -12,8 +12,8 @@ AllAssetPage.state = CommonUtil.createState({
     assetTypeCodeId: 0,
     assetStatusCodeId: 0,
     updateTargetAssetStatusCodeId: 0, //일괄 상태 업데이트 선택 id
-    searchStartDate: "",
-    searchEndDate: "",
+    searchStartDate: CommonUtil.getTodayStr(),
+    searchEndDate: CommonUtil.getTodayStr(),
     keyword: "",
     assetList: [], //자산 리스트
     selectedAssetIds: [], //선택된 자산 리스트

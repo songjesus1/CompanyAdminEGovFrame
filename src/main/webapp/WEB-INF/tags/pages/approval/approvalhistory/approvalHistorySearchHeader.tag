@@ -24,7 +24,7 @@
             sizeType="FIX_SIZE"
             fixWidth="200"
             disabled="false"
-            onSelect="AllAssetPage.onSelectApprovalType" />
+            onSelect="ApprovalHistoryPage.onSelectApprovalType" />
     </div>
     <input:datepicker
         title="기안일"
@@ -73,5 +73,5 @@
         sizeType="FIX_SIZE"
         fixWidth="100"
         disabled="false"
-        onClick="" />
+        onClick="ApprovalHistoryPage.getApprovalHistoryList()" />
 </div>
