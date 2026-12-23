@@ -1,0 +1,1 @@
+window.ApprovalWritePage = window.ApprovalWritePage || {};

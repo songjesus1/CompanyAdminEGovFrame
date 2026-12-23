@@ -10,6 +10,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/approval")
 @RequiredArgsConstructor
 public class ApprovalViewController {
+    //기안문 작성
+    @GetMapping("/write")
+    public String approvalWriteJsp(Model model) {
+        return "approval/approvalWrite";
+    }
+
     //결재 대기함
     @GetMapping("/pending")
     public String approvalPendingJsp(Model model) {
