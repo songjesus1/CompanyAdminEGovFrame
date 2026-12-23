@@ -175,14 +175,14 @@
                     disabled="false"
                     borderColor="red"
                     textColor="red"
-                    onClick="" />
+                    onClick="ApprovalPendingPage.rejectPendingDocForSingle()" />
                 <button:primarybutton
                     text="승인"
                     componentSize="MEDIUM"
                     sizeType="FIX_SIZE"
                     fixWidth="100"
                     disabled="false"
-                    onClick="" />
+                    onClick="ApprovalPendingPage.approvalPendingDocForSingle()" />
             </div>
         </div>
 </dialog:customDialog>

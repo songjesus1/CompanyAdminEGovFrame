@@ -8,6 +8,7 @@ import com.example.companyadmin.domain.approval.entity.ProposalApproval;
 import com.example.companyadmin.domain.approval.repository.ProposalApprovalRepository;
 import com.example.companyadmin.domain.approval.repository.ProposalRepository;
 import com.example.companyadmin.domain.asset.entity.AdminUserAsset;
+import com.example.companyadmin.domain.asset.entity.Asset;
 import com.example.companyadmin.domain.asset.repository.AdminUserAssetRepository;
 import com.example.companyadmin.domain.asset.repository.AssetRepository;
 import com.example.companyadmin.domain.system.entity.AdminUser;
@@ -53,7 +54,8 @@ public class PendingApprovalServiceImpl extends EgovAbstractServiceImpl implemen
     private void createProposalApprovalList(List<Proposal> proposalList, AdminUser adminUser, CommonDetailCode approvalCode, CommonDetailCode acqCode, boolean isApproval) {
         List<AdminUserAsset> adminUserAssetList = new ArrayList<>();
         for(Proposal p: proposalList){
-            if(!p.getProposalAdminUserId().equals(adminUser.getId())){
+            Asset asset = assetRepository.findByIdEquals(p.getAssetId());
+            if(!asset.getManagerId().equals(adminUser.getId())){
                 throw new CustomException(ErrorCode.PROPOSAL_MANAGER_ADMIN_NOT_MATCH);
             }
 

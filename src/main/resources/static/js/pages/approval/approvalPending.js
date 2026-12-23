@@ -182,6 +182,36 @@ ApprovalPendingPage.getDetailCodeList = function (){
     });
 }
 
+//결재 문서 반려하기(단일)
+ApprovalPendingPage.rejectPendingDocForSingle = function (){
+    ApiClient.request({
+        url: '/api/approval/pending/reject',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            proposalIds: [ApprovalPendingPage.state.targetApprovalPendingId]
+        }),
+    }).done(function(res) {
+        ApprovalPendingPage.getPendingList();
+        ApprovalPendingPage.closeApprovalPendingDetailModal();
+    });
+}
+
+//결재 문서 승인하기(단일)
+ApprovalPendingPage.approvalPendingDocForSingle = function (){
+    ApiClient.request({
+        url: '/api/approval/pending/approval',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            proposalIds: [ApprovalPendingPage.state.targetApprovalPendingId]
+        }),
+    }).done(function(res) {
+        ApprovalPendingPage.getPendingList();
+        ApprovalPendingPage.closeApprovalPendingDetailModal();
+    });
+}
+
 $(document).ready(function() {
     ApprovalPendingPage.getDetailCodeList();
     ApprovalPendingPage.getPendingList();
