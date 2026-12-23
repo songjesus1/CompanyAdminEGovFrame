@@ -46,6 +46,18 @@ class TestDataSeedTest {
                 users.size(), assets.size(), proposals.size(), approvals.size(), 30);
     }
 
+    @Test
+    void seedProposalDemoData() {
+        Map<String, Long> code = loadCodes();
+
+        List<Long> users = loadExistingAdminUserIds();
+        List<Long> assets = createAssets(code, users);
+        List<Long> proposals = createPendingProposals(code, users, assets);
+        synchronizeSequences();
+
+        System.out.printf("테스트 데이터 생성 완료: 자산 %d, 기안 %d", assets.size(), proposals.size());
+    }
+
     private Map<String, Long> loadCodes() {
         String[] required = {"HR_TEAM", "DS_TEAM", "DEV_TEAM", "STAFF", "SENIOR", "MANAGER", "SM", "GM", "TM",
                 "GEN_USR", "AST_MGR", "SYS_ADM", "SUP_ADM", "APPROVAL_WRITE", "APPROVAL_PENDING_READ",
@@ -63,6 +75,21 @@ class TestDataSeedTest {
         List<String> missing = java.util.Arrays.stream(required).filter(k -> !found.containsKey(k)).toList();
         if (!missing.isEmpty()) throw new IllegalStateException("CSV에서 필요한 공통 상세코드를 찾을 수 없습니다: " + missing);
         return found;
+    }
+
+    /** 기존 활성 관리자 ID를 조회합니다. */
+    private List<Long> loadExistingAdminUserIds() {
+        List<Long> ids = jdbc.queryForList("""
+                SELECT id
+                FROM admin_user
+                WHERE use_yn = 'Y'
+                ORDER BY id
+                """, Long.class);
+
+        if (ids.isEmpty()) {
+            throw new IllegalStateException("사용 가능한 관리자가 없습니다.");
+        }
+        return ids;
     }
 
     private List<Long> createUsers(Map<String, Long> c, String password) {
@@ -92,7 +119,10 @@ class TestDataSeedTest {
         String[] warranties = {"WRNT_NONE", "WRNT_SIX_MONTH", "WRNT_ONE_YEAR", "WRNT_TWO_YEAR", "WRNT_THREE_YEAR", "WRNT_FIVE_YEAR"};
         java.util.ArrayList<Long> ids = new java.util.ArrayList<>();
         int year = LocalDate.now().getYear();
-        for (int i = 1; i <= ASSET_COUNT; i++) {
+        String maxAssetNumber = jdbc.queryForObject("SELECT MAX(asset_number) FROM asset", String.class);
+
+        int startId = Integer.parseInt(maxAssetNumber.replace("AST-"+year+"-", "")) - 20000 + 1;
+        for (int i = startId; i <= startId + ASSET_COUNT; i++) {
             String status = statuses[(i - 1) % statuses.length];
             Long managerId = "USING".equals(status) ? users.get((i - 1) % 29) : null;
             Long id = jdbc.queryForObject("""
@@ -105,6 +135,28 @@ class TestDataSeedTest {
                     "TEST-SN-" + String.format("%05d", i), LocalDate.now().minusDays(i * 7L), 300000L + i * 25000L,
                     c.get(status), "테스트 구매처 " + ((i - 1) % 8 + 1), c.get(warranties[(i - 1) % warranties.length]), managerId,
                     "페이징·필터 시연용 테스트 자산", LocalDateTime.now(), LocalDateTime.now());
+            ids.add(id);
+        }
+        return ids;
+    }
+
+    private List<Long> createPendingProposals(Map<String, Long> c, List<Long> users, List<Long> assets) {
+        String[] types = {"ACQ", "RET", "REP"};
+        java.util.ArrayList<Long> ids = new java.util.ArrayList<>();
+        int year = LocalDate.now().getYear();
+        String maxDocNumber = jdbc.queryForObject("SELECT MAX(doc_number) FROM proposal", String.class);
+
+        int startId = Integer.parseInt(maxDocNumber.replace("AST-"+year+"-", "")) + 1;
+
+        for (int i = startId; i <= startId + PROPOSAL_COUNT; i++) {
+            Long id = jdbc.queryForObject("""
+                    INSERT INTO proposal (doc_number, doc_type_code_id, proposal_admin_user_id, title, asset_id,
+                                         target_completion_dt, reason, comment, created_at, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id
+                    """, Long.class, String.format("AST-%d-%05d", year, i), c.get(types[(i - 1) % types.length]),
+                    users.get((i - 1) % 29), "테스트 기안 " + String.format("%02d", i), assets.get((i * 2 - 1) % assets.size()),
+                    LocalDate.now().plusDays(i % 20), "테스트 조회와 결재 흐름을 위한 기안입니다.", "인터뷰 데모 데이터",
+                    LocalDateTime.now().minusDays(i), LocalDateTime.now().minusDays(i));
             ids.add(id);
         }
         return ids;
