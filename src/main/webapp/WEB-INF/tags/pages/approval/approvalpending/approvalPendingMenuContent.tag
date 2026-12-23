@@ -4,12 +4,10 @@
 <div style="display: flex; gap: 10px;">
     <button:outlinedButton
         text="반려"
-        disabled="false"
-        bindDisabled=""
-        onClick="" />
+        bindDisabled="isMenuButtonDisable"
+        onClick="ApprovalPendingPage.openRejectModal()" />
     <button:primarybutton
         text="승인"
-        disabled="false"
-        bindDisabled=""
-        onClick="" />
+        bindDisabled="isMenuButtonDisable"
+        onClick="ApprovalPendingPage.openApprovalModal()" />
 </div>

@@ -2,6 +2,8 @@ window.ApprovalPendingPage = window.ApprovalPendingPage || {};
 
 ApprovalPendingPage.state = CommonUtil.createState({
     targetApprovalPendingId: 0,
+    isRejectModalOpen: false, //반려 다이얼로그 상태
+    isApprovalModalOpen: false, //승인 다이얼로그 상태
     approvalPendingDetail: {
         id: 0,
         docNumber: "",
@@ -27,12 +29,17 @@ ApprovalPendingPage.state = CommonUtil.createState({
     keyword: "",
     approvalPendingList: [],
     selectedPendingIds: [], //선택된 결재 대기함 리스트
+    isMenuButtonDisable: true,
     pagination: { //페이지네이션
         page: 1,
         totalPages: 1
     },
     commonCodeList: {
         [CommonUtil.PROPOSAL_DOCUMENT_TYPE_GROUP_CODE] : [],
+    }
+}, function(state, changedKey) {
+    if (changedKey === "selectedPendingIds") {
+        state.isMenuButtonDisable = state.selectedPendingIds.length !== 0;
     }
 });
 
@@ -45,6 +52,22 @@ ApprovalPendingPage.openApprovalPendingDetailModal = function (option){
 
 ApprovalPendingPage.closeApprovalPendingDetailModal = function (){
     ApprovalPendingPage.state.targetApprovalPendingId = 0;
+}
+
+ApprovalPendingPage.openRejectModal = function (){
+    ApprovalPendingPage.state.isRejectModalOpen = true;
+}
+
+ApprovalPendingPage.closeRejectModal = function (){
+    ApprovalPendingPage.state.isRejectModalOpen = false;
+}
+
+ApprovalPendingPage.openApprovalModal = function (){
+    ApprovalPendingPage.state.isApprovalModalOpen = true;
+}
+
+ApprovalPendingPage.closeApprovalModal = function (){
+    ApprovalPendingPage.state.isApprovalModalOpen = false;
 }
 
 //상태 변경 함수
@@ -155,6 +178,8 @@ ApprovalPendingPage.getPendingList = function (){
             page: res.data.page,
             totalPages: res.data.totalPages
         };
+
+        ApprovalPendingPage.state.selectedPendingIds = [];
     });
 }
 
@@ -209,6 +234,36 @@ ApprovalPendingPage.approvalPendingDocForSingle = function (){
     }).done(function(res) {
         ApprovalPendingPage.getPendingList();
         ApprovalPendingPage.closeApprovalPendingDetailModal();
+    });
+}
+
+//결재 문서 반려하기(배열)
+ApprovalPendingPage.rejectPendingDocForList = function (){
+    ApiClient.request({
+        url: '/api/approval/pending/reject',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            proposalIds: ApprovalPendingPage.state.selectedPendingIds
+        }),
+    }).done(function(res) {
+        ApprovalPendingPage.getPendingList();
+        ApprovalPendingPage.closeRejectModal();
+    });
+}
+
+//결재 문서 승인하기(배열)
+ApprovalPendingPage.approvalPendingDocForList = function (){
+    ApiClient.request({
+        url: '/api/approval/pending/approval',
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            proposalIds: ApprovalPendingPage.state.selectedPendingIds
+        }),
+    }).done(function(res) {
+        ApprovalPendingPage.getPendingList();
+        ApprovalPendingPage.closeApprovalModal();
     });
 }
 

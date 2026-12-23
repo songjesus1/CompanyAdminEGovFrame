@@ -22,5 +22,11 @@
     <%-- 결재 문서 상세 정보 다이얼로그 --%>
     <approvalPendingPage:approvalPendingDetailDialog/>
 
+    <%-- 결재 문서 반려 다이얼로그 --%>
+    <approvalPendingPage:approvalPendingRejectDialog/>
+
+    <%-- 결재 문서 승인 다이얼로그 --%>
+    <approvalPendingPage:approvalPendingApprovalDialog/>
+
     <script src="/js/pages/approval/approvalPending.js"></script>
 </cmm:layout>
