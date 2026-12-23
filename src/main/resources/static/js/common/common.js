@@ -14,6 +14,19 @@ const LayoutSize = {
     WRAP_CONTENT: 'wrapContent'
 };
 
+CommonUtil.formatFileSize = function(bytes) {
+    if (bytes === null || bytes === undefined || bytes === '' || isNaN(bytes)) return '';
+    const num = Number(bytes);
+    if (num === 0) return '0 B';
+
+    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    const i = Math.floor(Math.log(num) / Math.log(1024));
+    const size = (num / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1);
+
+    // 1.0 MB -> 1 MB 처럼 깔끔하게 보이게 하려면 .replace(/\.0$/, '') 추가
+    return size.replace(/\.0$/, '') + ' ' + units[i];
+};
+
 CommonUtil.isDigitsOnly = (str) => typeof str === 'string' && /^[0-9]+$/.test(str);
 
 // 너비 계산 공통 함수
@@ -76,6 +89,35 @@ CommonUtil.syncBindElements = function(key, value) {
         $(this).toggle(Boolean(value));
     });
 
+    let $fileBindings = $('[data-bind-file="' + key + '"]');
+    if ($fileBindings.length > 0 && value && typeof value === 'object') {
+        $fileBindings.each(function() {
+            let $el = $(this);
+            let nameField = $el.attr('data-name-field') || 'originalFileName';
+            let sizeField = $el.attr('data-size-field') || 'fileSize';
+            let urlField = $el.attr('data-url-field') || 'fileUrl';
+
+            let fileName = value[nameField];
+            let rawSize = value[sizeField];
+            let fileUrl = value[urlField];
+
+            // 첨부파일이 없는 기안문(null)이면 컴포넌트 숨김 처리
+            if (!fileName) {
+                $el.hide();
+                return;
+            }
+
+            $el.show();
+            $el.data('file', value);
+            $el.attr('data-file-url', fileUrl || '');
+            $el.find('.cmm-file-download__name').text(fileName);
+
+            let formattedSize = CommonUtil.formatFileSize(rawSize);
+            $el.find('.cmm-file-download__size').text(formattedSize ? '[' + formattedSize + ']' : '');
+        });
+        return;
+    }
+
     if (Array.isArray(value)) {
         // 리스트 테이블 바인딩 (data-bind-list)
         $('[data-bind-list="' + key + '"]').each(function() {
@@ -102,14 +144,22 @@ CommonUtil.syncBindElements = function(key, value) {
                 $row.data('item', item);
 
                 // data-field="필드명" 속성을 가진 요소에 값 주입
-                $row.find('[data-field]').each(function() {
+                $row.find('[data-field], [data-bind-text]').each(function() {
                     let $cell = $(this);
-                    let fieldName = $cell.attr('data-field');
-                    let defaultText = $cell.attr('data-default') ?? ''; // 기본값 속성 읽기
+                    let fieldName = $cell.attr('data-field') || $cell.attr('data-bind-text');
+                    let defaultText = $cell.attr('data-default') ?? '';
+                    let format = $cell.attr('data-format'); // 포맷 속성 확인
                     let cellValue = (fieldName === '$index') ? (index + 1) : item[fieldName];
 
                     let isEmpty = (cellValue === null || cellValue === undefined || cellValue === '');
-                    $cell.text(isEmpty ? defaultText : cellValue);
+                    let displayText = isEmpty ? defaultText : cellValue;
+
+                    // data-format="bracket"일 경우 값이 있을 때만 [1.2 MB] 형태로 감싸기
+                    if (!isEmpty && format === 'bracket') {
+                        displayText = '[' + displayText + ']';
+                    }
+
+                    $cell.text(displayText);
                     $cell.attr('data-value', cellValue);
                 });
 

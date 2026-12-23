@@ -1,0 +1,28 @@
+.cmm-file-download {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px;
+    border: 1px solid var(--color-light-gray);
+    border-radius: 4px;
+    background-color: var(--color-white);
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cmm-file-download__info {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--color-black);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.cmm-file-download__icon {
+    width: 16px;
+    height: 16px;
+}
