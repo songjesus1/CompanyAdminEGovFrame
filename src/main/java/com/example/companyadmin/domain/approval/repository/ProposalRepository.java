@@ -120,6 +120,7 @@ public interface ProposalRepository extends JpaRepository<Proposal, Long> {
                     "p.title, " +
                     "au.name, " +
                     "aud.detailCodeName, " +
+                    "COALESCE(au.name, ' (', aud.detailCodeName, ')'), " +
                     "CAST(p.createdAt AS LocalDate) " +
                     ") " +
             "FROM Proposal p " +

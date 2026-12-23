@@ -56,5 +56,5 @@
         sizeType="FIX_SIZE"
         fixWidth="100"
         disabled="false"
-        onClick="" />
+        onClick="ApprovalPendingPage.getPendingList()" />
 </div>

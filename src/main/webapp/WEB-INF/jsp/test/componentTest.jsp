@@ -60,6 +60,7 @@
 <c:set var="disabled" value="${param.disabled eq 'true'}" />
 <c:set var="isChecked" value="${param.isChecked eq 'true'}" />
 <c:set var="isRange" value="${param.isRange eq 'true'}" />
+<c:set var="isUnderLine" value="${param.isUnderLine eq 'true'}" />
 <c:set var="type" value="${empty param.type ? 'text' : param.type}" />
 <c:set var="value" value="${empty param.value ? '' : param.value}" />
 <c:set var="placeholder" value="${empty param.placeholder ? '' : param.placeholder}" />
@@ -367,6 +368,8 @@
                    value="${isChecked ? 'true' : 'false'}">
             <input type="hidden" name="isRange" id="isRange"
                    value="${isRange ? 'true' : 'false'}">
+            <input type="hidden" name="isUnderLine" id="isUnderLine"
+                   value="${isUnderLine ? 'true' : 'false'}">
             <input type="hidden" name="type" id="type" value="${type}">
             <input type="hidden" name="value" id="value" value="${value}">
             <input type="hidden" name="placeholder" id="placeholder" value="${placeholder}">

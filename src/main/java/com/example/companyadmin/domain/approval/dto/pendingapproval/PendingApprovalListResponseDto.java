@@ -22,6 +22,9 @@ public record PendingApprovalListResponseDto(
         @Schema(description = "기안자가 속한 부서명", example = "인사팀")
         String proposalAdminDepartment,
 
+        @Schema(description = "기안자명 + 부서명", example = "홍길동 (인사팀)")
+        String proposalAdmin,
+
         @Schema(description = "기안일 (yyyy-MM-dd)", example = "2026-12-03", type = "string", format = "date")
         @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
         LocalDate createdAt

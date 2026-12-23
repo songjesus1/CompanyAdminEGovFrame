@@ -5,6 +5,8 @@ ApprovalPendingPage.state = CommonUtil.createState({
     createdStartAt: CommonUtil.getTodayStr(),
     createdEndAt: CommonUtil.getTodayStr(),
     keyword: "",
+    approvalPendingList: [],
+    selectedPendingIds: [], //선택된 결재 대기함 리스트
     pagination: { //페이지네이션
         page: 1,
         totalPages: 1
@@ -36,7 +38,52 @@ ApprovalPendingPage.onDateChange = function (startDate, endDate){
     ApprovalPendingPage.handleInput('createdEndAt', endDate);
 }
 
+//페이지네이션 함수
+ApprovalPendingPage.changePage = function(nextPage) {
+    ApprovalPendingPage.state.pagination = {
+        ...ApprovalPendingPage.state.pagination,
+        page: nextPage
+    }
+
+    ApprovalPendingPage.getPendingList();
+};
+
+//checkbox 상태 업데이트
+ApprovalPendingPage.toggleSelectedPendingIds = function(item) {
+    if (!item) return;
+
+    const currentIds = ApprovalPendingPage.state.selectedPendingIds || [];
+    const exists = currentIds.indexOf(item.id) !== -1;
+
+    const nextIds = exists
+        ? currentIds.filter(id => id !== item.id)
+        : [...currentIds, item.id];
+
+    ApprovalPendingPage.state.selectedPendingIds = nextIds;
+};
+
 //api 목록
+
+//결재 대기함 목록 가져오기
+ApprovalPendingPage.getPendingList = function (){
+    ApiClient.request({
+        url: '/api/approval/pending/get-pending-list',
+        method: 'GET',
+        data: {
+            docTypeCodeId: ApprovalPendingPage.state.docTypeCodeId,
+            createdStartAt: ApprovalPendingPage.state.createdStartAt,
+            createdEndAt: ApprovalPendingPage.state.createdEndAt,
+            keyword: ApprovalPendingPage.state.keyword,
+            page: ApprovalPendingPage.state.pagination.page
+        }
+    }).done(function(res) {
+        ApprovalPendingPage.state.approvalPendingList = res.data.content;
+        ApprovalPendingPage.state.pagination = {
+            page: res.data.page,
+            totalPages: res.data.totalPages
+        };
+    });
+}
 
 //문서 종류 코드 가져오기
 ApprovalPendingPage.getDetailCodeList = function (){
@@ -64,4 +111,5 @@ ApprovalPendingPage.getDetailCodeList = function (){
 
 $(document).ready(function() {
     ApprovalPendingPage.getDetailCodeList();
+    ApprovalPendingPage.getPendingList();
 });

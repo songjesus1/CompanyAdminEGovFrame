@@ -15,6 +15,8 @@
         <approvalPendingPage:approvalPendingSearchHeader/>
         <%-- 반려/승인 버튼 부분 --%>
         <approvalPendingPage:approvalPendingMenuContent/>
+        <%-- 결재 대기함 리스트 부분 --%>
+        <approvalPendingPage:approvalPendingTableContent/>
     </div>
 
     <script src="/js/pages/approval/approvalPending.js"></script>

@@ -64,6 +64,18 @@
                     value="<c:out value='${fixWidth}'/>">
             </label>
         </section>
+
+        <section class="control-group">
+            <strong>isUnderLine</strong>
+            <div class="options">
+                <button type="button" data-name="isUnderLine" data-value="false">
+                    false
+                </button>
+                <button type="button" data-name="isUnderLine" data-value="true">
+                    true
+                </button>
+            </div>
+        </section>
     </div>
 
     <h2>미리보기</h2>
@@ -74,7 +86,8 @@
             color="${color}"
             textSize="${textSize}"
             sizeType="${sizeType}"
-            fixWidth="${fixWidth}" />
+            fixWidth="${fixWidth}"
+            isUnderLine="${isUnderLine}" />
     </section>
 
     <section class="option-reference">
@@ -135,6 +148,18 @@
                 <td>없음</td>
                 <td>sizeType이 FIX_SIZE일 때 적용할 너비(px)입니다.</td>
             </tr>
+            <tr>
+                <td><code>isUnderLine</code></td>
+                <td>Boolean</td>
+                <td>false</td>
+                <td>true이면 밑줄이 쳐집니다.</td>
+            </tr>
+            <tr>
+                <td><code>onClick</code></td>
+                <td>String</td>
+                <td>없음</td>
+                <td>클릭 시 실행할 핸들러입니다.</td>
+            </tr>
             </tbody>
         </table>
     </section>
@@ -148,6 +173,8 @@
             color="<c:out value='${color}'/>"
             textSize="<c:out value='${textSize}'/>"
             sizeType="<c:out value='${sizeType}'/>"
-            fixWidth="<c:out value='${fixWidth}'/>" /&gt;</code></pre>
+            fixWidth="<c:out value='${fixWidth}'/>"
+            isUnderLine="<c:out value='${isUnderLine}'/>"
+            onClick="function();" /&gt;</code></pre>
     </section>
 </c:if>
