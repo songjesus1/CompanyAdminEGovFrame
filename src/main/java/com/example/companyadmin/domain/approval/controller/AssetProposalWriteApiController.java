@@ -10,6 +10,7 @@ import com.example.companyadmin.global.common.PageResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Encoding;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -76,6 +77,20 @@ public class AssetProposalWriteApiController {
     ) {
         PageResponse<ProposalWriteAssetResponseDto> response =
                 assetProposalWriteService.searchAssetByProposalWrite(request, pageable);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "기안문 대상 자산 상세 정보 조회 API",
+            description = "자산 상세 정보를 조회합니다."
+    )
+    @GetMapping("/get-asset-detail")
+    public ResponseEntity<ApiResponse<ProposalWriteAssetResponseDto>> getAssetDetailByProposalWrite(
+            @Schema(description = "자산 id", example = "1")
+            Long id
+    ) {
+        ProposalWriteAssetResponseDto response =
+                assetProposalWriteService.getAssetDetailByProposalWrite(id);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }

@@ -129,4 +129,9 @@ public class AssetProposalWriteServiceImpl extends EgovAbstractServiceImpl imple
                 pageable
         ));
     }
+
+    @Override
+    public ProposalWriteAssetResponseDto getAssetDetailByProposalWrite(Long id) {
+        return assetRepository.getAssetDetailProposalWriteAsset(id);
+    }
 }

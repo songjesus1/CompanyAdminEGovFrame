@@ -85,6 +85,21 @@ public interface AssetRepository extends JpaRepository<Asset, Long> {
     )
     AssetDetailResponseDto getAssetDetail(@Param("id")Long id);
 
+    @Query(
+            "SELECT new com.example.companyadmin.domain.approval.dto.assetproposalwrite.ProposalWriteAssetResponseDto(" +
+                    "a.id, " +
+                    "a.assetNumber, " +
+                    "tc.detailCodeName, " +
+                    "a.modelName, " +
+                    "sc.detailCodeName " +
+                    ")" +
+                    "FROM Asset a " +
+                    "LEFT JOIN CommonDetailCode sc ON sc.id = a.statusCodeId " +
+                    "LEFT JOIN CommonDetailCode tc ON tc.id = a.typeCodeId " +
+                    "WHERE a.id = :id"
+    )
+    ProposalWriteAssetResponseDto getAssetDetailProposalWriteAsset(@Param("id")Long id);
+
     /** list */
     @Query(
             "SELECT new com.example.companyadmin.domain.approval.dto.assetproposalwrite.ProposalWriteAssetResponseDto(" +

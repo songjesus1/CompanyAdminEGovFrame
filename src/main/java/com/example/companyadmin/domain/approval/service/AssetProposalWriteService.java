@@ -15,4 +15,6 @@ public interface AssetProposalWriteService {
     Proposal createAssetProposal(HttpServletRequest servletRequest, CreateAssetProposalRequestDto request, List<MultipartFile> files);
 
     PageResponse<ProposalWriteAssetResponseDto> searchAssetByProposalWrite(ProposalWriteAssetRequestDto request, Pageable pageable);
+
+    ProposalWriteAssetResponseDto getAssetDetailByProposalWrite(Long id);
 }
