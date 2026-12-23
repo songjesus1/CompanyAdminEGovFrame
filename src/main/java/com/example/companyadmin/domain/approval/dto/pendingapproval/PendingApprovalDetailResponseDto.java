@@ -26,6 +26,9 @@ public record PendingApprovalDetailResponseDto(
         @Schema(description = "기안자의 직급", example = "대리")
         String proposalAdminJobGrade,
 
+        @Schema(description = "기안자 정보", example = "홍길동 (인사팀 / 대리)")
+        String proposalAdmin,
+
         @Schema(description = "문서 제목", example = "문서 제목")
         String title,
 

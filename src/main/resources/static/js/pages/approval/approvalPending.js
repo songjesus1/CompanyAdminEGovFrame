@@ -1,6 +1,26 @@
 window.ApprovalPendingPage = window.ApprovalPendingPage || {};
 
 ApprovalPendingPage.state = CommonUtil.createState({
+    targetApprovalPendingId: 0,
+    approvalPendingDetail: {
+        id: 0,
+        docNumber: "",
+        createdAt: "",
+        proposalAdminUserName: "",
+        proposalAdminDepartment: "",
+        proposalAdminJobGrade: "",
+        title: "",
+        reason: "",
+        targetCompletionDt: "",
+        comment: "",
+        assetType: "",
+        assetModelName: "",
+        assetSerialNumber: "",
+        assetNumber: "",
+        fileName: "",
+        fileSize: 0,
+        fileDownloadUrl: ""
+    },
     docTypeCodeId: 0,
     createdStartAt: CommonUtil.getTodayStr(),
     createdEndAt: CommonUtil.getTodayStr(),
@@ -15,6 +35,17 @@ ApprovalPendingPage.state = CommonUtil.createState({
         [CommonUtil.PROPOSAL_DOCUMENT_TYPE_GROUP_CODE] : [],
     }
 });
+
+//각 모달 여는 함수들
+ApprovalPendingPage.openApprovalPendingDetailModal = function (option){
+    ApprovalPendingPage.state.targetApprovalPendingId = option.id;
+
+    ApprovalPendingPage.getPendingDetail();
+}
+
+ApprovalPendingPage.closeApprovalPendingDetailModal = function (){
+    ApprovalPendingPage.state.targetApprovalPendingId = 0;
+}
 
 //상태 변경 함수
 ApprovalPendingPage.handleInput = function(field, value) {
@@ -62,7 +93,49 @@ ApprovalPendingPage.toggleSelectedPendingIds = function(item) {
     ApprovalPendingPage.state.selectedPendingIds = nextIds;
 };
 
+//파일 다운로드
+ApprovalPendingPage.downloadAttachFile = function(el) {
+    const $el = $(el);
+    const fileUrl = $el.attr('data-file-url');
+    const fileName = $el.find('.cmm-file-download__name').text().trim();
+
+    if (!fileUrl) return;
+
+    fetch(fileUrl)
+        .then(function(response) {
+            if (!response.ok) throw new Error('파일을 불러오지 못했습니다.');
+            return response.blob();
+        })
+        .then(function(blob) {
+            const blobUrl = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = fileName || 'download';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(blobUrl); // 메모리 해제
+        })
+        .catch(function(err) {
+            console.error('파일 다운로드 실패:', err);
+            alert('파일 다운로드 중 오류가 발생했습니다.');
+        });
+};
+
 //api 목록
+
+//결재 문서 상세 정보 가져오기
+ApprovalPendingPage.getPendingDetail = function (){
+    ApiClient.request({
+        url: '/api/approval/pending/get-pending-detail',
+        method: 'GET',
+        data: {
+            id: ApprovalPendingPage.state.targetApprovalPendingId
+        }
+    }).done(function(res) {
+        ApprovalPendingPage.state.approvalPendingDetail = res.data;
+    });
+}
 
 //결재 대기함 목록 가져오기
 ApprovalPendingPage.getPendingList = function (){

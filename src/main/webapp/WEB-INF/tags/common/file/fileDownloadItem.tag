@@ -12,9 +12,9 @@
 <%@ attribute name="onClick" required="false" %>
 
 <c:set var="computedWidth" value="${empty sizeType ? '100%' : sizeType.getComponentWidth(fixWidth)}" />
-<c:set var="resolvedNameField" value="${empty nameField ? 'originalFileName' : nameField}" />
+<c:set var="resolvedNameField" value="${empty nameField ? 'fileName' : nameField}" />
 <c:set var="resolvedSizeField" value="${empty sizeField ? 'fileSize' : sizeField}" />
-<c:set var="resolvedUrlField" value="${empty urlField ? 'fileUrl' : urlField}" />
+<c:set var="resolvedUrlField" value="${empty urlField ? 'fileDownloadUrl' : urlField}" />
 
 <div class="cmm-file-download"
      style="width: ${computedWidth};"

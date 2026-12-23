@@ -36,7 +36,7 @@
                         <td class="is-align-start"
                             data-field="title"
                                 style="color: var(--color-blue); text-decoration: underline; cursor: pointer;"
-                                onclick="">
+                                onclick="ApprovalPendingPage.openApprovalPendingDetailModal($(this).closest('tr').data('item'))">
                         </td>
                         <td data-field="proposalAdmin"></td>
                         <td data-field="createdAt"></td>

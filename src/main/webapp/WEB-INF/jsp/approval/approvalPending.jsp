@@ -19,5 +19,8 @@
         <approvalPendingPage:approvalPendingTableContent/>
     </div>
 
+    <%-- 결재 문서 상세 정보 다이얼로그 --%>
+    <approvalPendingPage:approvalPendingDetailDialog/>
+
     <script src="/js/pages/approval/approvalPending.js"></script>
 </cmm:layout>

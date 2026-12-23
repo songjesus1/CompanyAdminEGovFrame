@@ -115,7 +115,6 @@ CommonUtil.syncBindElements = function(key, value) {
             let formattedSize = CommonUtil.formatFileSize(rawSize);
             $el.find('.cmm-file-download__size').text(formattedSize ? '[' + formattedSize + ']' : '');
         });
-        return;
     }
 
     if (Array.isArray(value)) {

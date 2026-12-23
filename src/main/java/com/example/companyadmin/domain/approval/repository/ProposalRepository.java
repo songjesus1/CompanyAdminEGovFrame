@@ -65,6 +65,7 @@ public interface ProposalRepository extends JpaRepository<Proposal, Long> {
                     "au.name, " +
                     "aud.detailCodeName, " +
                     "auj.detailCodeName, " +
+                    "CONCAT(au.name, ' (', aud.detailCodeName, ' / ', auj.detailCodeName, ')'), " +
                     "p.title, " +
                     "p.reason, " +
                     "p.targetCompletionDt, " +
