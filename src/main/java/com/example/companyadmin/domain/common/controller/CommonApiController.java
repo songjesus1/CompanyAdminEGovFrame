@@ -1,5 +1,6 @@
 package com.example.companyadmin.domain.common.controller;
 
+import com.example.companyadmin.domain.common.dto.AdminUserInfoResponseDto;
 import com.example.companyadmin.domain.common.dto.DashBoardProposalListResponseDto;
 import com.example.companyadmin.domain.common.dto.DashBoardStatResponseDto;
 import com.example.companyadmin.domain.common.service.CommonService;
@@ -49,6 +50,18 @@ public class CommonApiController {
             HttpServletRequest request
     ){
         List<String> response = commonService.findAdminMenuList(request);
+        return ResponseEntity.ok(ApiResponse.ok(response));
+    }
+
+    @Operation(
+            summary = "사원 정보 api",
+            description = "현재 로그인한 사용자의 정보를 가져옵니다."
+    )
+    @GetMapping("/user-info")
+    public ResponseEntity<ApiResponse<AdminUserInfoResponseDto>> getAdminUserInfo(
+            HttpServletRequest request
+    ){
+        AdminUserInfoResponseDto response = commonService.getAdminUserInfo(request);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 

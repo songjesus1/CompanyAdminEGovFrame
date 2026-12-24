@@ -2,6 +2,7 @@ package com.example.companyadmin.domain.common.service;
 
 import com.example.companyadmin.domain.approval.repository.ProposalRepository;
 import com.example.companyadmin.domain.asset.repository.AdminUserAssetRepository;
+import com.example.companyadmin.domain.common.dto.AdminUserInfoResponseDto;
 import com.example.companyadmin.domain.common.dto.DashBoardProposalListResponseDto;
 import com.example.companyadmin.domain.common.dto.DashBoardStatResponseDto;
 import com.example.companyadmin.domain.system.dto.commoncode.DetailCodeListResponseDto;
@@ -123,5 +124,13 @@ public class CommonServiceImpl extends EgovAbstractServiceImpl implements Common
     @Override
     public List<DashBoardProposalListResponseDto> getDashBoardProposalList() {
         return proposalRepository.getDashBoardProposalList();
+    }
+
+    @Override
+    public AdminUserInfoResponseDto getAdminUserInfo(HttpServletRequest request) {
+        AdminUser adminUser = jwtTokenProvider.getAdminUserFromAccessToken(request, adminUserRepository);
+        CommonDetailCode departmentCode = commonDetailCodeRepository.findByIdEquals(adminUser.getDepartmentCodeId());
+
+        return AdminUserInfoResponseDto.from(adminUser, departmentCode);
     }
 }

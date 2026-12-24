@@ -1,6 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="cmm" tagdir="/WEB-INF/tags/common" %>
 <%@ taglib prefix="text" tagdir="/WEB-INF/tags/common/text" %>
+<%@ taglib prefix="button" tagdir="/WEB-INF/tags/common/button" %>
+<%@ taglib prefix="approvalWritePage" tagdir="/WEB-INF/tags/pages/approval/approvalwrite" %>
 
 <cmm:layout>
     <div class="contentContainer">
@@ -10,6 +12,16 @@
             weight="BOLD"
             color="black"
             textSize="20" />
+
+        <%-- 제목(결재선 지정) 부분 --%>
+        <approvalWritePage:approvalWriteTitleContent/>
+
+        <div style="display:flex; justify-content:center; ">
+            <button:primarybutton
+                text="결재 상신"
+                bindDisabled=""
+                onClick="" />
+        </div>
     </div>
 
     <script src="/js/pages/approval/approvalWrite.js"></script>
