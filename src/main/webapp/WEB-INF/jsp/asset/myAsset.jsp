@@ -3,6 +3,7 @@
 <%@ taglib prefix="text" tagdir="/WEB-INF/tags/common/text" %>
 <%@ taglib prefix="input" tagdir="/WEB-INF/tags/common/input" %>
 <%@ taglib prefix="button" tagdir="/WEB-INF/tags/common/button" %>
+<%@ taglib prefix="myAssetPage" tagdir="/WEB-INF/tags/pages/asset/myasset" %>
 
 <cmm:layout>
     <div class="contentContainer">
@@ -12,6 +13,9 @@
             weight="BOLD"
             color="black"
             textSize="20" />
+
+        <%-- 통계 부분 --%>
+        <myAssetPage:myAssetStatContent/>
     </div>
 
     <script src="/js/pages/asset/myAsset.js"></script>
