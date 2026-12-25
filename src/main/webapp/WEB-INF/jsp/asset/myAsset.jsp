@@ -16,6 +16,9 @@
 
         <%-- 통계 부분 --%>
         <myAssetPage:myAssetStatContent/>
+
+        <%-- 보유 자산 리스트 부분 --%>
+        <myAssetPage:myAssetTableContent/>
     </div>
 
     <script src="/js/pages/asset/myAsset.js"></script>
