@@ -90,18 +90,24 @@ CommonUtil.syncBindElements = function(key, value) {
     });
 
     let $fileBindings = $('[data-bind-file="' + key + '"]');
-    if ($fileBindings.length > 0 && value && typeof value === 'object') {
+    if ($fileBindings.length > 0) {
         $fileBindings.each(function() {
             let $el = $(this);
-            let nameField = $el.attr('data-name-field') || 'originalFileName';
-            let sizeField = $el.attr('data-size-field') || 'fileSize';
-            let urlField = $el.attr('data-url-field') || 'fileUrl';
+
+            // value가 null이거나 객체가 아니면 숨김 처리 (삭제 버튼 클릭 시)
+            if (!value || typeof value !== 'object') {
+                $el.hide();
+                return;
+            }
+
+            let nameField = $el.attr('data-name-field') || 'name';
+            let sizeField = $el.attr('data-size-field') || 'size';
+            let urlField = $el.attr('data-url-field') || 'fileDownloadUrl';
 
             let fileName = value[nameField];
             let rawSize = value[sizeField];
             let fileUrl = value[urlField];
 
-            // 첨부파일이 없는 기안문(null)이면 컴포넌트 숨김 처리
             if (!fileName) {
                 $el.hide();
                 return;
@@ -110,10 +116,12 @@ CommonUtil.syncBindElements = function(key, value) {
             $el.show();
             $el.data('file', value);
             $el.attr('data-file-url', fileUrl || '');
-            $el.find('.cmm-file-download__name').text(fileName);
+
+            // 다운로드용(.cmm-file-download__*)과 업로드용(.cmm-file-item__*) 클래스 모두 반영
+            $el.find('.cmm-file-download__name, .cmm-file-item__name').text(fileName);
 
             let formattedSize = CommonUtil.formatFileSize(rawSize);
-            $el.find('.cmm-file-download__size').text(formattedSize ? '[' + formattedSize + ']' : '');
+            $el.find('.cmm-file-download__size, .cmm-file-item__size').text(formattedSize ? '[' + formattedSize + ']' : '');
         });
     }
 

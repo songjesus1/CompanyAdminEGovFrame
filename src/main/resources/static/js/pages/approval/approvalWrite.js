@@ -16,8 +16,15 @@ ApprovalWritePage.state = CommonUtil.createState({
     targetCompletionDt: CommonUtil.getTodayStr(),
     reason: "",
     comment: "",
+    selectedFile: null,
+    isValid: false,
     commonCodeList: {
         [CommonUtil.PROPOSAL_DOCUMENT_TYPE_GROUP_CODE] : [],
+    }
+}, function(state, changedKey) {
+    if (changedKey === "title" || changedKey === "selectedAssetInfo") {
+        state.isValid = state.title.trim() !== ''
+            && state.selectedAssetInfo.length >= 1
     }
 });
 
@@ -48,6 +55,9 @@ ApprovalWriteAssetSelectModal.handleInput = function(field, value) {
 //selector 상태 변경 함수
 ApprovalWritePage.onSelectDocType = function(option) {
     ApprovalWritePage.handleInput('docTypeCodeId', option.id);
+
+    //문서 종류 변경 시 대상 자산 초기화
+    ApprovalWritePage.state.selectedAssetInfo = [];
 };
 
 ApprovalWriteAssetSelectModal.onSelectAssetType = function(option) {
@@ -86,6 +96,21 @@ ApprovalWriteAssetSelectModal.changePage = function(nextPage) {
 ApprovalWriteAssetSelectModal.onDateChange = function (startDate){
     ApprovalWriteAssetSelectModal.handleInput('targetCompletionDt', startDate);
 }
+
+// 파일 선택 관련 함수
+ApprovalWritePage.handleFileChange = function(input) {
+    if (!input.files || input.files.length === 0) return;
+
+    ApprovalWritePage.state.selectedFile = input.files[0];
+
+    // 동일한 파일을 삭제 후 다시 선택할 때도 onchange가 동작하도록 input 값 초기화
+    input.value = '';
+};
+
+ApprovalWritePage.removeFile = function() {
+    ApprovalWritePage.state.selectedFile = null;
+    $('#attachFileInput').val(''); // input[type=file] 초기화
+};
 
 //로그인한 사원 정보 가져오기
 ApprovalWritePage.getUserInfo = function (){
@@ -164,6 +189,38 @@ ApprovalWritePage.getDetailCodeList = function (){
         }
 
         ApprovalWritePage.state.docTypeCodeId = data[CommonUtil.PROPOSAL_DOCUMENT_TYPE_GROUP_CODE][0].id;
+    });
+}
+
+//기안문 등록하기
+ApprovalWritePage.createProposal = function (){
+    const formData = new FormData();
+
+    // JSON 데이터를 application/json 타입의 Blob으로 감싸서 'data' 파트에 추가
+    const jsonPayload = JSON.stringify({
+        docTypeCodeId: ApprovalWritePage.state.docTypeCodeId,
+        title: ApprovalWritePage.state.title,
+        assetId: ApprovalWritePage.state.selectedAssetInfo[0].id,
+        targetCompletionDt: ApprovalWritePage.state.targetCompletionDt,
+        reason: ApprovalWritePage.state.reason,
+        comment: ApprovalWritePage.state.comment
+    });
+    formData.append('data', new Blob([jsonPayload], { type: 'application/json' }));
+
+    // 첨부파일이 있을 때만 'files' 파트에 추가
+    if (ApprovalWritePage.state.selectedFile) {
+        formData.append('files', ApprovalWritePage.state.selectedFile);
+    }
+
+    // multipart/form-data로 전송 (processData: false, contentType: false 필수)
+    ApiClient.request({
+        url: '/api/approval/proposal-write/create-proposal',
+        method: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false
+    }).done(function(res) {
+        location.href = '/dashboard';
     });
 }
 

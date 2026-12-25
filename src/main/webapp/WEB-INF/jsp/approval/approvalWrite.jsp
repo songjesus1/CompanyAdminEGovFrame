@@ -19,11 +19,14 @@
         <%-- 신청 상세 부분 --%>
         <approvalWritePage:approvalWriteDetailContent/>
 
+        <%-- 첨부파일 부분 --%>
+        <approvalWritePage:approvalWriteFileInputContent/>
+
         <div style="display:flex; justify-content:center; ">
             <button:primarybutton
                 text="결재 상신"
-                bindDisabled=""
-                onClick="" />
+                bindDisabled="isValid"
+                onClick="ApprovalWritePage.createProposal()" />
         </div>
     </div>
 
