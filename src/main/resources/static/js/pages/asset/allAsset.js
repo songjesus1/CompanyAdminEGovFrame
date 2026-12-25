@@ -17,6 +17,7 @@ AllAssetPage.state = CommonUtil.createState({
     keyword: "",
     assetList: [], //자산 리스트
     selectedAssetIds: [], //선택된 자산 리스트
+    isAssetIdSelectDisable: true, //항목 상태 변경 버튼 활성화
     assetPagination: { //자산 페이지네이션
         page: 1,
         totalPages: 1
@@ -26,6 +27,10 @@ AllAssetPage.state = CommonUtil.createState({
         [CommonUtil.ASSET_STATUS_GROUP_CODE]: [],
     },
     updateTargetAssetStatusCodeList: []
+}, function (state, changedKey){
+    if (changedKey === "selectedAssetIds") {
+        state.isAssetIdSelectDisable = state.selectedAssetIds.length !== 0;
+    }
 });
 
 //신규 자산 등록 모달 상태

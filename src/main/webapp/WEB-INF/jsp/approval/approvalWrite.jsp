@@ -16,6 +16,9 @@
         <%-- 제목(결재선 지정) 부분 --%>
         <approvalWritePage:approvalWriteTitleContent/>
 
+        <%-- 신청 상세 부분 --%>
+        <approvalWritePage:approvalWriteDetailContent/>
+
         <div style="display:flex; justify-content:center; ">
             <button:primarybutton
                 text="결재 상신"
@@ -23,6 +26,9 @@
                 onClick="" />
         </div>
     </div>
+
+    <%-- 자산 검색 및 선택 다이얼로그 --%>
+    <approvalWritePage:approvalWriteAssetSelectDialog/>
 
     <script src="/js/pages/approval/approvalWrite.js"></script>
 </cmm:layout>

@@ -64,6 +64,7 @@
                 placeholder="신청 제목을 입력하세요"
                 sizeType="FILL_MAX_SIZE"
                 disabled="false"
+                maxLength="100"
                 onInput="ApprovalWritePage.handleInput('title', this.value)" />
         </div>
     </div>

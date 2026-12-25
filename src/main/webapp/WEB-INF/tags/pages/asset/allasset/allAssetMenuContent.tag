@@ -26,6 +26,7 @@
             sizeType="FIX_SIZE"
             fixWidth="100"
             disabled="false"
+            bindDisabled="isAssetIdSelectDisable"
             onClick="AllAssetPage.openUpdateStatusModal()" />
     </div>
     <%-- 엑셀 다운로드 및 신규 자산 등록 부분 --%>
