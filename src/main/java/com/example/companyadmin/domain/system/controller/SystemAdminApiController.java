@@ -1,9 +1,6 @@
 package com.example.companyadmin.domain.system.controller;
 
-import com.example.companyadmin.domain.system.dto.admin.AdminUserDetailResponseDto;
-import com.example.companyadmin.domain.system.dto.admin.AdminUserListResponseDto;
-import com.example.companyadmin.domain.system.dto.admin.CreateAdminUserRequestDto;
-import com.example.companyadmin.domain.system.dto.admin.UpdateAdminUserRequestDto;
+import com.example.companyadmin.domain.system.dto.admin.*;
 import com.example.companyadmin.domain.system.entity.AdminUser;
 import com.example.companyadmin.domain.system.entity.CommonDetailCode;
 import com.example.companyadmin.domain.system.service.SystemAdminApiService;
@@ -80,5 +77,18 @@ public class SystemAdminApiController {
     ){
         AdminUser adminUser = systemAdminApiService.updateAdminUser(request);
         return ResponseEntity.ok(ApiResponse.ok(adminUser));
+    }
+
+    @Operation(
+            summary = "사번 중복체크 api",
+            description = "입력한 사번이 중복됐는지 확인합니다."
+    )
+    @GetMapping("/user-number-check")
+    public ResponseEntity<ApiResponse<UserNumberDuplicateCheckResponseDto>> checkDuplicateUserNumber(
+            @Schema(description = "사번", example = "1")
+            String userNumber
+    ){
+        UserNumberDuplicateCheckResponseDto response = systemAdminApiService.checkDuplicateUserNumber(userNumber);
+        return ResponseEntity.ok(ApiResponse.ok(response));
     }
 }

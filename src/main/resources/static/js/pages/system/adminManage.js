@@ -29,6 +29,7 @@ AdminManagePage.state = CommonUtil.createState({
 });
 
 AdminAddModal.state = CommonUtil.createState({
+    isDuplicateCheck: false,
     userNumber: "",
     name: "",
     password: "",
@@ -41,12 +42,17 @@ AdminAddModal.state = CommonUtil.createState({
 }, function(state, changedKey) {
     if (changedKey !== "isValid") {
         state.isValid = state.userNumber.trim() !== ''
+                        && state.isDuplicateCheck
                         && state.name.trim() !== ''
                         && state.password.trim() !== ''
                         && state.password === state.passwordCheck
                         && state.departmentCodeId >= 1
                         && state.jobGradeCodeId >= 1
                         && state.authGroupCodeId >= 1
+    }
+
+    if(changedKey === "userNumber"){
+        state.isDuplicateCheck = false;
     }
 });
 
@@ -235,6 +241,26 @@ AdminManagePage.modifyAdmin = function (){
         }),
     }).done(function(res) {
         AdminManagePage.searchAdminList();
+    });
+}
+
+//사번 중복확인
+AdminManagePage.userNumberDuplicateCheck = function (){
+    ApiClient.request({
+        url: '/api/system/users/user-number-check',
+        method: 'GET',
+        data: {
+            userNumber: AdminAddModal.state.userNumber
+        }
+    }).done(function(res) {
+        const isDuplicate = res.data.isDuplicate;
+        AdminAddModal.state.isDuplicateCheck = !isDuplicate;
+
+        if(isDuplicate) {
+            alert("중복된 사번입니다.")
+        }else{
+            alert("사용할 수 있는 사번입니다.")
+        }
     });
 }
 

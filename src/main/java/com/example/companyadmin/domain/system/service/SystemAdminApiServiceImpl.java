@@ -220,4 +220,10 @@ public class SystemAdminApiServiceImpl extends EgovAbstractServiceImpl implement
     public PageResponse<AdminUserListResponseDto> getAdminUserList(String keyword, Pageable pageable) {
         return PageResponse.of(adminUserRepository.searchAdminUserList(keyword, pageable));
     }
+
+    @Override
+    public UserNumberDuplicateCheckResponseDto checkDuplicateUserNumber(String userNumber) {
+        Long count = adminUserRepository.countByUserNumberEquals(userNumber);
+        return UserNumberDuplicateCheckResponseDto.from(count);
+    }
 }

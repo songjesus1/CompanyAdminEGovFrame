@@ -12,6 +12,9 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface AdminUserRepository extends JpaRepository<AdminUser, Long> {
+    /** stat */
+    Long countByUserNumberEquals(String userNumber);
+
     /** find */
     AdminUser findByIdEquals(Long id);
 

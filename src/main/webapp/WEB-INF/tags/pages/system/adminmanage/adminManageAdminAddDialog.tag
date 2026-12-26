@@ -35,9 +35,14 @@
                         placeholder="사번을 입력하세요"
                         maxLength="30"
                         sizeType="FIX_SIZE"
-                        fixWidth="250"
+                        fixWidth="150"
                         disabled="false"
                         onInput="AdminAddModal.handleInput('userNumber', this.value)" />
+                    <button:primarybutton
+                        text="중복확인"
+                        componentSize="SMALL"
+                        bindDisabled="userNumber"
+                        onClick="AdminManagePage.userNumberDuplicateCheck()" />
                 </div>
                 <div class="horizontalInput">
                     <text:text
