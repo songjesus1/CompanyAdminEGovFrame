@@ -242,7 +242,7 @@
                     sizeType="FIX_SIZE"
                     fixWidth="100"
                     bindDisabled="isValid"
-                    onClick="AllAssetPage.createAsset()" />
+                    onClick="AllAssetPage.updateAsset()" />
             </div>
         </div>
 </dialog:customDialog>

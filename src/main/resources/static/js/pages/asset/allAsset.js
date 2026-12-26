@@ -441,7 +441,7 @@ AllAssetPage.createAsset = function (){
 }
 
 //자산 수정 api
-AllAssetPage.createAsset = function (){
+AllAssetPage.updateAsset = function (){
     ApiClient.request({
         url: '/api/asset/manager/update-asset',
         method: 'PATCH',
