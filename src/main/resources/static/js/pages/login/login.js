@@ -55,7 +55,7 @@ LoginPage.togglePassword = function(iconEl) {
 
     if (isPassword) {
         $input.attr('type', 'text');
-        $icon.attr('src', '/images/eye-off.png');
+        $icon.attr('src', '/images/eye_off.png');
     } else {
         $input.attr('type', 'password');
         $icon.attr('src', '/images/eye.png');
