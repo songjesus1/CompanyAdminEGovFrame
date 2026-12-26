@@ -34,6 +34,8 @@
         CommonUtil.PROPOSAL_DOCUMENT_TYPE_GROUP_CODE = '<%= CommonCodeUtils.PROPOSAL_DOCUMENT_TYPE %>';
 
         CommonUtil.ASSET_STATUS_USING = '<%= CommonCodeUtils.ASSET_STATUS_USING %>';
+        CommonUtil.ASSET_RETURN_CODE = '<%= CommonCodeUtils.ASSET_RETURN_CODE %>';
+        CommonUtil.ASSET_REPAIR_CODE = '<%= CommonCodeUtils.ASSET_REPAIR_CODE %>';
     </script>
 </head>
 <body style="display: flex;">

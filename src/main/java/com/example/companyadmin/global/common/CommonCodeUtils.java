@@ -19,6 +19,9 @@ public class CommonCodeUtils {
 
     public static final String PROPOSAL_DOCUMENT_TYPE = "DOC_TYPE";//기안문 문서 종류 코드
 
+    public static final String ASSET_RETURN_CODE = "RET"; // 자산 반납 코드
+    public static final String ASSET_REPAIR_CODE = "REP"; // 자산 수리 코드
+
     public static final String ASSET_ACQUISITION_REQUEST_DETAIL_TYPE = "ACQ"; //기안문 문서-자산 취득 신청
     public static final String ASSET_STATUS_REMAIN = "REMAIN"; //자산-재고
     public static final String ASSET_STATUS_USING = "USING"; //자산-사용중

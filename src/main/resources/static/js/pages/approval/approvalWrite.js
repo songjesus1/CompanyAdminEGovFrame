@@ -20,6 +20,7 @@ ApprovalWritePage.state = CommonUtil.createState({
     isValid: false,
     commonCodeList: {
         [CommonUtil.PROPOSAL_DOCUMENT_TYPE_GROUP_CODE] : [],
+        [CommonUtil.PROPOSAL_DOCUMENT_TYPE_GROUP_CODE] : [],
     }
 }, function(state, changedKey) {
     if (changedKey === "title" || changedKey === "selectedAssetInfo") {
@@ -42,6 +43,26 @@ ApprovalWriteAssetSelectModal.state = CommonUtil.createState({
         [CommonUtil.ASSET_TYPE_GROUP_CODE] : [],
     }
 });
+
+ApprovalWritePage.initFromQueryParams = function() {
+    const params = new URLSearchParams(window.location.search);
+    const assetId = Number(params.get('assetId'));
+    const docTypeCodeId =
+        ApprovalWritePage.state.commonCodeList[CommonUtil.PROPOSAL_DOCUMENT_TYPE_GROUP_CODE].filter(
+            (detailCode) => detailCode.detailCodeId === params.get('docTypeCode')
+        )[0].id;
+
+    // 반납/수리 문서 종류 코드 세팅
+    if (docTypeCodeId > 0) {
+        ApprovalWritePage.state.docTypeCodeId = docTypeCodeId;
+    }
+
+    // 대상 자산 ID가 넘어왔다면 상세 정보 즉시 조회 및 세팅
+    if (assetId > 0) {
+        ApprovalWriteAssetSelectModal.state.selectedAssetId = assetId;
+        ApprovalWritePage.getAssetDetail();
+    }
+};
 
 //상태 변경 함수
 ApprovalWritePage.handleInput = function(field, value) {
@@ -189,6 +210,8 @@ ApprovalWritePage.getDetailCodeList = function (){
         }
 
         ApprovalWritePage.state.docTypeCodeId = data[CommonUtil.PROPOSAL_DOCUMENT_TYPE_GROUP_CODE][0].id;
+
+        ApprovalWritePage.initFromQueryParams();
     });
 }
 

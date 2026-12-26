@@ -5,12 +5,17 @@
 <%@ taglib prefix="pagination" tagdir="/WEB-INF/tags/common/pagination" %>
 
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
-    <div style="display: flex; width: 100%; justify-content: start;">
+    <div style="display: flex; gap: 10px; width: 100%; justify-content: start;">
         <button:primarybutton
-            text="반납/수리 신청"
+            text="반납 신청"
             componentSize="SMALL"
-            bindDisabled=""
-            onClick="" />
+            bindDisabled="selectedAssetId"
+            onClick="MyAssetPage.goToReturnWrite()" />
+        <button:primarybutton
+            text="수리 신청"
+            componentSize="SMALL"
+            bindDisabled="selectedAssetId"
+            onClick="MyAssetPage.goToRepairWrite()" />
     </div>
 
     <div class="grayOutlineSection" style="width: 100%; align-items: start;">

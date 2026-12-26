@@ -30,6 +30,21 @@ MyAssetPage.selectAsset = function(item) {
     MyAssetPage.state.selectedAssetId = item.id;
 };
 
+//반납 신청 버튼
+MyAssetPage.goToReturnWrite = function() {
+    MyAssetPage.goToProposalWrite(CommonUtil.ASSET_RETURN_CODE);
+}
+
+//수리 신청 버튼
+MyAssetPage.goToRepairWrite = function() {
+    MyAssetPage.goToProposalWrite(CommonUtil.ASSET_REPAIR_CODE);
+}
+
+MyAssetPage.goToProposalWrite = function (docTypeCode){
+    const assetId = MyAssetPage.state.selectedAssetId;
+    location.href = `/approval/write?assetId=${assetId}&docTypeCode=${docTypeCode}`;
+}
+
 //api 목록
 
 //보유 자산 통계
