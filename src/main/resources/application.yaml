@@ -79,7 +79,7 @@ file:
   file-server-url: ${FILE_SERVER_URL}
 
 app:
-  api-base-url: http://localhost:${SERVER_PORT:8080}
+  api-base-url: ${SERVER_URL}
   server-url: ${SERVER_URL}
 
 logging:
