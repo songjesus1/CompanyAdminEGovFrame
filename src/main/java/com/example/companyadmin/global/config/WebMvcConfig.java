@@ -27,8 +27,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         // REST API 호출 시 CORS 허용 (운영 환경에서는 allowedOrigins를 실제 도메인으로 제한)
         registry.addMapping("/api/**")
-                .allowedOrigins("http://localhost:8080")
-                .allowedOrigins(serverUrl)
+                .allowedOrigins("http://localhost:8080", serverUrl)
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
                 .allowCredentials(true)
